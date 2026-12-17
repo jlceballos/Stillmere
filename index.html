@@ -2,11 +2,10 @@
 <html lang="en"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="application-version" content="v1_307">
+    <meta name="application-version" content="v1_309">
     <title>Stillmere</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"%3E%3Cdefs%3E%3ClinearGradient id="g" x1="0" y1="0" x2="1" y2="1"%3E%3Cstop offset="0" stop-color="%2314b8a6"/%3E%3Cstop offset="1" stop-color="%230f766e"/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width="32" height="32" rx="9" fill="url%28%23g%29"/%3E%3Cpath d="M10 17.5a6 6 0 0 1 12 0" fill="none" stroke="%23fff" stroke-width="2.4" stroke-linecap="round"/%3E%3Cpath d="M7.5 17.5h17" stroke="%23fff" stroke-width="2.4" stroke-linecap="round"/%3E%3Cpath d="M11.5 22h9" stroke="%2399f6e4" stroke-width="2.4" stroke-linecap="round"/%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMTRiOGE2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGY3NjZlIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOSIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0xMCAxNy41YTYgNiAwIDAgMSAxMiAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNy41IDE3LjVoMTciIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMS41IDIyaDkiIHN0cm9rZT0iIzk5ZjZlNCIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==">
     <!-- The browser tab's icon: a magnifying glass (the title follows the client, see renderAppCrumb) -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzBmNzY2ZSIvPjxjaXJjbGUgY3g9IjEzLjUiIGN5PSIxMy41IiByPSI2LjEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTE4LjEgMTguMWw2LjIgNi4yIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMy42IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=">
     <style>
         /* ===== Typography =====
            One font throughout, titles and big figures included: Instrument Sans (the Tracker uses it too).
@@ -8076,15 +8075,14 @@ TD Mastercard 1200"></textarea>
             h.ov.style.display = 'none';
         }
 
-        // Pages open where they were: the menu folded or not, your name, the clients count. A file opened with no
-        // client in it starts on Home; one saved with a client in it opens on that client, as before.
+        // Pages open where they were: the menu folded or not, your name, the clients count. The tool opens on the
+        // Assessment; Home is in the menu.
         window.addEventListener('load', function () {
             applyRailCollapsed(isRailCollapsed());
             renderYourName();
             renderClientsCount();
             initTopSearch();
             renderTopCrumbs();
-            setTimeout(function () { if (getAppView() === 'assessment' && !intakeHasStarted()) switchAppView('home'); }, 0);
         });
         window.addEventListener('storage', function (e) {
             if (e.key === 'savedIntakes' || !e.key) { renderClientsCount(); if (getAppView() === 'home') renderHomeView(); }
