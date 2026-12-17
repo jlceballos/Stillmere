@@ -2,8 +2,9 @@
 <html lang="en"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="application-version" content="v1_306">
-    <title>Assessment Calculator</title>
+    <meta name="application-version" content="v1_307">
+    <title>Stillmere</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"%3E%3Cdefs%3E%3ClinearGradient id="g" x1="0" y1="0" x2="1" y2="1"%3E%3Cstop offset="0" stop-color="%2314b8a6"/%3E%3Cstop offset="1" stop-color="%230f766e"/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width="32" height="32" rx="9" fill="url%28%23g%29"/%3E%3Cpath d="M10 17.5a6 6 0 0 1 12 0" fill="none" stroke="%23fff" stroke-width="2.4" stroke-linecap="round"/%3E%3Cpath d="M7.5 17.5h17" stroke="%23fff" stroke-width="2.4" stroke-linecap="round"/%3E%3Cpath d="M11.5 22h9" stroke="%2399f6e4" stroke-width="2.4" stroke-linecap="round"/%3E%3C/svg%3E">
     <!-- The browser tab's icon: a magnifying glass (the title follows the client, see renderAppCrumb) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzBmNzY2ZSIvPjxjaXJjbGUgY3g9IjEzLjUiIGN5PSIxMy41IiByPSI2LjEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTE4LjEgMTguMWw2LjIgNi4yIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMy42IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=">
     <style>
@@ -2663,6 +2664,196 @@
         .tz-strip.tz-short .tz-chip small { display: none; }
         .tz-chip[hidden] { display: none !important; }
     </style>
+    <style id="stillmereFrame">
+        /* ============================================================
+           STILLMERE FRAME (v1_307): the name and logo, a light menu on the left with labels (it folds to icons),
+           a bar across the top (where you are, client search, New intake, help, your initials), Home and Clients
+           pages, and a status tag on the client. Wider than 720px; on a phone the menu stays a bar across the top.
+        ============================================================ */
+        :root { --topbar-h: 56px; }
+        .st-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; line-height: 1.5; border-radius: 999px; padding: 1px 8px; border: 1px solid transparent; white-space: nowrap; flex: none; }
+        .st-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+        .st-new, .client-facts span.st-new { color: #475569; background: #f8fafc; border-color: #e2e8f0; }
+        .st-quoted, .client-facts span.st-quoted { color: #1d4ed8; background: #eff6ff; border-color: #bfdbfe; }
+        .st-follow, .client-facts span.st-follow { color: #b45309; background: #fffbeb; border-color: #fde68a; }
+        .st-app, .client-facts span.st-app { color: #6d28d9; background: #f5f3ff; border-color: #ddd6fe; }
+        .st-booked, .client-facts span.st-booked { color: #15803d; background: #f0fdf4; border-color: #bbf7d0; }
+        .client-facts span.st-tag { font-size: 11px; font-weight: 600; border-radius: 999px; padding: 1px 8px; }
+        body.dark-mode .st-new, body.dark-mode .client-facts span.st-new { color: #cbd5e1; background: #1e293b; border-color: #334155; }
+        body.dark-mode .st-quoted, body.dark-mode .client-facts span.st-quoted { color: #93c5fd; background: rgba(59, 130, 246, .12); border-color: rgba(59, 130, 246, .35); }
+        body.dark-mode .st-follow, body.dark-mode .client-facts span.st-follow { color: #fcd34d; background: rgba(245, 158, 11, .12); border-color: rgba(245, 158, 11, .35); }
+        body.dark-mode .st-app, body.dark-mode .client-facts span.st-app { color: #c4b5fd; background: rgba(139, 92, 246, .14); border-color: rgba(139, 92, 246, .35); }
+        body.dark-mode .st-booked, body.dark-mode .client-facts span.st-booked { color: #86efac; background: rgba(34, 197, 94, .12); border-color: rgba(34, 197, 94, .35); }
+
+        /* the brand at the top of the menu */
+        .rail-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .rail-logo { width: 30px; height: 30px; flex: none; display: block; }
+        .rail-brand-name { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; color: #0f172a; white-space: nowrap; }
+        .rail-count { margin-left: auto; font-size: 11.5px; font-weight: 500; color: #94a3b8; }
+        .rail-count[hidden] { display: none; }
+        .rail-user, .rail-collapse { display: none; }
+
+        /* pages shown instead of the assessment: no client header on them (the top bar names the page) */
+        body.view-home .main-layout, body.view-home .fab-container, body.view-home .mini-summary-bar,
+        body.view-clients .main-layout, body.view-clients .fab-container, body.view-clients .mini-summary-bar { display: none !important; }
+        body.view-home .app-header, body.view-clients .app-header, body.view-tracker .app-header, body.view-sales .app-header, body.view-settings .app-header { display: none !important; }
+        .home-view[hidden], .clients-view[hidden] { display: none !important; }
+
+        /* the top bar */
+        .top-bar { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .top-crumbs { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 13.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; }
+        .top-crumbs b { color: var(--text-dark); font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+        .top-crumbs .sep { color: var(--ink-soft, #cbd5e1); }
+        .top-search { position: relative; margin-left: auto; flex: 0 1 340px; min-width: 0; }
+        .top-search > svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; fill: none; stroke: #94a3b8; stroke-width: 2; stroke-linecap: round; pointer-events: none; }
+        .top-search input { width: 100%; height: 36px; padding: 0 64px 0 34px; border: 1px solid var(--border-light); border-radius: 9px; background: var(--surface-sunken); font: inherit; font-size: 13px; color: var(--text-dark); }
+        .top-search input::-webkit-search-cancel-button { display: none; }
+        .top-search input:focus { outline: none; border-color: var(--primary-teal); background: var(--surface); box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15); }
+        .top-search kbd { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); min-width: 0; padding: 2px 6px; border-bottom-width: 1px; font-size: 10.5px; font-weight: 600; color: var(--text-muted); background: var(--surface); pointer-events: none; }
+        .top-search-list { position: absolute; top: calc(100% + 6px); left: 0; right: 0; min-width: 300px; padding: 6px; background: var(--surface); border: 1px solid var(--border-light); border-radius: 12px; box-shadow: 0 16px 40px -12px rgba(15, 23, 42, 0.3); max-height: 380px; overflow-y: auto; z-index: 1046; }
+        .top-search-list[hidden] { display: none; }
+        .top-hit { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+        .top-hit.is-sel, .top-hit:hover { background: var(--light-teal); }
+        .top-hit-av { width: 28px; height: 28px; border-radius: 50%; background: #e2e8f0; color: #334155; font-size: 10.5px; font-weight: 700; display: grid; place-items: center; flex: none; }
+        .top-hit-main { min-width: 0; flex: 1; }
+        .top-hit-main b, .top-hit-main small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .top-hit-main b { font-size: 13px; font-weight: 600; color: var(--text-dark); }
+        .top-hit-main small { font-size: 11.5px; color: var(--text-muted); }
+        .top-hit-none { padding: 10px; font-size: 12.5px; color: var(--text-muted); }
+        .top-new { height: 36px; flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border: 1px solid #0f766e; border-radius: 9px; background: #0f766e; color: #ffffff; font: 600 13px/1 var(--font-body); cursor: pointer; box-shadow: 0 1px 2px rgba(15, 118, 110, 0.3); }
+        .top-new:hover { background: #115e59; border-color: #115e59; }
+        .top-new:focus-visible, .top-icon:focus-visible, .top-av:focus-visible { outline: 2px solid var(--primary-teal); outline-offset: 2px; }
+        .top-new svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+        .top-icon { width: 36px; height: 36px; flex: none; display: grid; place-items: center; padding: 0; border: 1px solid var(--border-light); border-radius: 9px; background: var(--surface); color: var(--text-muted); cursor: pointer; }
+        .top-icon:hover { color: var(--dark-teal); border-color: var(--primary-teal); }
+        .top-icon svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+        .top-av { width: 32px; height: 32px; flex: none; padding: 0; border: 0; border-radius: 50%; background: #ccfbf1; color: #115e59; font: 700 11px/1 var(--font-body); display: grid; place-items: center; cursor: pointer; }
+        .top-av svg, .rail-user-av svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+        body.dark-mode .top-av, body.dark-mode .rail-user-av { background: #134e4a; color: #99f6e4; }
+        body.dark-mode .top-hit-av { background: #334155; color: #e2e8f0; }
+
+        /* Home */
+        .home-view { color: var(--text-dark); padding: 4px 2px 40px; }
+        .hm-head { margin-bottom: 20px; }
+        .hm-head h2 { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: var(--text-dark); }
+        .hm-date { margin-top: 4px; font-size: 14px; color: var(--text-muted); }
+        .hm-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+        .hm-card { background: var(--surface); border: 1px solid var(--border-light); border-radius: 14px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); min-width: 0; }
+        .hm-kpi { display: block; width: 100%; text-align: left; padding: 16px 18px; font: inherit; color: inherit; cursor: pointer; }
+        .hm-kpi:hover, .hm-kpi:focus-visible { border-color: var(--primary-teal); outline: none; box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12); }
+        .hm-kpi .l { font-size: 12.5px; font-weight: 500; color: var(--text-muted); }
+        .hm-kpi .v { margin-top: 6px; font-size: 30px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--text-dark); }
+        .hm-kpi .s { margin-top: 4px; font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .hm-kpi .s b { color: var(--dark-teal); font-weight: 600; }
+        .hm-kpi.is-due .v { color: #b45309; }
+        .hm-cols { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+        .hm-ch { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--border-light); }
+        .hm-ch b { font-size: 14.5px; font-weight: 600; }
+        .hm-ch button { margin-left: auto; border: 0; background: transparent; padding: 0; font: 600 12.5px/1 var(--font-body); color: var(--dark-teal); cursor: pointer; }
+        .hm-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+        .hm-table th { text-align: left; padding: 10px 18px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #94a3b8; background: transparent; border-bottom: 1px solid var(--border-light); }
+        .hm-table td { padding: 12px 18px; border-bottom: 1px solid var(--border-light); vertical-align: middle; }
+        .hm-table tbody tr { cursor: pointer; }
+        .hm-table tbody tr:hover { background: var(--surface-sunken); }
+        .hm-table tbody tr:last-child td { border-bottom: 0; }
+        .hm-who { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .hm-av { width: 30px; height: 30px; flex: none; border-radius: 50%; background: #e2e8f0; color: #334155; font-size: 11px; font-weight: 700; display: grid; place-items: center; }
+        body.dark-mode .hm-av { background: #334155; color: #e2e8f0; }
+        .hm-who b { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 260px; }
+        .hm-who small { display: block; font-size: 12px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 260px; }
+        .hm-mut { color: var(--text-muted); }
+        .hm-empty { padding: 22px 18px; font-size: 13.5px; color: var(--text-muted); }
+        .hm-act { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 18px; border: 0; border-bottom: 1px solid var(--border-light); background: transparent; text-align: left; font: 500 13.5px/1.3 var(--font-body); color: var(--text-dark); cursor: pointer; }
+        .hm-act:last-child { border-bottom: 0; border-radius: 0 0 14px 14px; }
+        .hm-act:hover, .hm-act:focus-visible { background: var(--surface-sunken); outline: none; }
+        .hm-act .i { width: 32px; height: 32px; flex: none; border-radius: 9px; background: var(--light-teal); color: var(--dark-teal); display: grid; place-items: center; }
+        .hm-act .i svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .hm-act small { display: block; font-size: 12px; font-weight: 400; color: var(--text-muted); }
+        @media (max-width: 1100px) { .hm-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hm-cols { grid-template-columns: minmax(0, 1fr); } }
+
+        /* Clients: Load's list, in the page */
+        .clients-view { color: var(--text-dark); padding-bottom: 40px; }
+        .cv-head { margin: 2px 2px 16px; }
+        .cv-head h2 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+        .cv-head p { margin: 4px 0 0; font-size: 13.5px; color: var(--text-muted); }
+        .clients-view .modal-panel { position: static !important; transform: none !important; max-width: 860px !important; width: 100% !important; max-height: none !important; margin: 0 !important; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important; border: 1px solid var(--border-light); border-radius: 14px; animation: none !important; }
+        .clients-view .modal-panel .modal-header, .clients-view .modal-panel .modal-footer { display: none !important; }
+        .clients-view .modal-panel .modal-body { max-height: none !important; overflow: visible !important; }
+
+        @media (min-width: 721px) {
+            :root { --rail-w: 232px; }
+            body.rail-collapsed { --rail-w: 76px; }
+            body { padding-top: calc(var(--topbar-h) + 20px); }
+            /* the menu: light, with labels */
+            .app-rail { align-items: stretch; gap: 1px; padding: 14px 12px 10px; background: var(--surface); border-right: 1px solid var(--border-light); box-shadow: none; overflow-y: auto; overflow-x: hidden; }
+            body.dark-mode .app-rail { background: #0f172a; border-right-color: #1e293b; box-shadow: none; }
+            .rail-brand { padding: 2px 8px 16px; }
+            body.dark-mode .rail-brand-name { color: #f1f5f9; }
+            .app-rail .rail-item { width: 100%; flex-direction: row; justify-content: flex-start; gap: 11px; padding: 8px 10px; border-radius: 8px; color: #334155; font-size: 13.5px; font-weight: 500; text-align: left; }
+            .app-rail .rail-item > span:not([class]) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+            .app-rail .rail-item svg { width: 18px; height: 18px; flex: none; stroke: #64748b; }
+            .app-rail .rail-item:hover { background: #f1f5f9; color: #0f172a; }
+            .app-rail .rail-item.active, .app-rail .rail-item[aria-expanded="true"] { background: #f0fdfa; color: #0f766e; font-weight: 600; box-shadow: inset 2px 0 0 #0f766e; }
+            .app-rail .rail-item.active svg { stroke: #0f766e; }
+            .app-rail .rail-item.active::before { display: none; }
+            .app-rail .rail-item:focus-visible { outline: 2px solid var(--primary-teal); outline-offset: -2px; }
+            .app-rail .rail-badge { position: static; margin-left: auto; box-shadow: none; }
+            .app-rail .rail-item.has-alert::after { top: 50%; right: 12px; transform: translateY(-50%); box-shadow: none; }
+            .app-rail .rail-settings { width: 100%; margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--border-light); }
+            body.dark-mode .app-rail .rail-item { color: #cbd5e1; }
+            body.dark-mode .app-rail .rail-item svg { stroke: #94a3b8; }
+            body.dark-mode .app-rail .rail-item:hover { background: rgba(255, 255, 255, 0.06); color: #f1f5f9; }
+            body.dark-mode .app-rail .rail-item.active { background: rgba(45, 212, 191, 0.12); color: #5eead4; box-shadow: inset 2px 0 0 #2dd4bf; }
+            body.dark-mode .app-rail .rail-item.active svg { stroke: #5eead4; }
+            body.dark-mode .app-rail .rail-settings { border-top-color: #1e293b; }
+            .rail-user { display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 4px; padding: 8px 10px; border: 0; border-radius: 8px; background: transparent; text-align: left; font: inherit; cursor: pointer; }
+            .rail-user:hover { background: #f1f5f9; }
+            body.dark-mode .rail-user:hover { background: rgba(255, 255, 255, 0.06); }
+            .rail-user-av { width: 30px; height: 30px; flex: none; border-radius: 50%; background: #ccfbf1; color: #115e59; font-size: 11px; font-weight: 700; display: grid; place-items: center; }
+            .rail-user-name { min-width: 0; font-size: 13px; font-weight: 600; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+            .rail-user-name.is-empty { font-weight: 500; color: #64748b; }
+            body.dark-mode .rail-user-name { color: #e2e8f0; }
+            body.dark-mode .rail-user-name.is-empty { color: #94a3b8; }
+            .rail-collapse { display: flex; align-items: center; gap: 8px; width: 100%; padding: 7px 10px; border: 0; border-radius: 8px; background: transparent; color: #94a3b8; font: 500 12px/1 var(--font-body); cursor: pointer; }
+            .rail-collapse:hover { background: #f1f5f9; color: #475569; }
+            body.dark-mode .rail-collapse:hover { background: rgba(255, 255, 255, 0.06); color: #cbd5e1; }
+            .rail-collapse svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.15s ease; }
+            /* folded to icons */
+            body.rail-collapsed .app-rail { padding: 14px 8px 10px; }
+            body.rail-collapsed .rail-brand { justify-content: center; padding: 2px 0 16px; }
+            body.rail-collapsed .rail-brand-name, body.rail-collapsed .app-rail .rail-item > span:not([class]), body.rail-collapsed .rail-count,
+            body.rail-collapsed .rail-user-name, body.rail-collapsed .rail-collapse span { display: none; }
+            body.rail-collapsed .app-rail .rail-item, body.rail-collapsed .rail-user, body.rail-collapsed .rail-collapse { justify-content: center; padding-left: 0; padding-right: 0; }
+            body.rail-collapsed .app-rail .rail-item { padding-top: 10px; padding-bottom: 10px; }
+            body.rail-collapsed .app-rail .rail-badge { position: absolute; top: 2px; left: calc(50% + 4px); margin: 0; }
+            body.rail-collapsed .rail-collapse svg { transform: rotate(180deg); }
+            /* the top bar, fixed across the top of the page */
+            .top-bar { position: fixed; top: 0; left: var(--rail-w); right: 0; height: var(--topbar-h); z-index: 1040; padding: 0 20px; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--border-light); }
+            body.dark-mode .top-bar { background: rgba(15, 23, 42, 0.9); border-bottom-color: #1e293b; }
+            .mini-summary-bar { top: var(--topbar-h); }
+            .mini-summary-bar:not(.visible) { transform: translateY(calc(-100% - var(--topbar-h))); }
+            .set-tabs { top: calc(var(--topbar-h) + 12px); }
+        }
+        @media (max-width: 720px) {
+            :root { --topbar-h: 0px; }
+            .app-rail { overflow-x: auto; scrollbar-width: none; }
+            .rail-brand { display: none; }
+            .app-rail { flex-wrap: nowrap; }
+            .app-rail > * { flex: none; }
+            .rail-settings { display: flex; gap: 2px; }
+            .rail-count, .top-av { display: none; }
+            .top-bar { margin-bottom: 12px; }
+            .top-crumbs { display: none; }
+            .top-search { flex: 1 1 0; margin-left: 0; }
+            .top-search kbd { display: none; }
+            .top-new span { display: none; }
+            .top-new { padding: 0 11px; }
+            .hm-kpis { grid-template-columns: minmax(0, 1fr); }
+            .hm-table th:nth-child(n+3), .hm-table td:nth-child(n+3) { display: none; }
+        }
+        .intake-sticky-head .notes-card-header > span:first-child { white-space: nowrap; }   /* "Intake Section" on one line beside the narrower column's buttons */
+        @media print { .top-bar, .home-view, .clients-view { display: none !important; } }
+    </style>
 </head>
 <body class="single-filer">
     <!-- Dark mode opens the way you left it: the choice is kept in this browser under 'calcDarkMode'
@@ -2692,9 +2883,19 @@
     <!-- Left menu: the Assessment, the Tracker and Settings (the settings windows, the keyboard shortcuts and
          dark mode). On a phone it's a bar across the top. See the LEFT MENU block in the script. -->
     <nav class="app-rail no-print" id="appRail" aria-label="Main menu">
+        <div class="rail-brand" title="Stillmere"><svg class="rail-logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="smLogoGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#0f766e"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#smLogoGrad)"/><path d="M10 17.5a6 6 0 0 1 12 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M7.5 17.5h17" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M11.5 22h9" stroke="#99f6e4" stroke-width="2.4" stroke-linecap="round"/></svg><span class="rail-brand-name">Stillmere</span></div>
+        <button type="button" class="rail-item" id="avsHome" onclick="switchAppView('home')" title="Home: the week at a glance, recent clients and quick actions">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"></path></svg>
+            <span>Home</span>
+        </button>
         <button type="button" class="rail-item active" id="avsAssessment" aria-current="page" onclick="switchAppView('assessment')" title="The assessment calculator and intake">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17v-6M13 17V7M17 17v-3M5 21h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
             <span>Assessment</span>
+        </button>
+        <button type="button" class="rail-item" id="avsClients" onclick="switchAppView('clients')" title="Your saved clients (what Load opens), by stage">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 19v-1a4 4 0 00-4-4H6a4 4 0 00-4 4v1M9 10a3 3 0 100-6 3 3 0 000 6zM22 19v-1a4 4 0 00-3-3.87M16 4.13a3 3 0 010 5.75"></path></svg>
+            <span>Clients</span>
+            <span class="rail-count" id="clientsCount" hidden></span>
         </button>
         <button type="button" class="rail-item" id="avsTracker" onclick="switchAppView('tracker')" title="The Tracker">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7V3m8 4V3M4 11h16M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
@@ -2716,14 +2917,33 @@
                 <span>Settings</span>
             </button>
         </div>
+        <button type="button" class="rail-user" id="railUser" onclick="openYourName()" title="Your name, shown here and in the top bar: Settings › General">
+            <span class="rail-user-av" id="railUserAv"></span><span class="rail-user-name is-empty" id="railUserName">Add your name</span>
+        </button>
+        <button type="button" class="rail-collapse" id="railCollapse" onclick="toggleRailCollapsed()" title="Fold the menu to icons" aria-label="Fold the menu to icons" aria-expanded="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"></path></svg><span>Fold menu</span>
+        </button>
     </nav>
+
+    <div class="top-bar no-print" id="topBar">
+        <nav class="top-crumbs" id="topCrumbs" aria-label="Where you are"></nav>
+        <div class="top-search" id="topSearch">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+            <input type="search" id="topSearchInput" placeholder="Search clients by name or email" autocomplete="off" spellcheck="false" role="combobox" aria-label="Search saved clients" aria-controls="topSearchList" aria-expanded="false" aria-autocomplete="list">
+            <kbd id="topSearchKbd">Ctrl K</kbd>
+            <div class="top-search-list" id="topSearchList" role="listbox" hidden></div>
+        </div>
+        <button type="button" class="top-new" onclick="topNewIntake()" title="Start a new, blank intake. The client on screen stays in Load."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span>New intake</span></button>
+        <button type="button" class="top-icon" onclick="openHelp()" title="How this tool works" aria-label="Help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.2a2.6 2.6 0 015 .9c0 1.7-2.5 2.2-2.5 3.9M12 17h.01"></path></svg></button>
+        <button type="button" class="top-av" id="topAvatar" onclick="openYourName()" aria-label="Your name"></button>
+    </div>
 
     <div class="app-header">
         <!-- Whose intake is open, like a CRM record: initials, name, saved status, key facts (see renderAppCrumb) -->
         <div class="client-head">
             <div class="client-mono" id="clientMono" aria-hidden="true"></div>
             <div class="client-head-main">
-                <h1>Assessment Calculator</h1>
+                <h1>Client</h1>
                 <div class="app-crumb" id="appCrumb"><b id="appCrumbName">New Intake</b><span class="crumb-saved" id="appCrumbSaved" aria-live="polite" hidden></span></div>
                 <div class="client-facts" id="clientFacts" hidden></div>
             </div>
@@ -4316,6 +4536,10 @@ TD Mastercard 1200"></textarea>
 
     <!-- Tracker: a second tool in this same file. Empty until first
          opened; see the SIGN-UP TRACKER block in the script. -->
+    <div class="home-view no-print" id="homeView" hidden></div>
+    <div class="clients-view no-print" id="clientsView" hidden>
+        <div class="cv-head"><h2>Clients</h2><p>Everyone saved in this browser, by stage. Opening one replaces the intake on screen.</p></div>
+    </div>
     <div class="tracker-view no-print" id="trackerView" hidden>
         <iframe id="trackerFrame" title="Tracker"></iframe>
         <p class="tracker-load-msg" id="trackerLoadMsg" hidden></p>
@@ -4340,6 +4564,7 @@ TD Mastercard 1200"></textarea>
             <div class="set-panel" id="settingsPanel">
                 <div class="set-card" id="settingsGeneral" hidden>
                     <h3 class="set-h">General</h3>
+                    <label class="set-field" style="max-width:360px;"><span>Your name</span><input type="text" id="yourNameInput" maxlength="60" autocomplete="name" placeholder="Your first and last name" oninput="setYourName(this.value)" style="width:100%; padding:8px 10px; border:1px solid var(--border-color); border-radius:8px; font:inherit; background:var(--surface); color:var(--text-dark);"><small>Shown at the bottom of the menu, in the top bar and on Home. Kept in this browser only.</small></label>
                     <button type="button" role="switch" id="darkModeToggle" aria-checked="false" class="set-switch" onclick="toggleDarkMode()">Dark Mode<span class="rail-switch" aria-hidden="true"></span></button>
                     <button type="button" role="switch" id="compactViewToggle" aria-checked="false" class="set-switch" onclick="toggleCompactView()">Compact View<span class="rail-switch" aria-hidden="true"></span></button>
                     <p class="field-hint" style="margin-top:10px;">Compact View tightens the spacing in the intake, so more of it fits on screen.</p>
@@ -6721,7 +6946,7 @@ TD Mastercard 1200"></textarea>
                         miniBar.classList.remove('visible');
                     }
                 });
-            }, { threshold: 0 });
+            }, { threshold: 0, rootMargin: '-' + (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--topbar-h'), 10) || 0) + 'px 0px 0px 0px' });
 
             observer.observe(hero);
         }
@@ -7112,7 +7337,8 @@ TD Mastercard 1200"></textarea>
 
         function getAppView() {
             const c = document.body.classList;
-            return c.contains('view-tracker') ? 'tracker' : c.contains('view-sales') ? 'sales' : c.contains('view-settings') ? 'settings' : 'assessment';
+            return c.contains('view-tracker') ? 'tracker' : c.contains('view-sales') ? 'sales' : c.contains('view-settings') ? 'settings'
+                : c.contains('view-home') ? 'home' : c.contains('view-clients') ? 'clients' : 'assessment';
         }
 
         // Pure view state (classes + tab highlight), no loading — so Save
@@ -7129,14 +7355,15 @@ TD Mastercard 1200"></textarea>
             const name = document.getElementById('appCrumbName');
             if (!name) return;
             const tracker = getAppView() !== 'assessment';
-            const toolName = getAppView() === 'sales' ? 'Sales Sheet' : getAppView() === 'settings' ? 'Settings' : 'Tracker';
+            const toolName = viewTitle(getAppView()) || 'Tracker';
             name.textContent = tracker ? toolName : (appCrumbClient || 'New Intake');
             name.title = tracker ? '' : appCrumbClient;
             renderClientFacts();
             renderCrumbSaved();
             try { syncSalesRowBtn(); } catch (e) { /* the sheet isn't ready yet while the page loads */ }
             // The browser tab: the client's name, so the calculator is easy to find among other tabs
-            document.title = tracker ? toolName : appCrumbClient ? appCrumbClient + ' \u00b7 Assessment' : 'Assessment Calculator';
+            document.title = tracker ? toolName + ' \u00b7 Stillmere' : appCrumbClient ? appCrumbClient + ' \u00b7 Stillmere' : 'Stillmere';
+            renderTopCrumbs();
         }
 
         // The header's initials (a person outline before a name is typed) and the client's key facts as tags:
@@ -7165,7 +7392,9 @@ TD Mastercard 1200"></textarea>
             if (ms && ms.value) tags.push(ms.selectedOptions[0] ? ms.selectedOptions[0].text : ms.value);
             let joint = false;
             try { joint = !!lastJointQuote; } catch (e) { /* not set up yet while the page loads */ }
-            facts.innerHTML = tags.map(t => '<span>' + escapeHtml(t) + '</span>').join('') + (joint ? '<span class="is-joint">Joint quote</span>' : '');
+            let stage = '';
+            try { stage = statusTagHtml(currentClientStatus(), true); } catch (e) { /* not set up yet while the page loads */ }
+            facts.innerHTML = tags.map(t => '<span>' + escapeHtml(t) + '</span>').join('') + (joint ? '<span class="is-joint">Joint quote</span>' : '') + stage;
             facts.hidden = false;
         }
 
@@ -7271,6 +7500,13 @@ TD Mastercard 1200"></textarea>
         function applyAppView(view) {
             const isTracker = view === 'tracker', isSales = view === 'sales', isSettings = view === 'settings';
             if (!isSettings) settingsUnhost();   // a settings window shown in the page goes back where it came from
+            if (view !== 'clients') clientsUnhost();   // Load's window too
+            document.body.classList.toggle('view-home', view === 'home');
+            document.body.classList.toggle('view-clients', view === 'clients');
+            const homeView = document.getElementById('homeView');
+            if (homeView) homeView.hidden = view !== 'home';
+            const clientsView = document.getElementById('clientsView');
+            if (clientsView) clientsView.hidden = view !== 'clients';
             document.body.classList.toggle('view-tracker', isTracker);
             document.body.classList.toggle('view-sales', isSales);
             document.body.classList.toggle('view-settings', isSettings);
@@ -7280,7 +7516,7 @@ TD Mastercard 1200"></textarea>
             if (trackerView) trackerView.hidden = !isTracker;
             const salesView = document.getElementById('salesView');
             if (salesView) salesView.hidden = !isSales;
-            [['avsAssessment', 'assessment'], ['avsTracker', 'tracker'], ['avsSales', 'sales'], ['railSettings', 'settings']].forEach(([id, v]) => {
+            [['avsHome', 'home'], ['avsAssessment', 'assessment'], ['avsClients', 'clients'], ['avsTracker', 'tracker'], ['avsSales', 'sales'], ['railSettings', 'settings']].forEach(([id, v]) => {
                 const b = document.getElementById(id);
                 if (!b) return;
                 b.classList.toggle('active', v === view);
@@ -7339,7 +7575,7 @@ TD Mastercard 1200"></textarea>
                     if (shortcutMatches(e, getShortcut('save'))) {
                         e.preventDefault();
                         saveAsNewHtml();
-                    }
+                    } else if (isTopSearchKey(e) && focusTopSearch()) e.preventDefault();
                 });
                 trackerFrameLoaded = true;
                 if (msg) msg.hidden = true;
@@ -7559,10 +7795,301 @@ TD Mastercard 1200"></textarea>
                 applyAppView('settings');
                 window.scrollTo(0, 0);
                 settingsShowTab(settingsTab);
+            } else if (view === 'home') {
+                applyAppView('home');
+                window.scrollTo(0, 0);
+                renderHomeView();
+            } else if (view === 'clients') {
+                applyAppView('clients');
+                window.scrollTo(0, 0);
+                clientsHost();
             } else {
                 applyAppView('assessment');
             }
         }
+
+        // ============================================================
+        // STILLMERE FRAME (v1_307): Home and Clients pages, the top bar (where you are, client search with Ctrl K,
+        // New intake, help, your initials), your name at the bottom of the menu, the menu folding to icons, and
+        // a status tag on the client on screen. Everything here reads what the tool already keeps: Load's saved
+        // clients with their stages (see intakeStatus and loadFollowSales), nothing new is stored but your name
+        // and whether the menu is folded (both in this browser only).
+        // ============================================================
+        var YOUR_NAME_KEY = 'calcYourName', RAIL_COLLAPSED_KEY = 'calcRailCollapsed';
+        function viewTitle(v) { return { home: 'Home', assessment: 'Assessment', clients: 'Clients', tracker: 'Tracker', sales: 'Sales Sheet', settings: 'Settings' }[v] || ''; }
+        function getYourName() { try { return (localStorage.getItem(YOUR_NAME_KEY) || '').trim(); } catch (e) { return ''; } }
+        function setYourName(v) {
+            const t = String(v || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+            try { if (t) localStorage.setItem(YOUR_NAME_KEY, t); else localStorage.removeItem(YOUR_NAME_KEY); } catch (e) { /* storage unavailable: shown until the page closes */ }
+            renderYourName(t);
+        }
+        function renderYourName(given) {
+            const n = given !== undefined ? given : getYourName(), ini = clientInitials(n);
+            const av = document.getElementById('railUserAv'), nm = document.getElementById('railUserName'), top = document.getElementById('topAvatar');
+            if (av) { if (ini) av.textContent = ini; else av.innerHTML = PERSON_ICON; }
+            if (nm) { nm.textContent = n || 'Add your name'; nm.classList.toggle('is-empty', !n); }
+            if (top) {
+                if (ini) top.textContent = ini; else top.innerHTML = PERSON_ICON;
+                top.title = n ? 'Your name: change it in Settings \u203a General' : 'Add your name in Settings \u203a General';   // the name itself stays out of attributes, so Save never writes it into a file
+            }
+            const inp = document.getElementById('yourNameInput');
+            if (inp && document.activeElement !== inp) inp.value = n;
+            if (getAppView() === 'home') renderHomeView();
+        }
+        function openYourName() {
+            openSettingsPage('general');
+            setTimeout(() => { const i = document.getElementById('yourNameInput'); if (i) { i.focus(); i.select(); } }, 60);
+        }
+        function isRailCollapsed() { try { return localStorage.getItem(RAIL_COLLAPSED_KEY) === '1'; } catch (e) { return false; } }
+        function applyRailCollapsed(on) {
+            document.body.classList.toggle('rail-collapsed', !!on);
+            const b = document.getElementById('railCollapse');
+            if (b) { const t = on ? 'Show the menu with labels' : 'Fold the menu to icons'; b.title = t; b.setAttribute('aria-label', t); b.setAttribute('aria-expanded', String(!on)); }
+            setTimeout(() => { try { alignMiniSummaryBar(); } catch (e) { /* not set up yet */ } try { sizeTrackerView(); } catch (e) { /* tracker not showing */ } }, 0);
+        }
+        function toggleRailCollapsed() {
+            const on = !document.body.classList.contains('rail-collapsed');
+            try { localStorage.setItem(RAIL_COLLAPSED_KEY, on ? '1' : '0'); } catch (e) { /* folded until the page closes */ }
+            applyRailCollapsed(on);
+        }
+        function renderClientsCount() {
+            const el = document.getElementById('clientsCount');
+            if (!el) return;
+            const n = getSavedIntakes().length;
+            el.textContent = n; el.hidden = !n;
+        }
+        // Has anything been typed for the client on screen? (the same test the client header uses)
+        function intakeHasStarted() {
+            try {
+                const n = document.getElementById('in_debtorName'), m = document.getElementById('in_debtorEmail');
+                return !!((n && n.value.trim()) || (m && m.value.trim()) || defaultDebts.some(d => d.amount > 0) || getVal('in_debtorInc') > 0);
+            } catch (e) { return true; }
+        }
+
+        // A client's stage as a coloured tag: New, Quoted, Follow up (quoted, and due), App filled, Booked
+        function statusTagHtml(st, long) {
+            const on = st && st.on ? ' ' + monthDay(st.on) : '';
+            if (!st || st.kind === 'new') return '<span class="st-tag st-new">' + (long ? 'New \u00b7 not quoted yet' : 'New') + '</span>';
+            if (st.kind === 'signed') return '<span class="st-tag st-booked">Booked' + escapeHtml(on) + '</span>';
+            if (st.kind === 'app') return '<span class="st-tag st-app">App filled' + escapeHtml(on) + '</span>';
+            if (st.due) return '<span class="st-tag st-follow">Follow up' + (long ? ' \u00b7 quoted' + escapeHtml(on) : '') + '</span>';
+            return '<span class="st-tag st-quoted">Quoted' + escapeHtml(on) + '</span>';
+        }
+        // The stage of the client on screen, from the form (Quote, App Filled and Booked fill these) and the Sales Sheet
+        function currentClientStatus() {
+            const val = id => { const el = document.getElementById(id); return el ? el.value : ''; };
+            const f = { in_signupLogged: val('in_signupLogged'), in_appLogged: val('in_appLogged'), in_quotedOn: val('in_quotedOn'), in_followUpOn: val('in_followUpOn'), in_quotedWhat: val('in_quotedWhat') };
+            const x = { e: { id: currentIntakeId || '', name: val('in_debtorName') }, st: intakeStatus({ snapshot: { fields: f } }) };
+            try { loadFollowSales([x]); } catch (e) { /* the form's own stage stays */ }
+            return x.st;
+        }
+
+        // ---- the top bar ----
+        function renderTopCrumbs() {
+            const el = document.getElementById('topCrumbs');
+            if (!el) return;
+            const v = getAppView();
+            el.innerHTML = v === 'assessment'
+                ? '<span>Assessment</span><span class="sep">/</span><b>' + escapeHtml(appCrumbClient || 'New intake') + '</b>'
+                : '<b>' + escapeHtml(viewTitle(v)) + '</b>';
+        }
+        function topNewIntake() {
+            if (getAppView() !== 'assessment') switchAppView('assessment');
+            if (intakeHasStarted()) clearIntakeSection();
+            else { const n = document.getElementById('in_debtorName'); if (n) n.focus(); }
+        }
+        var topSearchHits = [], topSearchSel = 0;
+        function topSearchFind(q) {
+            const words = String(q || '').toLowerCase().split(/\s+/).filter(Boolean);
+            if (!words.length) return [];
+            const all = getSavedIntakes().map(e => ({ e: e, st: intakeStatus(e) }));
+            const hits = all.filter(x => {
+                const f = (x.e.snapshot && x.e.snapshot.fields) || {};
+                const hay = [x.e.name, x.e.email, f.in_debtorEmail].filter(Boolean).join(' ').toLowerCase();
+                return words.every(w => hay.includes(w));
+            }).sort((a, b) => new Date(b.e.savedAt) - new Date(a.e.savedAt)).slice(0, 8);
+            try { loadFollowSales(hits); } catch (e) { /* stages from the client alone */ }
+            return hits;
+        }
+        function renderTopSearch() {
+            const inp = document.getElementById('topSearchInput'), list = document.getElementById('topSearchList');
+            if (!inp || !list) return;
+            const q = inp.value.trim();
+            if (!q) { topSearchHits = []; list.hidden = true; list.innerHTML = ''; inp.setAttribute('aria-expanded', 'false'); return; }
+            topSearchHits = topSearchFind(q);
+            topSearchSel = Math.min(Math.max(0, topSearchSel), Math.max(0, topSearchHits.length - 1));
+            list.innerHTML = topSearchHits.length ? topSearchHits.map((x, i) => {
+                const f = (x.e.snapshot && x.e.snapshot.fields) || {};
+                const mail = x.e.email || f.in_debtorEmail || '';
+                return '<div class="top-hit' + (i === topSearchSel ? ' is-sel' : '') + '" role="option" id="topHit' + i + '" data-i="' + i + '" aria-selected="' + (i === topSearchSel) + '">'
+                    + '<span class="top-hit-av">' + escapeHtml(clientInitials(x.e.name) || '?') + '</span>'
+                    + '<span class="top-hit-main"><b>' + escapeHtml(x.e.name) + '</b><small>' + escapeHtml(mail || 'saved ' + savedAtText(new Date(x.e.savedAt))) + '</small></span>'
+                    + statusTagHtml(x.st) + '</div>';
+            }).join('') : '<div class="top-hit-none">No saved client matches \u201c' + escapeHtml(q) + '\u201d.</div>';
+            list.hidden = false;
+            inp.setAttribute('aria-expanded', 'true');
+            if (topSearchHits.length) inp.setAttribute('aria-activedescendant', 'topHit' + topSearchSel); else inp.removeAttribute('aria-activedescendant');
+        }
+        function closeTopSearch(clear) {
+            const inp = document.getElementById('topSearchInput'), list = document.getElementById('topSearchList');
+            if (clear && inp) inp.value = '';
+            if (list) { list.hidden = true; list.innerHTML = ''; }
+            if (inp) { inp.setAttribute('aria-expanded', 'false'); inp.removeAttribute('aria-activedescendant'); }
+            topSearchHits = [];
+        }
+        // Open a saved client from the search, Home or Clients: the Assessment, then Load's own question
+        // ("Load ...? This will replace ..."), skipped when it's the client already on screen
+        function openSavedClient(id) {
+            if (getAppView() !== 'assessment') switchAppView('assessment');
+            if (id && id === currentIntakeId) return;
+            loadSavedIntake(id);
+        }
+        function topSearchOpen(i) {
+            const x = topSearchHits[i];
+            if (!x) return;
+            closeTopSearch(true);
+            const inp = document.getElementById('topSearchInput'); if (inp) inp.blur();
+            openSavedClient(x.e.id);
+        }
+        function initTopSearch() {
+            const inp = document.getElementById('topSearchInput'), list = document.getElementById('topSearchList'), kbd = document.getElementById('topSearchKbd');
+            if (!inp || !list) return;
+            if (kbd && SHORTCUT_IS_MAC) kbd.textContent = '\u2318K';
+            inp.addEventListener('input', () => { topSearchSel = 0; renderTopSearch(); });
+            inp.addEventListener('focus', () => { if (inp.value.trim()) renderTopSearch(); });
+            inp.addEventListener('blur', () => setTimeout(() => closeTopSearch(false), 120));
+            inp.addEventListener('keydown', e => {
+                if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                    if (!topSearchHits.length) return;
+                    e.preventDefault();
+                    topSearchSel = (topSearchSel + (e.key === 'ArrowDown' ? 1 : -1) + topSearchHits.length) % topSearchHits.length;
+                    renderTopSearch();
+                    const sel = document.getElementById('topHit' + topSearchSel); if (sel) sel.scrollIntoView({ block: 'nearest' });
+                } else if (e.key === 'Enter') {
+                    e.preventDefault();
+                    if (topSearchHits.length) topSearchOpen(topSearchSel);
+                } else if (e.key === 'Escape') {
+                    e.preventDefault(); e.stopPropagation();
+                    closeTopSearch(true); inp.blur();
+                }
+            });
+            list.addEventListener('mousedown', e => {
+                const hit = e.target.closest('.top-hit');
+                e.preventDefault();   // the box keeps focus until the client opens
+                if (hit) topSearchOpen(+hit.dataset.i);
+            });
+        }
+        // Ctrl K (Cmd K on a Mac) from anywhere: the search box
+        function focusTopSearch() {
+            const inp = document.getElementById('topSearchInput');
+            if (!inp || !inp.offsetParent) return false;
+            inp.focus(); inp.select();
+            return true;
+        }
+        function isTopSearchKey(e) {
+            return (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && (e.code === 'KeyK' || String(e.key || '').toLowerCase() === 'k');
+        }
+        document.addEventListener('keydown', function (e) {
+            if (isTopSearchKey(e) && focusTopSearch()) e.preventDefault();
+        });
+
+        // ---- Home ----
+        function homeOpenClients(tab) {
+            if (getAppView() !== 'clients') switchAppView('clients');
+            if (tab) setLoadTab(tab);
+        }
+        function homeAct(what) {
+            if (what === 'tracker') { switchAppView('tracker'); return; }
+            if (what === 'new') { topNewIntake(); return; }
+            switchAppView('assessment');
+            if (what === 'notes') openImportNotesModal(); else if (what === 'reply') openImportReplyModal();
+        }
+        function renderHomeView() {
+            const box = document.getElementById('homeView');
+            if (!box) return;
+            const all = getSavedIntakes().filter(e => e && e.id && e.name).map(e => ({ e: e, st: intakeStatus(e) }));
+            try { loadFollowSales(all); } catch (e) { /* the clients' own stages */ }
+            const now = new Date(), today = localDateStr(now);
+            const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (now.getDay() + 6) % 7);
+            const mon = localDateStr(monday), lastMon = localDateStr(new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() - 7));
+            const month = today.slice(0, 7), prevMonth = localDateStr(new Date(now.getFullYear(), now.getMonth() - 1, 1)).slice(0, 7);
+            const fld = x => (x.e.snapshot && x.e.snapshot.fields) || {};
+            const quotedWeek = all.filter(x => (fld(x).in_quotedOn || '') >= mon && (fld(x).in_quotedOn || '') <= today).length;
+            const quotedLast = all.filter(x => { const q = fld(x).in_quotedOn || ''; return q >= lastMon && q < mon; }).length;
+            const follow = all.filter(x => x.st.kind === 'quoted' && x.st.due);
+            const app = all.filter(x => x.st.kind === 'app');
+            const bookedMonth = all.filter(x => x.st.kind === 'signed' && (x.st.on || '').slice(0, 7) === month).length;
+            const bookedPrev = all.filter(x => x.st.kind === 'signed' && (x.st.on || '').slice(0, 7) === prevMonth).length;
+            const oldest = (xs, key) => xs.map(x => x.st[key] || '').filter(Boolean).sort()[0] || '';
+            const fOld = oldest(follow, 'last'), aOld = oldest(app, 'on');
+            const monthName = d => d.toLocaleDateString('en-CA', { month: 'long' });
+            const hour = now.getHours(), first = getYourName().split(' ')[0];
+            const greet = (hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening') + (first ? ', ' + first : '');
+            const kpi = (tab, label, value, sub, due) => '<button type="button" class="hm-card hm-kpi' + (due ? ' is-due' : '') + '" onclick="homeOpenClients(\'' + tab + '\')" title="Show these clients">'
+                + '<div class="l">' + label + '</div><div class="v">' + value + '</div><div class="s">' + sub + '</div></button>';
+            const I = d => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"></path></svg>';
+            const recent = all.slice().sort((a, b) => new Date(b.e.savedAt) - new Date(a.e.savedAt)).slice(0, 6);
+            const rows = recent.map(x => {
+                const f = fld(x), mail = x.e.email || f.in_debtorEmail || '';
+                const what = f.in_quotedWhat ? escapeHtml(f.in_quotedWhat) : '<span class="hm-mut">Not quoted yet</span>';
+                return '<tr onclick="openSavedClient(\'' + x.e.id + '\')" title="Open ' + escapeHtml(x.e.name) + '">'
+                    + '<td><div class="hm-who"><span class="hm-av">' + escapeHtml(clientInitials(x.e.name) || '?') + '</span><span><b>' + escapeHtml(x.e.name) + '</b>' + (mail ? '<small>' + escapeHtml(mail) + '</small>' : '') + '</span></div></td>'
+                    + '<td>' + statusTagHtml(x.st) + '</td><td>' + what + '</td><td class="hm-mut">' + escapeHtml(savedAtText(new Date(x.e.savedAt))) + '</td></tr>';
+            }).join('');
+            box.innerHTML = '<div class="hm-head"><h2>' + escapeHtml(greet) + '</h2><div class="hm-date">' + escapeHtml(now.toLocaleDateString('en-CA', { weekday: 'long', month: 'long', day: 'numeric' })) + '</div></div>'
+                + '<div class="hm-kpis">'
+                + kpi('all', 'Quoted this week', quotedWeek, quotedLast + ' last week')
+                + kpi('follow', 'Follow-ups due', follow.length, fOld ? 'oldest quoted ' + daysAgoText(fOld) : 'nobody waiting', follow.length > 0)
+                + kpi('app', 'App filled, waiting to book', app.length, aOld ? 'oldest filled ' + daysAgoText(aOld) : 'nobody waiting')
+                + kpi('signed', 'Booked in ' + monthName(now), bookedMonth, bookedPrev + ' in ' + monthName(new Date(now.getFullYear(), now.getMonth() - 1, 1)))
+                + '</div><div class="hm-cols"><div class="hm-card"><div class="hm-ch"><b>Recent clients</b><button type="button" onclick="homeOpenClients(\'all\')">All clients \u2192</button></div>'
+                + (rows ? '<table class="hm-table"><thead><tr><th>Client</th><th>Status</th><th>Quote</th><th>Updated</th></tr></thead><tbody>' + rows + '</tbody></table>'
+                    : '<div class="hm-empty">No saved clients yet. A client is saved automatically once their name and email are typed in.</div>')
+                + '</div><div class="hm-card"><div class="hm-ch"><b>Quick actions</b></div>'
+                + '<button type="button" class="hm-act" onclick="homeAct(\'new\')"><span class="i">' + I('M12 5v14M5 12h14') + '</span><span>New intake<small>Start a blank assessment</small></span></button>'
+                + '<button type="button" class="hm-act" onclick="homeAct(\'notes\')"><span class="i">' + I('M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12') + '</span><span>Import notes<small>Fill an intake from copied notes</small></span></button>'
+                + '<button type="button" class="hm-act" onclick="homeAct(\'reply\')"><span class="i">' + I('M4 6h16v12H4zM4 7l8 6 8-6') + '</span><span>Import reply<small>Fill an intake from a client\u2019s email reply</small></span></button>'
+                + '<button type="button" class="hm-act" onclick="homeAct(\'tracker\')"><span class="i">' + I('M8 7V3m8 4V3M4 11h16M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z') + '</span><span>Open the Tracker<small>Sign-ups, filings and targets</small></span></button>'
+                + '</div></div>';
+        }
+
+        // ---- Clients: Load's own window, shown in the page (like Settings shows its windows) ----
+        var clientsHosted = null;
+        function clientsHost(tab) {
+            const ov = document.getElementById('savedIntakesModalOverlay'), panel = ov && ov.querySelector('.modal-panel'), box = document.getElementById('clientsView');
+            if (!ov || !panel || !box) return;
+            if (!clientsHosted) {
+                ov.dataset.hosted = '1';
+                openSavedIntakesModal();   // Load's own set-up: the clean-up note, the tabs and the list
+                ov.style.display = 'none';
+                box.appendChild(panel);
+                clientsHosted = { ov: ov, panel: panel };
+            } else renderSavedIntakesList(document.getElementById('savedIntakesSearchInput').value);
+            if (tab) setLoadTab(tab);
+        }
+        function clientsUnhost() {
+            const h = clientsHosted;
+            if (!h) return;
+            clientsHosted = null;
+            h.ov.appendChild(h.panel);
+            delete h.ov.dataset.hosted;
+            h.ov.style.display = 'none';
+        }
+
+        // Pages open where they were: the menu folded or not, your name, the clients count. A file opened with no
+        // client in it starts on Home; one saved with a client in it opens on that client, as before.
+        window.addEventListener('load', function () {
+            applyRailCollapsed(isRailCollapsed());
+            renderYourName();
+            renderClientsCount();
+            initTopSearch();
+            renderTopCrumbs();
+            setTimeout(function () { if (getAppView() === 'assessment' && !intakeHasStarted()) switchAppView('home'); }, 0);
+        });
+        window.addEventListener('storage', function (e) {
+            if (e.key === 'savedIntakes' || !e.key) { renderClientsCount(); if (getAppView() === 'home') renderHomeView(); }
+            if (e.key === YOUR_NAME_KEY) renderYourName();
+        });
 
         // The tracker only follows the OS light/dark setting on its own; inside
         // this file the header's dark-mode button should govern both tools.
@@ -8428,6 +8955,7 @@ function parseInternalNotes(text) {
             try {
                 localStorage.setItem('savedIntakes', JSON.stringify(list));
                 savedIntakesVersion++;
+                try { renderClientsCount(); } catch (e) { /* the menu isn't ready yet */ }
                 return true;
             } catch (err) {
                 showAlertModal('Could not save — your browser storage may be full or unavailable. Error: ' + err.message);
@@ -8453,6 +8981,7 @@ function parseInternalNotes(text) {
         }
 
         function closeSavedIntakesModal() {
+            if (clientsHosted) { switchAppView('assessment'); return; }   // the Clients page: a client was opened
             document.getElementById('savedIntakesModalOverlay').style.display = 'none';
         }
 
@@ -9412,6 +9941,13 @@ function parseInternalNotes(text) {
             const salesEl = document.getElementById('salesView');
             const salesHtml = salesEl ? salesEl.innerHTML : '';
             if (salesEl) salesEl.innerHTML = '';
+            // Home, the search, the top bar and the menu show client names and your name from this browser: none in the file
+            const frameBits = [['homeView', ''], ['topSearchList', ''], ['topCrumbs', ''], ['railUserName', 'Add your name'], ['railUserAv', ''], ['topAvatar', '']].map(([id, blank]) => {
+                const el = document.getElementById(id), was = el ? el.innerHTML : '';
+                if (el) el.innerHTML = blank;
+                return [el, was];
+            });
+            ['topSearchInput', 'yourNameInput'].forEach(id => { const el = document.getElementById(id); if (el) el.setAttribute('value', ''); });
             let htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
             // Saved with the saved intakes (the usual backup), the file opens on a blank intake: the client on screen is
             // in Load already (or there's nothing entered). Saved with just this client, it opens on them, as before.
@@ -9427,8 +9963,11 @@ function parseInternalNotes(text) {
                   investments: intakeInvestmentsList, paystubs: incomePaystubList, nof: netOfFeesOn };
             if (intakesListEl) intakesListEl.innerHTML = intakesListHtml;
             if (salesEl) salesEl.innerHTML = salesHtml;
+            frameBits.forEach(([el, was]) => { if (el) el.innerHTML = was; });
             if (viewBeforeSave !== 'assessment') applyAppView(viewBeforeSave);
             if (settingsTabBefore) settingsShowTab(settingsTabBefore);
+            if (viewBeforeSave === 'clients') clientsHost();
+            if (viewBeforeSave === 'home') renderHomeView();
 
             htmlContent = htmlContent.replace(/let intakeDebtsList = \[[\s\S]*?\];/, () => `let intakeDebtsList = ${JSON.stringify(B.debts, null, 4)};`);
             htmlContent = htmlContent.replace(/let intakeVehiclesList = \[[\s\S]*?\];/, () => `let intakeVehiclesList = ${JSON.stringify(B.vehicles, null, 4)};`);
@@ -17919,6 +18458,7 @@ This email is confidential and intended solely for the recipient named above. Fi
             document.getElementById('in_quotedWhat').value = what;
             document.getElementById('in_followUpOn').value = '';   // a new quote: the follow-up starts again
             scheduleAutoSave(); flushAutoSave();   // so Load has it straight away
+            try { renderClientFacts(); } catch (e) { /* the tag catches up on the next change */ }
         }
         [['prepareClientEmail', 'cp'], ['prepareBkEmail', 'bk'], ['prepareOptionsSummaryEmail', 'summary']].forEach(([name, kind]) => {
             const orig = window[name];
