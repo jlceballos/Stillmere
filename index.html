@@ -2,7 +2,7 @@
 <html lang="en"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="application-version" content="v1_320">
+    <meta name="application-version" content="v1_325">
     <title>Stillmere</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMTRiOGE2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGY3NjZlIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOSIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0xMCAxNy41YTYgNiAwIDAgMSAxMiAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNy41IDE3LjVoMTciIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMS41IDIyaDkiIHN0cm9rZT0iIzk5ZjZlNCIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==">
     <style id="interFont">
@@ -3060,6 +3060,137 @@
         #sm .hero-summary.no-debts :is(.opt-cp, .opt-bk) .option-stat-main .lbl::after { font-size: 12.5px; }
         #sm .hero-summary.no-debts :is(#clientCpTotal, #clientCpChangeShow, #clientBkTotal)::after { font-size: 13px; }
     </style>
+    <style id="emailWordingCss">
+        /* v1_321: Settings > Email Wording */
+        .ew-sub { margin: -6px 0 16px; color: var(--text-muted); font-size: 12.5px; line-height: 1.5; }
+        .ew-grid { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 22px; align-items: start; }
+        .ew-list { display: flex; flex-direction: column; gap: 2px; position: sticky; top: 76px; }
+        .ew-item { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; border: 0; background: none; padding: 8px 12px; border-radius: 8px; font: inherit; font-size: 13px; color: var(--text-dark); cursor: pointer; }
+        .ew-item:hover { background: var(--soft-fill); }
+        .ew-item.active { background: var(--light-teal); color: var(--dark-teal); font-weight: 600; }
+        .ew-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--dark-teal); margin-left: auto; flex-shrink: 0; }
+        .ew-dot[hidden] { display: none; }
+        .ew-lbl { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 12.5px; color: var(--text-dark); margin: 0 0 6px; }
+        .ew-in, .ew-ta { display: block; width: 100%; box-sizing: border-box; border: 1px solid var(--border-color); border-radius: 8px; padding: 8px 11px; font: inherit; font-size: 13.5px; color: var(--text-dark); background: var(--surface); }
+        .ew-in { height: 36px; }
+        .ew-ta { line-height: 1.5; resize: vertical; min-height: 60px; }
+        .ew-ta:disabled { opacity: .55; }
+        .ew-in:focus, .ew-ta:focus { outline: none; border-color: var(--primary-teal); box-shadow: 0 0 0 3px rgba(13, 148, 136, .15); }
+        .ew-blocks { margin-top: 16px; border-top: 1px solid var(--border-light); }
+        .ew-row { border-bottom: 1px solid var(--border-light); }
+        .ew-row-head { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 2px; background: none; border: 0; font: inherit; font-size: 13px; text-align: left; cursor: pointer; color: var(--text-dark); }
+        .ew-row-head b { font-weight: 600; white-space: nowrap; }
+        .ew-prev { flex: 1; min-width: 0; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .ew-chev { color: var(--text-muted); font-size: 15px; line-height: 1; transition: transform .15s ease; }
+        .ew-row.open .ew-chev { transform: rotate(90deg); }
+        .ew-row.open .ew-prev { visibility: hidden; }
+        .ew-chg { display: none; font-size: 11px; font-weight: 600; color: #b54708; background: #fffaeb; border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
+        .ew-row.changed .ew-chg, .ew-subj.changed .ew-chg { display: inline-block; }
+        .ew-row-body { padding: 0 2px 12px; }
+        .ew-row-acts { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+        .ew-ins { font-size: 12px; color: var(--text-muted); margin-right: 2px; }
+        .ew-chip { height: 22px; padding: 0 8px; border-radius: 999px; border: 1px solid #99f6e4; background: #f0fdfa; color: #0f766e; font: 600 11px var(--font-body); cursor: pointer; }
+        .ew-chip:hover { border-color: #0f766e; }
+        .ew-sp { flex: 1; }
+        .ew-right { margin-left: auto; display: inline-flex; align-items: center; gap: 12px; }
+        .ew-reset { display: none; border: 0; background: none; padding: 0; color: var(--dark-teal); font: 600 12px var(--font-body); cursor: pointer; }
+        .ew-reset:hover { text-decoration: underline; }
+        .ew-row.changed .ew-reset, .ew-subj.changed .ew-reset, .ew-reset-all { display: inline; }
+        .ew-off { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-dark); cursor: pointer; }
+        .ew-off input { margin: 0; }
+        .ew-note, .ew-def { font-size: 11.5px; color: var(--text-muted); margin-top: 6px; line-height: 1.5; }
+        .ew-def { display: none; }
+        .ew-row.changed .ew-def { display: block; }
+        .ew-foot { display: flex; align-items: center; gap: 8px; margin-top: 16px; }
+        .ew-hint { margin-right: auto; font-size: 12px; color: var(--text-muted); }
+        .ew-foot .btn:disabled { opacity: .5; cursor: default; }
+        body.dark-mode .ew-chip { background: rgba(20, 184, 166, .12); border-color: rgba(20, 184, 166, .35); color: #5eead4; }
+        body.dark-mode .ew-chg { background: rgba(245, 158, 11, .15); color: #fbbf24; }
+        @media (max-width: 760px) { .ew-grid { grid-template-columns: 1fr; } .ew-list { flex-direction: row; overflow-x: auto; position: static; } .ew-item { white-space: nowrap; width: auto; } }
+    </style>
+    <style id="docChecklistCss">
+        /* v1_322: Settings > Documents */
+        .dc-list { border-top: 1px solid var(--border-light); }
+        .dc-row { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--border-light); background: var(--surface); }
+        .dc-row.dragging { opacity: .45; }
+        .dc-grip { color: var(--text-muted); font-size: 13px; letter-spacing: -2px; cursor: grab; padding: 4px 2px; user-select: none; flex-shrink: 0; }
+        .dc-in { flex: 1; min-width: 0; height: 32px; box-sizing: border-box; border: 1px solid transparent; border-radius: 7px; padding: 0 9px; font: inherit; font-size: 13px; color: var(--text-dark); background: transparent; }
+        .dc-in:hover { border-color: var(--border-light); }
+        .dc-in:focus { outline: none; border-color: var(--primary-teal); background: var(--surface); box-shadow: 0 0 0 3px rgba(13, 148, 136, .15); }
+        .dc-custom .dc-in { border-color: var(--border-light); }
+        .dc-when { flex-shrink: 0; width: 176px; box-sizing: border-box; text-align: center; overflow: hidden; text-overflow: ellipsis; font-size: 11.5px; color: var(--text-muted); background: var(--soft-fill); border: 1px solid var(--border-light); border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+        .dc-when-sel { flex-shrink: 0; width: 176px; height: 28px; border: 1px solid var(--border-color); border-radius: 7px; padding: 0 6px; font: inherit; font-size: 12px; color: var(--text-dark); background: var(--surface); }
+        .dc-yours { flex-shrink: 0; font: 600 11px var(--font-body); color: #0f766e; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 999px; padding: 1px 8px; }
+        .dc-chg { display: none; flex-shrink: 0; font-size: 11px; font-weight: 600; color: #b54708; background: #fffaeb; border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
+        .dc-row.changed .dc-chg { display: inline-block; }
+        .dc-reset { visibility: hidden; flex-shrink: 0; border: 0; background: none; padding: 0; width: 38px; color: var(--dark-teal); font: 600 12px var(--font-body); cursor: pointer; text-align: right; }
+        .dc-reset:hover { text-decoration: underline; }
+        .dc-row.changed > .dc-reset, .dc-kind.changed > .dc-reset { visibility: visible; }
+        .dc-gap { width: 38px; flex-shrink: 0; }
+        .dc-del { flex-shrink: 0; width: 38px; border: 0; background: none; color: var(--text-muted); cursor: pointer; display: inline-flex; justify-content: flex-end; padding: 0; }
+        .dc-del:hover { color: #b42318; }
+        .dc-row.off .dc-in, .dc-row.off .dc-kinds-btn > span:first-child { color: var(--text-muted); text-decoration: line-through; }
+        .dc-row.off .dc-when { opacity: .6; }
+        .dc-sw { position: relative; display: inline-flex; flex-shrink: 0; cursor: pointer; }
+        .dc-sw input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+        .dc-sw span { width: 30px; height: 18px; border-radius: 999px; background: #d0d5dd; position: relative; transition: background .15s ease; }
+        .dc-sw span::after { content: ''; position: absolute; left: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(16, 24, 40, .2); transition: left .15s ease; }
+        .dc-sw input:checked + span { background: var(--primary-teal); }
+        .dc-sw input:checked + span::after { left: 14px; }
+        .dc-sw input:focus-visible + span { box-shadow: 0 0 0 3px rgba(13, 148, 136, .25); }
+        .dc-kinds-btn { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 9px; border: 0; background: none; font: inherit; font-size: 13px; color: var(--text-dark); text-align: left; cursor: pointer; }
+        .dc-kinds-hint { margin-left: auto; font-size: 12px; color: var(--dark-teal); font-weight: 600; white-space: nowrap; }
+        .dc-chev { display: inline-block; transition: transform .15s ease; }
+        .dc-chev.open { transform: rotate(90deg); }
+        .dc-kinds { padding: 4px 0 10px 28px; border-bottom: 1px solid var(--border-light); }
+        .dc-kind { display: flex; align-items: center; gap: 10px; padding: 3px 0; }
+        .dc-kind-l { width: 150px; flex-shrink: 0; font-size: 12.5px; font-weight: 600; color: var(--text-dark); }
+        .dc-kind .dc-in { border-color: var(--border-light); }
+        .dc-add { margin-top: 12px; }
+        body.dark-mode .dc-yours { background: rgba(20, 184, 166, .12); border-color: rgba(20, 184, 166, .35); color: #5eead4; }
+        body.dark-mode .dc-chg { background: rgba(245, 158, 11, .15); color: #fbbf24; }
+        body.dark-mode .dc-sw input:not(:checked) + span { background: #475467; }
+        @media (max-width: 760px) { .dc-when { display: none; } .dc-kind-l { width: 110px; } }
+    </style>
+    <style id="clientsTableCss">
+        /* v1_323: the Clients table */
+        #sm .clients-view .modal-panel { max-width: none !important; }
+        .ct-top { display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 4px 2px 10px; }
+        .ct-top.is-sel { background: var(--light-teal); border: 1px solid #99f6e4; border-radius: 9px; padding: 4px 10px; margin-bottom: 10px; color: var(--dark-teal); font-size: 12.5px; }
+        .ct-sp { flex: 1; }
+        .ct-link { border: 0; background: none; color: var(--text-muted); font: inherit; font-size: 12px; cursor: pointer; padding: 0 4px; }
+        #sm .ct-top .btn.ct-del { color: var(--alert-red, #b42318) !important; border-color: #fda29b !important; }
+        .ct-wrap { overflow-x: auto; border: 1px solid var(--border-light); border-radius: 10px; }
+        .ct { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .ct th { text-align: left; font-size: 11.5px; font-weight: 600; color: var(--text-muted); background: var(--soft-fill); border-bottom: 1px solid var(--border-light); padding: 0 12px; height: 38px; white-space: nowrap; }
+        .ct td { padding: 10px 12px; border-bottom: 1px solid var(--border-light); vertical-align: middle; color: var(--text-dark); }
+        .ct tbody tr:last-child td { border-bottom: 0; }
+        .ct tbody tr { cursor: pointer; }
+        .ct tbody tr:hover td { background: var(--soft-fill); }
+        .ct tbody tr.sel td { background: var(--light-teal); }
+        .ct .ct-ck { width: 34px; padding-right: 0; }
+        .ct input[type=checkbox] { width: 15px; height: 15px; margin: 0; accent-color: var(--primary-teal); cursor: pointer; }
+        .ct-sort { border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; white-space: nowrap; }
+        .ct-sort:hover, .ct-sort.on { color: var(--text-dark); }
+        .ct-who { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .ct-min { display: flex; flex-direction: column; min-width: 0; }
+        .ct-min b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .ct-sub { font-size: 11.5px; color: var(--text-muted); white-space: nowrap; }
+        .ct-dark { color: var(--text-dark); font-size: 12px; }
+        .ct-docs { display: flex; align-items: center; gap: 8px; }
+        .ct-bar { width: 56px; height: 6px; border-radius: 9px; background: var(--border-light); overflow: hidden; flex-shrink: 0; }
+        .ct-bar i { display: block; height: 100%; background: var(--primary-teal); border-radius: 9px; }
+        .ct-act { text-align: right; white-space: nowrap; width: 1%; }
+        .ct-act .ct-next { margin-right: 4px; }
+        .ct-more { width: 28px; height: 28px; border: 0; border-radius: 7px; background: none; color: var(--text-muted); font-size: 16px; line-height: 1; cursor: pointer; vertical-align: middle; }
+        .ct-more:hover { background: var(--soft-fill); color: var(--text-dark); }
+        .ct-menu { position: fixed; z-index: 3000; min-width: 190px; padding: 5px; background: var(--surface); border: 1px solid var(--border-light); border-radius: 10px; box-shadow: 0 12px 24px -6px rgba(15, 23, 42, .18); }
+        .ct-menu button { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 7px 10px; border-radius: 6px; font: inherit; font-size: 13px; color: var(--text-dark); cursor: pointer; }
+        .ct-menu button:hover, .ct-menu button:focus { background: var(--soft-fill); outline: none; }
+        .ct-menu .ct-danger { color: var(--alert-red, #b42318); }
+        .ct-menu-sep { height: 1px; background: var(--border-light); margin: 4px 0; }
+        @media (max-width: 760px) { .ct th:nth-child(4), .ct td:nth-child(4), .ct th:nth-child(7), .ct td:nth-child(7) { display: none; } }
+    </style>
 </head>
 <body class="single-filer" id="sm">
     <!-- Dark mode opens the way you left it: the choice is kept in this browser under 'calcDarkMode'
@@ -4756,6 +4887,8 @@ TD Mastercard 1200"></textarea>
             <nav class="set-tabs" id="settingsTabs" role="tablist" aria-label="Settings">
                 <button type="button" role="tab" data-set="general" onclick="settingsShowTab('general')">General</button>
                 <button type="button" role="tab" data-set="links" onclick="settingsShowTab('links')">Email Links</button>
+                <button type="button" role="tab" data-set="wording" onclick="settingsShowTab('wording')">Email Wording</button>
+                <button type="button" role="tab" data-set="docs" onclick="settingsShowTab('docs')">Documents</button>
                 <button type="button" role="tab" data-set="creditors" onclick="settingsShowTab('creditors')">Common Creditors</button>
                 <button type="button" role="tab" data-set="rates" onclick="settingsShowTab('rates')">OSB Guidelines<span class="set-pill" id="railRatesAlert" hidden>Check</span></button>
                 <button type="button" role="tab" data-set="shortcuts" onclick="settingsShowTab('shortcuts')">Keyboard Shortcuts</button>
@@ -4825,6 +4958,9 @@ TD Mastercard 1200"></textarea>
                         <li><b>Copy Notes</b> (Alt+6) copies the internal case notes for your file.</li>
                         <li>On the Sales Sheet: Enter and the arrow keys move between cells like Excel, ticked rows can be changed together, and <b>Export → Copy for Sheets</b> copies the rows to paste into your Google Sheet (Export also has the Cycle Report and Excel).</li>
                         <li>Every shortcut can be changed in Settings → Keyboard Shortcuts.</li>
+                        <li>The words in any client email can be changed in Settings → Email Wording (Reset to Default brings them back).</li>
+                        <li>The documents asked for can be renamed, turned off, reordered or added to in Settings → Documents.</li>
+                        <li>In the intake, Enter moves to the next box. Clicking a box that holds a number selects it, so you can just type the new one.</li>
                     </ul>
                 </div>
             </div>
@@ -5485,7 +5621,7 @@ TD Mastercard 1200"></textarea>
                 </div>
                 <div id="savedIntakesPurgeNote" class="field-hint" style="display:none; margin-bottom: 12px; color: var(--text-dark);"></div>
                 <div class="income-rate-tabs load-tabs" role="tablist" aria-label="Which clients"><button type="button" class="income-rate-tab active" role="tab" aria-selected="true" data-tab="all" onclick="setLoadTab('all')">All<b id="loadTabAll"></b></button><button type="button" class="income-rate-tab" role="tab" aria-selected="false" data-tab="follow" onclick="setLoadTab('follow')" title="Quoted (Quote CP, Quote BK or Summary) before today, with no app filled or sign-up yet: the longest waiting first">To Follow Up<b id="loadTabFollow"></b></button><button type="button" class="income-rate-tab" role="tab" aria-selected="false" data-tab="app" onclick="setLoadTab('app')" title="App Filled clicked, and the sign-up not booked yet: the longest waiting first">App Filled<b id="loadTabApp"></b></button><button type="button" class="income-rate-tab" role="tab" aria-selected="false" data-tab="signed" onclick="setLoadTab('signed')">Booked<b id="loadTabSigned"></b></button></div>
-                <input type="text" id="savedIntakesSearchInput" placeholder="Search by name..." oninput="renderSavedIntakesList(this.value)" style="margin-bottom: 12px;" value="">
+                <input type="text" id="savedIntakesSearchInput" placeholder="Search name, email or creditor" oninput="renderSavedIntakesList(this.value)" style="margin-bottom: 12px;" value="">
                 <div id="savedIntakesList"><div class="field-hint">No saved intakes yet. Intakes are saved automatically once a Debtor's Name and Email are both entered.</div></div>
                 <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:12px; padding-top:12px; border-top:1px solid var(--border-light);">
                     <span id="savedIntakesRetentionNote" style="font-size:11px; line-height:1.45; color:var(--text-muted);"></span>
@@ -7803,6 +7939,8 @@ TD Mastercard 1200"></textarea>
         const SETTINGS_TABS = [
             { k: 'general' },
             { k: 'links', overlay: 'linksModalOverlay', open: () => openLinksModal(), cancel: () => closeLinksModal() },
+            { k: 'wording' },
+            { k: 'docs' },
             { k: 'creditors', overlay: 'creditorsModalOverlay', open: () => openCreditorsModal(), cancel: () => closeCreditorsModal() },
             { k: 'rates', overlay: 'ratesModalOverlay', open: () => openRatesModal(), cancel: () => closeRatesModal() },
             { k: 'shortcuts', overlay: 'shortcutsModalOverlay', open: () => openShortcutsModal(), cancel: () => closeShortcutsModal() },
@@ -7841,6 +7979,8 @@ TD Mastercard 1200"></textarea>
             host.innerHTML = '';
             if (tab.k === 'general') { syncDarkModeSwitch(); syncCompactViewSwitch(); return; }
             if (tab.k === 'tracker') { settingsTrackerPanel(host); return; }
+            if (tab.k === 'wording') { renderWordingSettings(host); return; }
+            if (tab.k === 'docs') { renderDocsSettings(host); return; }
             const ov = document.getElementById(tab.overlay), panel = ov && ov.querySelector('.modal-panel');
             if (!panel) return;
             ov.dataset.hosted = '1';
@@ -9249,7 +9389,7 @@ function parseInternalNotes(text) {
             }
             const q = (query || '').trim().toLowerCase();
             let rows = all.filter(x => loadTab === 'all' || (loadTab === 'follow' ? x.st.kind === 'quoted' && x.st.due : loadTab === 'app' ? x.st.kind === 'app' : x.st.kind === 'signed'));
-            if (q) rows = rows.filter(x => x.e.name.toLowerCase().includes(q));
+            if (q) rows = rows.filter(x => clientMatches(x.e, q));
             if (rows.length === 0) {
                 container.innerHTML = `<div class="field-hint">${q ? `No saved intakes match "${escapeHtml(q)}"${loadTab === 'all' ? '' : ' here'}.`
                     : loadTab === 'follow' ? 'Nobody to follow up right now. A client you quote shows here from the next day, until they fill the app or sign up.'
@@ -10622,11 +10762,14 @@ function parseInternalNotes(text) {
         function undoMoveIn() {
             let kept = null; try { kept = JSON.parse(localStorage.getItem(MOVE_KEEP_KEY) || 'null'); } catch (e) {}
             if (!kept || !kept.items) return;
-            if (!confirm('Put back what this link had before the move? What came over from the HTML file is replaced.')) return;
+            const go = () => {
             Object.keys(localItems()).forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
             Object.keys(kept.items).forEach(k => { try { localStorage.setItem(k, kept.items[k]); } catch (e) {} });
             try { localStorage.removeItem(MOVE_KEEP_KEY); } catch (e) {}
             location.reload();
+            };
+            if (typeof showConfirmModal === 'function') showConfirmModal('Put back what this link had before the move? What came over from the HTML file is replaced.', go, { yes: 'Put Back' });
+            else if (confirm('Put back what this link had before the move? What came over from the HTML file is replaced.')) go();
         }
         maybeReceiveMove();
         window.addEventListener('load', renderMoveSetting);
@@ -18359,7 +18502,7 @@ div.WordSection1
 
         function buildEmailDocChecklistHtml() {
             return getRelevantChecklistItems().map(item =>
-                item.type === 'income' ? checklistIncomeRowHtml(item.parts) : checklistRowHtml(item.text)
+                item.type === 'income' ? checklistIncomeRowHtml(item.parts) : checklistRowHtml(escapeHtml(item.text))
             ).join('');
         }
 
@@ -18597,7 +18740,7 @@ This email is confidential and intended solely for the recipient named above. Fi
                 // app (the mail client) from a direct user action, not from
                 // inside an async .then() callback after it.
                 const copying = copyToClipboardRobust(html, text, 'Client Email');   // copy first, straight inside the click
-                const subject = encodeURIComponent((lastJointQuote ? 'Joint ' : '') + (isDivision1Quote() ? 'Division 1 Proposal Summary' : 'Consumer Proposal Summary'));
+                const subject = encodeURIComponent(wordingSubject('cp', (lastJointQuote ? 'Joint ' : '') + (isDivision1Quote() ? 'Division 1 Proposal Summary' : 'Consumer Proposal Summary')));
                 window.location.href = `mailto:${email}?subject=${subject}`;
 
                 copying.then(result => {
@@ -18915,6 +19058,986 @@ This email is confidential and intended solely for the recipient named above. Fi
         });
 
         // ============================================================
+        // EMAIL WORDING (Settings > Email Wording): your own words for any part of a client email. Each email's parts
+        // (its blocks) are listed below with their default words; a changed one replaces those words wherever the email
+        // has them, in the formatted email and the plain-text copy. {First Name} and the like fill in for each client.
+        // Kept in this browser (emailWording) and in its backups; never written into a file or the shareable copy.
+        // A block's words are matched loosely (tags like a spell-check span, ' or ’, &amp;), and a heading's plain-text
+        // copy is in capitals. Blocks marked drop can be left out of the email.
+        // ============================================================
+        const WORDING_KEY = 'emailWording';
+        let emailWording = {};
+        function loadEmailWording() {
+            try {
+                const o = JSON.parse(localStorage.getItem(WORDING_KEY) || 'null');
+                emailWording = o && typeof o === 'object' && o.e && typeof o.e === 'object' && !Array.isArray(o.e) ? o.e : {};
+            } catch (e) { emailWording = {}; }
+        }
+        loadEmailWording();
+        function keepEmailWording() {
+            try {
+                if (Object.keys(emailWording).length) localStorage.setItem(WORDING_KEY, JSON.stringify({ v: 1, e: emailWording, savedAt: Date.now() }));
+                else localStorage.removeItem(WORDING_KEY);
+                return true;
+            } catch (e) { return false; }
+        }
+        let wordingEmailsCache = null;
+        function wordingEmails() {
+            if (wordingEmailsCache) return wordingEmailsCache;
+            const H = { head: true }, NOTEXT = { text: false }, DROP = { drop: true };
+            const b = (id, label, def, o) => Object.assign({ id: id, label: label, def: def }, o || {});
+            const quote = (kind) => {
+                const cp = kind === 'cp', what = cp ? 'proposal' : 'bankruptcy';
+                return [
+                    b('headline', 'Headline', "You're one step away from being debt-free.", NOTEXT),
+                    b('greeting', 'Greeting', 'Hi {First Name},'),
+                    cp ? b('opening', 'Opening', 'Below is a summary of your {Proposal Name}, a federally regulated program that resolves your unsecured debts without taking on a new loan.')
+                       : b('opening', 'Opening', 'Below is a summary of your Bankruptcy, a federally regulated process that resolves your unsecured debts and provides you with a fresh financial start.',
+                           { alts: ['Below is a summary of bankruptcy for both of you, a federally regulated process that resolves your unsecured debts and provides you with a fresh financial start.'] }),
+                    cp ? b('fees', 'Fees Note', CP_FEES_TEXT, { note: 'A Division 1 quote keeps its own fees line (the retainer).' })
+                       : b('fees', 'Fees Note', 'This includes all administrative and trustee fees. There are no upfront costs or hidden fees to proceed.'),
+                    b('filedHead', 'Once Filed: Heading', "What Happens Once It's Filed", H),
+                    cp ? b('filed', 'Once Filed', 'Your creditors are legally required to stop all contact and can no longer sue you or garnish your wages. You will also no longer be responsible for any interest and late fees on all included debts, and everything gets consolidated into the single monthly payment shown above.')
+                       : b('filed', 'Once Filed', 'Your creditors are legally required to stop all contact and can no longer sue you or garnish your wages. You will also no longer be responsible for any interest and late fees on all included debts, and your obligations will be consolidated into the single monthly payment shown above for the duration of your bankruptcy.'),
+                    ...(cp ? [] : [
+                        b('review', 'Income Reviews', 'During your bankruptcy, your income will be reviewed once or twice. If your average monthly income has increased significantly at the time of those reviews, your payments may increase and your bankruptcy period could be extended.', DROP),
+                        b('taxes', 'Taxes and Refunds', 'Taxes will also be filed for all years you are in bankruptcy as well as any prior un-filed years. Any income tax, GST/HST refunds from those filings, will be directed to your creditors. Your GST/HST refunds will be returned to you upon discharge.', DROP)
+                    ]),
+                    b('creditHead', 'Credit: Heading', 'How This Will Affect Your Credit', H),
+                    cp ? b('credit', 'Credit', 'This stays on your credit report for 3 years after your final payment, or 6 years from filing, whichever comes first. We will guide you on rebuilding your credit throughout the program.', { note: 'A Division 1 quote keeps its own credit paragraph.' })
+                       : b('credit', 'Credit', 'A first-time bankruptcy comes off your credit report 6 years from the date of discharge. A second-time bankruptcy makes your first bankruptcy re-appear on your credit and both stay on your credit until 14 years after the discharge of the second bankruptcy. We will guide you on rebuilding your credit throughout the program.'),
+                    b('stepsHead', 'Next Steps: Heading', 'Next Steps', H),
+                    b('stepsSub', 'Next Steps: Line', '3 steps to get started'),
+                    b('step1t', 'Step 1: Title', 'Send us your documents'),
+                    b('step1', 'Step 1', 'Use the checklist below. Reply to this email with everything attached.'),
+                    b('step2t', 'Step 2: Title', 'Book your signing and make your first payment'),
+                    b('step2', 'Step 2', 'A short video call with a Licensed Insolvency Trustee, followed by your initial payment.'),
+                    b('step3t', 'Step 3: Title', cp ? 'Your proposal is filed' : 'Your bankruptcy is filed'),
+                    b('step3', 'Step 3', 'Your legal protections begin and you can no longer be pursued by creditors or collections.'),
+                    b('checkHead', 'Checklist: Heading', 'Your document checklist', H),
+                    b('checkNote', 'Checklist: Note', '(Please send only the documents that apply to your situation. If an item does not apply, you do not need to provide it)'),
+                    b('checkTip', 'Checklist: Tip', 'Most of these can be downloaded or captured via screenshot directly from your phone or online banking.', { text: false, drop: true }),
+                    b('formLine', 'Intake Form Line', 'Fill out the Intake form and send us your documents by replying to this email', NOTEXT),
+                    b('optHead', 'Optional Tips: Heading', 'Two optional things that may help', NOTEXT),
+                    b('bankHead', 'Bank Account: Heading', 'A no-fee bank account', NOTEXT),
+                    b('bank', 'Bank Account (Simplii)', `If you bank with one of the creditors included in your ${what}, it would be best to open an account elsewhere beforehand. If you do not owe anything to CIBC, Simplii Financial is a good option as they offer a no-fee chequing account, a $300 sign-up bonus, and access to CIBC ATMs since they are part of the same network.`, NOTEXT),
+                    b('wealth', 'Wealthsimple', 'If you do owe money to CIBC, Wealthsimple is a good alternative. It isn’t part of CIBC, and its chequing account has no monthly fees or minimum balance.', NOTEXT),
+                    b('cardHead', 'Credit Card: Heading', 'A card to start rebuilding credit', NOTEXT),
+                    b('neo', 'Neo Card', cp ? "Neo Financial's secured credit card is a straightforward way to build positive history while your proposal is active." : "Neo Financial's secured credit card is a straightforward way to build positive history during your bankruptcy.", NOTEXT),
+                    b('koho', 'KOHO', 'KOHO is another option: its Credit Building feature is a simple way to build your credit history.', NOTEXT),
+                    b('footer', 'Footer', BRAND_LEGAL_TEXT)
+                ];
+            };
+            const DMP_WHY = ["Your debts are under $10,000. At that size, a consumer proposal or bankruptcy usually isn’t worth it: there is less to save on a smaller debt, and a formal filing comes with its own costs.", "The equity in what you own is more than what you owe. In a bankruptcy, the part of your assets that isn’t protected by law can go to your creditors, and a consumer proposal has to offer your creditors at least what they would get in a bankruptcy. Either way, you would likely end up paying close to everything you owe, plus the cost of a formal filing.", "From what you shared, you may be able to repay what you owe in full with one manageable monthly payment, so a formal filing may not be needed.", "It isn’t a formal insolvency filing. Nothing goes on the public insolvency record, and you keep everything you own.", "It is generally easier on your credit than a consumer proposal or bankruptcy."];
+            wordingEmailsCache = [
+                { id: 'cp', label: 'Quote CP', subject: 'Consumer Proposal Summary', fields: ['First Name', 'Proposal Name', 'Monthly Payment', 'Settlement', 'Total Debt'], blocks: quote('cp'),
+                  subjectNote: 'A joint or Division 1 quote words the default subject its own way.' },
+                { id: 'bk', label: 'Quote BK', subject: 'Bankruptcy Summary', fields: ['First Name', 'Monthly Payment', 'Bankruptcy Cost', 'Total Debt', 'Term'], blocks: quote('bk') },
+                { id: 'summary', label: 'Summary', subject: 'Debt Relief Options', fields: ['First Name', 'Total Debt'], blocks: [
+                    b('greeting', 'Greeting', 'Hi {First Name},'),
+                    b('intro', 'Opening', 'Thank you for taking the time to provide all the information. Based on that, I have put together options that may be available to you.'),
+                    b('cpDesc', 'Consumer Proposal Card', "A legally binding agreement to repay a portion of what's owed, interest-free, over a fixed term.", NOTEXT),
+                    b('bkDesc', 'Bankruptcy Card', 'A legal process that clears eligible debts in exchange for surrendering non-exempt assets and any surplus income.', NOTEXT),
+                    b('diyDesc', 'Pay It Off Yourself Card', 'Keep paying every creditor directly, with no legal process involved.', NOTEXT),
+                    b('closing1', 'Closing', 'Every situation is different, and I am here to help you find the path that works best for you.', DROP),
+                    b('closing2', 'Closing: Last Line', 'I am happy to walk you through everything and answer any questions you may have.'),
+                    b('disclaimer', 'Footer', 'These are estimates only, based on the information provided today, and are not a formal proposal, offer, or legal advice.')
+                ] },
+                { id: 'dmp', label: 'Debt Management Plan', subject: 'Debt Management Plan', fields: ['First Name'], blocks: [
+                    b('headline', 'Headline', 'One payment, less interest, no formal filing.', NOTEXT),
+                    b('greeting', 'Greeting', 'Hi {First Name},'),
+                    b('intro', 'Opening', 'Thank you for taking the time to share your information. Based on it, I think a Debt Management Plan is a better fit for you than a consumer proposal or bankruptcy.'),
+                    b('how1', 'How It Works: Step 1', DMP_HOW[0]),
+                    b('how2', 'How It Works: Step 2', DMP_HOW[1]),
+                    b('whyHead', 'Why: Heading', 'Why it makes sense instead of a proposal or bankruptcy', H),
+                    b('whySmall', 'Why: Small Debts', DMP_WHY[0]),
+                    b('whyAssets', 'Why: Assets Worth More', DMP_WHY[1]),
+                    b('whyRepay', 'Why: Can Repay', DMP_WHY[2]),
+                    b('whyFiling', 'Why: No Filing', DMP_WHY[3]),
+                    b('whyCredit', 'Why: Credit', DMP_WHY[4]),
+                    b('knowHead', 'Things to Know: Heading', 'Things to know', H),
+                    b('know1', 'Things to Know 1', DMP_KNOW[0]),
+                    b('know2', 'Things to Know 2', DMP_KNOW[1]),
+                    b('know3', 'Things to Know 3', DMP_KNOW[2]),
+                    b('ccHead', 'Credit Canada: Heading', 'Talk to Credit Canada', NOTEXT),
+                    b('close1', 'Credit Canada', DMP_CLOSE_1),
+                    b('close2', 'Credit Canada: Referral Line', DMP_CLOSE_2, DROP),
+                    b('note', 'Footer', DMP_NOTE)
+                ] },
+                { id: 'consult', label: 'Email Consult', subject: 'Debt Relief, Email Consultation', fields: ['First Name'], blocks: [
+                    b('headline', 'Headline', 'Let’s figure out your best option.', NOTEXT),
+                    b('greeting', 'Greeting', 'Hi {First Name},'),
+                    b('intro1', 'Opening', 'If email is easier for you, that works perfectly fine. Answer the questions below, and I’ll review your situation and send you the options available to you, with an estimated monthly payment for each.'),
+                    b('intro2', 'Opening: Second Line', 'It takes about 5 minutes. There’s no obligation, and answering won’t affect your credit.', DROP),
+                    b('replyHead', 'How to Reply: Heading', 'How to reply', H),
+                    b('reply', 'How to Reply', 'Hit Reply and fill in each line, or just answer by number. Rough numbers are fine, and you can leave out anything that doesn’t apply. If you’re not sure about something, just say so.'),
+                    b('nextHead', 'What Happens Next: Heading', 'What happens next', H),
+                    b('nextSub', 'What Happens Next: Line', 'Here’s how it works', NOTEXT),
+                    b('s1t', 'Step 1: Title', 'Reply with your answers'),
+                    b('s1', 'Step 1', 'Whenever you’re ready, right in this email.'),
+                    b('s2t', 'Step 2: Title', 'I review your situation'),
+                    b('s2', 'Step 2', 'I’ll go through your debts, income, and assets to see which options fit.'),
+                    b('s3t', 'Step 3: Title', 'You get your options'),
+                    b('s3', 'Step 3', 'A summary by email with an estimated monthly payment for each, so you can compare them side by side.'),
+                    b('footer', 'Footer', 'This email is confidential and intended solely for the recipient named above.')
+                ], note: 'The questions themselves stay as they are: Import Reply reads the answers by them.' },
+                { id: 'confirm', label: 'Sign-Up Confirmation', subject: 'Your sign-up is confirmed', fields: ['First Name', 'Program', 'Meeting Date', 'First Payment Date'], blocks: [
+                    b('headline', 'Headline', 'You’re booked in, {First Name}.', { text: false, alts: ['You’re booked in.'] }),
+                    b('greeting', 'Greeting', 'Hi {First Name},'),
+                    b('intro', 'Opening', 'Thank you for choosing to move forward with your {Program}. Here’s what’s booked:'),
+                    b('note', 'Meeting Note', SIGNUP_CONFIRM_NOTE, DROP),
+                    b('footer', 'Footer', BRAND_LEGAL_TEXT)
+                ] },
+                { id: 'followup', label: 'Follow-Up', subject: 'Following up on your options', fields: ['First Name', 'Quote'], blocks: [
+                    b('headline', 'Headline', 'Any questions about your options?', NOTEXT),
+                    b('greeting', 'Greeting', 'Hi {First Name},'),
+                    b('p1', 'Opening', 'I wanted to follow up on {Quote}.'),
+                    b('p2', 'Middle', FOLLOW_UP_P2, DROP),
+                    b('p3', 'Closing', FOLLOW_UP_P3),
+                    b('footer', 'Footer', BRAND_LEGAL_TEXT)
+                ] },
+                { id: 'booking', label: 'Booking', subject: 'Booking your signing', fields: ['First Name'], blocks: [
+                    b('headline', 'Headline', 'Let’s book your signing, {First Name}.', { text: false, alts: ['Let’s book your signing.'] }),
+                    b('greeting', 'Greeting', 'Hi {First Name},'),
+                    b('p1', 'Opening', BOOKING_P1),
+                    b('p2', 'Closing', BOOKING_P2),
+                    b('footer', 'Footer', BRAND_LEGAL_TEXT)
+                ] },
+                { id: 'missing', label: 'What’s Missing', subject: 'Documents still needed', fields: ['First Name'], blocks: [
+                    b('headNone', 'Headline (Nothing In Yet)', 'Your document checklist', NOTEXT),
+                    b('headSome', 'Headline (Some In)', 'Just a few documents to go', NOTEXT),
+                    b('greeting', 'Greeting', 'Hi {First Name},'),
+                    b('thanks', 'Thanks (Some In)', 'Thank you for the documents you’ve sent so far.'),
+                    b('stillHead', 'Still Needed: Heading', 'Still needed', H),
+                    b('checkNote', 'Checklist: Note', '(Please send only the documents that apply to your situation. If an item does not apply, you do not need to provide it)'),
+                    b('checkTip', 'Checklist: Tip', 'Most of these can be downloaded or captured via screenshot directly from your phone or online banking.', { text: false, drop: true }),
+                    b('formLine', 'Intake Form Line', 'Fill out the Intake form and send us your documents by replying to this email'),
+                    b('footer', 'Footer', BRAND_LEGAL_TEXT)
+                ] }
+            ];
+            return wordingEmailsCache;
+        }
+        function wordingEmailDef(id) { return wordingEmails().find(e => e.id === id) || null; }
+        function wordingNorm(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+        // What {First Name} and the other fields stand for in this email, for this client (args: the builder's own)
+        function wordingFieldValues(id, args) {
+            const txt = elId => { const el = document.getElementById(elId); return el ? String(el.innerText || el.textContent || '').trim() : ''; };
+            const f = args && args[0] && typeof args[0] === 'object' ? args[0] : {};
+            const v = { 'First Name': id === 'followup' || id === 'booking' ? followUpName(f) : getGreetingName() };
+            if (id === 'cp') {
+                v['Proposal Name'] = (lastJointQuote ? 'joint ' : '') + (isDivision1Quote() ? 'Division 1 Proposal' : 'Consumer Proposal');
+                v['Monthly Payment'] = txt('clientCpMonthly').replace(/\s*\/\s*mo$/, '');
+                v['Settlement'] = txt('clientCpTotal');
+                v['Total Debt'] = txt('clientTotalDebt');
+            } else if (id === 'bk') {
+                const rows = getBkPaymentBreakdownRows();
+                v['Monthly Payment'] = rows.length <= 1 ? (rows[0] ? rows[0].value : '$0') : rows.map(r => `${r.label}: ${r.value}`).join(', ');
+                v['Bankruptcy Cost'] = txt('clientBkTotal');
+                v['Total Debt'] = txt('clientTotalDebt');
+                v['Term'] = txt('clientBkDuration');
+            } else if (id === 'summary') {
+                v['Total Debt'] = txt('clientTotalDebt');
+            } else if (id === 'confirm') {
+                const c = signupConfirmInfo();
+                v['Program'] = c.program; v['Meeting Date'] = signupDayText(c.meet); v['First Payment Date'] = signupDayText(c.pay);
+            } else if (id === 'followup') {
+                v['Quote'] = followUpWhat(f);
+            }
+            return v;
+        }
+        // Words with {fields} filled in: plain text, or escaped HTML (line breaks as <br>)
+        function wordingResolve(str, vals, isHtml) {
+            const keys = {};
+            Object.keys(vals || {}).forEach(k => { keys[k.toLowerCase()] = vals[k]; });
+            return String(str).split(/(\{[^{}\n]+\})/).map(part => {
+                const m = /^\{([^{}\n]+)\}$/.exec(part), key = m ? m[1].trim().toLowerCase() : null;
+                if (key !== null && Object.prototype.hasOwnProperty.call(keys, key)) { const x = String(keys[key]); return isHtml ? escapeHtml(x) : x; }
+                return isHtml ? escapeHtml(part).replace(/\r?\n/g, '<br>') : part;
+            }).join('');
+        }
+        // A pattern for some words as they appear in an email: any spaces, inline tags (not a paragraph, cell or line
+        // break) between words, ' or ’, & or &amp;, " or “ ”
+        function wordingPattern(plain) {
+            const words = String(plain).trim().split(/\s+/).filter(Boolean);
+            if (!words.length) return '';
+            const ch = c => c === "'" || c === '’' || c === '‘' ? "(?:'|’|‘|&#39;|&#x27;|&rsquo;|&lsquo;)"
+                : c === '&' ? '(?:&amp;|&)' : c === '"' || c === '“' || c === '”' ? '(?:"|“|”|&quot;)'
+                : c === '<' ? '&lt;' : c === '>' ? '&gt;' : c.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&');
+            return words.map(w => Array.from(w).map(ch).join('')).join('(?:\\s|&nbsp;|<(?!\\/?(?:p|td|tr|table|div|br)\\b)[^>]+>)+');
+        }
+        // A block left out: its paragraph goes (or its line, in the plain text), not just the words
+        function wordingDropMarks(str, isHtml) {
+            if (isHtml) {
+                str = str.replace(/<p\b[^>]*>(?:(?!<\/p>)[\s\S])*?\u0003(?:(?!<\/p>)[\s\S])*?<\/p>/g, p => p.replace(/<[^>]+>|&nbsp;|\s|\u0003/g, '') === '' ? '' : p);
+                return str.replace(/\u0003/g, '');
+            }
+            const lines = str.split('\n'), out = [];
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i];
+                if (line.indexOf('\u0003') < 0) { out.push(line); continue; }
+                const rest = line.replace(/\u0003/g, '');
+                if (rest.trim() !== '') { out.push(rest); continue; }
+                if (out.length && out[out.length - 1].trim() === '' && i + 1 < lines.length && lines[i + 1].trim() === '') i++;   // no double gap
+            }
+            return out.join('\n');
+        }
+        function applyEmailWording(id, str, isHtml, args) {
+            const custom = emailWording[id];
+            if (typeof str !== 'string' || !custom || typeof custom !== 'object') return str;
+            const def = wordingEmailDef(id);
+            if (!def) return str;
+            let vals = null, drops = false;
+            const reps = [];
+            def.blocks.forEach(blk => {
+                if (!Object.prototype.hasOwnProperty.call(custom, blk.id)) return;
+                const val = custom[blk.id];
+                if (!(val === false && blk.drop) && !(typeof val === 'string' && val.trim())) return;
+                if (isHtml ? blk.html === false : blk.text === false) return;
+                if (!vals) vals = wordingFieldValues(id, args);
+                const pats = [blk.def].concat(blk.alts || [])
+                    .map(d => wordingResolve(d, vals, false)).map(d => (!isHtml && blk.head ? d.toUpperCase() : d))
+                    .sort((a, z) => z.length - a.length).map(wordingPattern).filter(Boolean);
+                if (!pats.length) return;
+                const rx = new RegExp(pats.join('|'), 'g');
+                if (val === false) { str = str.replace(rx, '\u0003'); drops = true; return; }
+                let rep = wordingResolve(val.trim(), vals, isHtml);
+                if (!isHtml && blk.head) rep = rep.toUpperCase();
+                const n = reps.push(rep) - 1;
+                str = str.replace(rx, () => '\u0001' + n + '\u0002');   // placed last, so new words are never matched again
+            });
+            if (drops) str = wordingDropMarks(str, isHtml);
+            return str.replace(/\u0001(\d+)\u0002/g, (m, n) => reps[+n]);
+        }
+        // The subject: the one set for this email (fields filled in), or the usual one
+        function wordingSubject(id, fallback, args) {
+            const c = emailWording[id] && emailWording[id].subject;
+            if (typeof c !== 'string' || !c.trim()) return fallback;
+            try { return wordingNorm(wordingResolve(c, wordingFieldValues(id, args || []), false)) || fallback; } catch (e) { return fallback; }
+        }
+        [['cp', 'buildClientEmailHtml', 'buildClientEmailText'], ['bk', 'buildBkEmailHtml', 'buildBkEmailText'],
+         ['summary', 'buildOptionsSummaryVisualHtml', 'buildOptionsSummaryVisualText'], ['dmp', 'buildDmpEmailHtml', 'buildDmpEmailText'],
+         ['consult', 'buildConsultEmailHtml', 'buildConsultEmailText'], ['confirm', 'buildSignupConfirmEmailHtml', 'buildSignupConfirmEmailText'],
+         ['followup', 'buildFollowUpEmailHtml', 'buildFollowUpEmailText'], ['booking', 'buildBookingEmailHtml', 'buildBookingEmailText'],
+         ['missing', 'buildMissingDocsEmailHtml', 'buildMissingDocsEmailText']].forEach(([id, h, t]) => {
+            [[h, true], [t, false]].forEach(([name, isHtml]) => {
+                const orig = window[name];
+                if (typeof orig === 'function') window[name] = function () {
+                    const out = orig.apply(this, arguments);
+                    try { return applyEmailWording(id, out, isHtml, arguments); } catch (e) { return out; }
+                };
+            });
+        });
+
+        // ---- The Settings tab: the emails on the left; the subject and each block of the one picked on the right ----
+        const wordingUI = { email: 'cp', open: 'opening', draft: null };
+        function wordingDraft() { if (!wordingUI.draft) wordingUI.draft = JSON.parse(JSON.stringify(emailWording || {})); return wordingUI.draft; }
+        // Only the real changes: words that differ from the default, a block left out, a new subject
+        function wordingClean(all) {
+            const out = {};
+            wordingEmails().forEach(e => {
+                const c = all && all[e.id];
+                if (!c || typeof c !== 'object') return;
+                const o = {};
+                if (typeof c.subject === 'string' && wordingNorm(c.subject) && wordingNorm(c.subject) !== wordingNorm(e.subject)) o.subject = c.subject.trim();
+                e.blocks.forEach(blk => {
+                    const v = c[blk.id];
+                    if (v === false && blk.drop) o[blk.id] = false;
+                    else if (typeof v === 'string' && wordingNorm(v) && wordingNorm(v) !== wordingNorm(blk.def)) o[blk.id] = v.trim();
+                });
+                if (Object.keys(o).length) out[e.id] = o;
+            });
+            return out;
+        }
+        function wordingDirty() { return !!wordingUI.draft && JSON.stringify(wordingClean(wordingUI.draft)) !== JSON.stringify(wordingClean(emailWording)); }
+        function wordingIsChanged(e, key, v) {
+            if (key === 'subject') return typeof v === 'string' && !!wordingNorm(v) && wordingNorm(v) !== wordingNorm(e.subject);
+            const blk = e.blocks.find(x => x.id === key);
+            return !!blk && ((v === false && blk.drop) || (typeof v === 'string' && !!wordingNorm(v) && wordingNorm(v) !== wordingNorm(blk.def)));
+        }
+        function wordingEmailChanged(e, c) { return !!c && Object.keys(c).some(k => wordingIsChanged(e, k, c[k])); }
+        function wordingRowHtml(e, blk, cur) {
+            const v = cur[blk.id], off = v === false && blk.drop, text = typeof v === 'string' && wordingNorm(v) ? v : blk.def;
+            const changed = wordingIsChanged(e, blk.id, v), open = wordingUI.open === blk.id;
+            const chips = e.fields.map(f => `<button type="button" class="ew-chip" onmousedown="event.preventDefault()" onclick="wordingInsert('${f}')">${escapeHtml(f)}</button>`).join('');
+            return `<div class="ew-row${open ? ' open' : ''}${changed ? ' changed' : ''}" data-b="${blk.id}">
+                <button type="button" class="ew-row-head" onclick="wordingToggle('${blk.id}')" aria-expanded="${open}"><b>${escapeHtml(blk.label)}</b><span class="ew-chg">${off ? 'Left Out' : 'Changed'}</span><span class="ew-prev">${escapeHtml(off ? 'Left out of the email' : text)}</span><span class="ew-chev" aria-hidden="true">›</span></button>
+                ${open ? `<div class="ew-row-body">
+                    <textarea class="ew-ta" id="ewTa" rows="${Math.min(8, Math.max(2, Math.ceil(text.length / 72)))}" spellcheck="true" oninput="wordingInput(this, '${blk.id}')"${off ? ' disabled' : ''}>${escapeHtml(text)}</textarea>
+                    <div class="ew-row-acts">${off ? '' : `<span class="ew-ins">Insert:</span>${chips}`}<span class="ew-right">${blk.drop ? `<label class="ew-off"><input type="checkbox"${off ? ' checked' : ''} onchange="wordingLeaveOut('${blk.id}', this.checked)"> Leave Out</label>` : ''}<button type="button" class="ew-reset" onclick="wordingReset('${blk.id}')">Reset to Default</button></span></div>
+                    ${blk.note ? `<div class="ew-note">${escapeHtml(blk.note)}</div>` : ''}
+                    <div class="ew-def"><b>Default:</b> ${escapeHtml(blk.def)}</div>
+                </div>` : ''}
+            </div>`;
+        }
+        function renderWordingSettings(host) {
+            host = host || document.getElementById('settingsHost');
+            if (!host) return;
+            const emails = wordingEmails(), d = wordingDraft();
+            const e = emails.find(x => x.id === wordingUI.email) || emails[0];
+            wordingUI.email = e.id;
+            const cur = d[e.id] || {}, subjChanged = wordingIsChanged(e, 'subject', cur.subject);
+            host.innerHTML = `<div class="set-card ew-card">
+                <h3 class="set-h">Email Wording</h3>
+                <p class="ew-sub">Change the words in each client email. The numbers, links, checklist and layout stay automatic. Changes are kept in this browser (and its backups).</p>
+                <div class="ew-grid">
+                    <div class="ew-list" role="tablist" aria-label="Emails">${emails.map(x => `<button type="button" role="tab" class="ew-item${x.id === e.id ? ' active' : ''}" aria-selected="${x.id === e.id}" onclick="wordingPick('${x.id}')">${escapeHtml(x.label)}<span class="ew-dot"${wordingEmailChanged(x, d[x.id]) ? '' : ' hidden'} title="Changed"></span></button>`).join('')}</div>
+                    <div class="ew-edit">
+                        <div class="ew-subj${subjChanged ? ' changed' : ''}">
+                            <label class="ew-lbl" for="ewSubject">Subject<span class="ew-chg">Changed</span><span class="ew-sp"></span><button type="button" class="ew-reset" onclick="wordingReset('subject')">Reset to Default</button></label>
+                            <input type="text" id="ewSubject" class="ew-in" value="${escapeHtml(subjChanged ? cur.subject : e.subject)}" oninput="wordingInput(this, 'subject')" spellcheck="true">
+                            ${e.subjectNote ? `<div class="ew-note">${escapeHtml(e.subjectNote)}</div>` : ''}
+                        </div>
+                        <div class="ew-blocks">${e.blocks.map(blk => wordingRowHtml(e, blk, cur)).join('')}</div>
+                        ${e.note ? `<div class="ew-note" style="margin-top:10px;">${escapeHtml(e.note)}</div>` : ''}
+                        <div class="ew-foot"><span class="ew-hint">An empty box keeps the default words.${wordingEmailChanged(e, cur) ? ` <button type="button" class="ew-reset ew-reset-all" onclick="wordingResetEmail()">Reset This Email</button>` : ''}</span>
+                            <button type="button" class="btn btn-outline" id="ewCancel" onclick="wordingCancel()">Cancel</button><button type="button" class="btn btn-green" id="ewSave" onclick="wordingSave()">Save</button></div>
+                    </div>
+                </div>
+            </div>`;
+            wordingSyncFoot();
+        }
+        function wordingSyncFoot() {
+            const dirty = wordingDirty(), s = document.getElementById('ewSave'), c = document.getElementById('ewCancel');
+            if (s) s.disabled = !dirty;
+            if (c) c.disabled = !dirty;
+        }
+        function wordingRerender(focus) {
+            renderWordingSettings();
+            if (focus) { const ta = document.getElementById('ewTa'); if (ta && !ta.disabled) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } }
+        }
+        function wordingPick(id) {
+            wordingUI.email = id;
+            const e = wordingEmailDef(id);
+            wordingUI.open = e && e.blocks.some(x => x.id === 'opening') ? 'opening' : null;
+            wordingRerender(false);
+        }
+        function wordingToggle(bid) { wordingUI.open = wordingUI.open === bid ? null : bid; wordingRerender(wordingUI.open === bid); }
+        function wordingInput(el, key) {
+            const d = wordingDraft(), e = wordingEmailDef(wordingUI.email);
+            if (!e) return;
+            (d[e.id] = d[e.id] || {})[key] = el.value;
+            const changed = wordingIsChanged(e, key, el.value);
+            if (key === 'subject') { const w = el.closest('.ew-subj'); if (w) w.classList.toggle('changed', changed); }
+            else {
+                const row = el.closest('.ew-row');
+                if (row) { row.classList.toggle('changed', changed); const p = row.querySelector('.ew-prev'); if (p) p.textContent = wordingNorm(el.value) ? el.value : e.blocks.find(x => x.id === key).def; }
+            }
+            const item = document.querySelector(`.ew-item[aria-selected="true"] .ew-dot`);
+            if (item) item.hidden = !wordingEmailChanged(e, d[e.id]);
+            wordingSyncFoot();
+        }
+        function wordingInsert(field) {
+            const ta = document.getElementById('ewTa');
+            if (!ta || ta.disabled) return;
+            const s = ta.selectionStart != null ? ta.selectionStart : ta.value.length, en = ta.selectionEnd != null ? ta.selectionEnd : s;
+            ta.setRangeText('{' + field + '}', s, en, 'end');
+            ta.focus();
+            wordingInput(ta, ta.closest('.ew-row').dataset.b);
+        }
+        function wordingReset(key) {
+            const d = wordingDraft(), c = d[wordingUI.email];
+            if (c) delete c[key];
+            wordingRerender(key !== 'subject' && wordingUI.open === key);
+        }
+        function wordingLeaveOut(bid, on) {
+            const d = wordingDraft(), c = d[wordingUI.email] = d[wordingUI.email] || {};
+            if (on) c[bid] = false; else delete c[bid];
+            wordingRerender(!on);
+        }
+        function wordingResetEmail() { const d = wordingDraft(); delete d[wordingUI.email]; wordingRerender(false); }
+        function wordingSave(quiet) {
+            if (!wordingUI.draft) return;
+            emailWording = wordingClean(wordingUI.draft);
+            const ok = keepEmailWording();
+            wordingUI.draft = null;
+            if (getAppView() === 'settings' && settingsTab === 'wording') wordingRerender(false);
+            if (!ok) showAlertModal('The email wording couldn\u2019t be kept in this browser (its storage is full or switched off).');
+            else if (!quiet) showCopiedToast('Email wording saved');
+        }
+        function wordingCancel() { wordingUI.draft = null; wordingRerender(false); }
+        // Leaving the tab (or the page) with changes not saved yet keeps them
+        (function () {
+            const showTab = settingsShowTab;
+            settingsShowTab = function (k) { if (settingsTab === 'wording' && k !== 'wording' && wordingDirty()) wordingSave(); return showTab.apply(this, arguments); };
+            const switchView = switchAppView;
+            switchAppView = function (v) { if (v !== 'settings' && settingsTab === 'wording' && wordingDirty()) wordingSave(); return switchView.apply(this, arguments); };
+            window.addEventListener('pagehide', () => { if (wordingDirty()) wordingSave(true); });
+        })();
+
+        // ============================================================
+        // DOCUMENT CHECKLIST (Settings > Documents): rename a document, turn one off, change the order, or add your own
+        // with when it's asked. The Documents box, the quote emails, Email What's Missing and the Sales Sheet all follow,
+        // through getRelevantChecklistItems. A renamed document keeps its ticks: each one keeps its usual words as its key.
+        // Kept in this browser (docChecklist) and its backups; never in a file or the shareable copy.
+        // ============================================================
+        const DOCS_KEY = 'docChecklist';
+        let docChecklist = {};
+        function loadDocChecklist() {
+            try { const o = JSON.parse(localStorage.getItem(DOCS_KEY) || 'null'); docChecklist = o && typeof o === 'object' && !Array.isArray(o) ? o : {}; }
+            catch (e) { docChecklist = {}; }
+        }
+        loadDocChecklist();
+        let docsBuiltinsCache = null;
+        // The usual documents, in their usual order. k: the document's key (its usual words; # for a group)
+        function docsBuiltins() {
+            if (docsBuiltinsCache) return docsBuiltinsCache;
+            const L = [
+                { k: "Photo ID (driver's license, provincial ID, or passport)", when: 'Everyone' },
+                { k: '#income', text: 'Proof of income', when: 'Each kind of income' },
+                { k: 'A void cheque/direct deposit form from an account you do not owe money to', when: 'Everyone' },
+                { k: 'Car ownership/vehicle registration slip', when: 'Has a vehicle' },
+                { k: 'Account numbers and balances for each credit card and loan', when: 'Everyone' },
+                { k: "Last year's Notice of Assessment", when: 'Owes CRA income tax' },
+                { k: 'GST/HST owing letter', when: 'Owes CRA GST/HST' },
+                { k: 'CERB owing letter', when: 'Owes CERB' },
+                { k: 'Most recent RRSP, TFSA, or RESP statement', when: 'Has an RRSP, TFSA or RESP' },
+                { k: 'Proof of value for any other declared assets', when: 'Has other assets' },
+                { k: '#investment', text: '{Investment} Most recent statement or screenshot', when: 'Each other investment', field: 'Investment' },
+                { k: '#expense', text: '3 months proof of payment ({Expense})', when: 'Each non-discretionary expense', field: 'Expense' },
+                { k: '3 months proof of payment for non-discretionary expense', when: 'An expense with no type' },
+                { k: 'Most recent mortgage statement or online balance screenshot', when: 'Owns a home with a mortgage' }
+            ];
+            const sdWhen = { 'HELOC': 'Has a HELOC', 'Property Tax': 'Owes property tax', '2nd Mortgage': 'Has a 2nd mortgage', 'Private Lender': 'Has a private lender loan' };
+            Object.keys(SECURED_DEBT_DOCS).forEach(t => L.push({ k: SECURED_DEBT_DOCS[t], when: sdWhen[t] || ('Has ' + t) }));
+            L.push({ k: 'Property valuation (realtor appraisal/assessment or letter of opinion)', when: 'Owns a home' });
+            L.push({ k: 'Completed Intake Form', when: 'Intake form is on' });
+            L.forEach(x => { if (!x.text) x.text = x.k; });
+            return (docsBuiltinsCache = L);
+        }
+        // Proof of income: each kind of income's document, known by its usual words
+        function docsIncomeKinds() {
+            return [
+                { k: 'employed', label: 'Employed', text: '3 recent paystubs' },
+                { k: 'selfEmployed', label: 'Self-employed', text: INCOME_SOURCE_TYPES.selfEmployed.doc },
+                { k: 'pension', label: 'Pension or assistance', text: '1 month of your most recent bank statement' },
+                { k: 'cpp', label: 'CPP', text: INCOME_SOURCE_TYPES.cpp.doc },
+                { k: 'oas', label: 'OAS', text: INCOME_SOURCE_TYPES.oas.doc },
+                { k: 'cppOas', label: 'CPP/OAS', text: INCOME_SOURCE_TYPES.cppOas.doc, hide: true },
+                { k: 'other', label: 'Other income', text: INCOME_SOURCE_TYPES.other.doc }
+            ];
+        }
+        // When one of your own documents is asked
+        const DOCS_WHEN = [['all', 'Everyone'], ['employed', 'Employed'], ['self', 'Self-Employed'], ['notWorking', 'Retired or Not Working'],
+            ['couple', 'Married or Common-Law'], ['separated', 'Separated or Divorced'], ['kids', 'Has Children'], ['vehicle', 'Has a Vehicle'],
+            ['home', 'Owns a Home'], ['investments', 'Has Investments'], ['cra', 'Owes CRA'], ['student', 'Has Student Loans'], ['expenses', 'Has Non-Discretionary Expenses']];
+        function docsWhenTrue(w) {
+            const v = id => { const el = document.getElementById(id); return el ? el.value : ''; };
+            const emp = v('in_employmentStatus'), mar = v('in_maritalStatus');
+            switch (w) {
+                case 'employed': return /^Employed/.test(emp);
+                case 'self': return emp === 'Self-employed' || intakeIncomeSourcesList.some(src => src && src.type === 'selfEmployed' && !isUntouchedIncomeSource(src));
+                case 'notWorking': return ['Student', 'Retired', 'Not Employed', 'Not Employed (EI)', 'Not Employed (Disabled)'].indexOf(emp) >= 0;
+                case 'couple': return mar === 'Married' || mar === 'Common Law';
+                case 'separated': return mar === 'Separated' || mar === 'Divorced';
+                case 'kids': return (parseInt(v('in_childrenUnder18'), 10) || 0) + (parseInt(v('in_childrenOver18'), 10) || 0) > 0;
+                case 'vehicle': return intakeVehiclesList.some(x => x && (x.value > 0 || x.loan > 0 || (x.notes && x.notes.trim() !== '') || (x.creditor && x.creditor.trim() !== '')));
+                case 'home': return ownsRealEstate();
+                case 'investments': return getVal('in_rrspContrib') > 0 || getVal('in_tfsaVal') > 0 || getVal('in_respVal') > 0 || getVal('in_otherVal') > 0 || intakeInvestmentsList.some(i => i && i.name && i.name.trim() !== '');
+                case 'cra': return intakeDebtsList.some(d => d && /\bCRA\b|canada revenue/i.test(d.name || ''));
+                case 'student': return getVal('in_studentLoanAmount') > 0;
+                case 'expenses': return nonDiscItems().length > 0;
+                default: return true;
+            }
+        }
+        function docsGroupKey(text) {   // the investment and expense documents are one each, whatever the name in them
+            if (/ Most recent statement or screenshot$/.test(text)) return '#investment';
+            if (/^3 months proof of payment \(.+\)$/.test(text)) return '#expense';
+            return text;
+        }
+        function docsAllKeys(cfg) { return docsBuiltins().map(x => x.k).concat(((cfg || {}).custom || []).filter(c => c && c.id).map(c => 'custom:' + c.id)); }
+        function docsOrderFor(cfg) {   // every document's place: yours as you put them, anything new after the one before it
+            const keys = docsAllKeys(cfg), have = new Set(keys), seen = new Set();
+            const ord = (Array.isArray((cfg || {}).order) ? cfg.order : []).filter(k => have.has(k) && !seen.has(k) && seen.add(k));
+            keys.forEach((k, i) => {
+                if (ord.indexOf(k) >= 0) return;
+                let at = -1;
+                for (let t = i - 1; t >= 0; t--) { const p = ord.indexOf(keys[t]); if (p >= 0) { at = p; break; } }
+                ord.splice(at + 1, 0, k);
+            });
+            return ord;
+        }
+        function applyDocChecklist(items) {
+            const cfg = docChecklist || {}, text = cfg.text || {}, off = Array.isArray(cfg.off) ? cfg.off : [], inc = cfg.income || {};
+            const byText = {};
+            docsIncomeKinds().forEach(x => { byText[x.text] = x.k; });
+            const out = [];
+            items.forEach((item, i) => {
+                if (item.type === 'income') {
+                    if (off.indexOf('#income') >= 0) return;
+                    out.push(Object.assign({}, item, { bkey: '#income', i: i, parts: (item.parts || []).map(part => {
+                        const kind = byText[part.text], t = kind && typeof inc[kind] === 'string' && inc[kind].trim() ? inc[kind].trim() : part.text;
+                        return Object.assign({}, part, { key: part.label + '|' + part.text, text: t });
+                    }) }));
+                    return;
+                }
+                const g = docsGroupKey(item.text);
+                if (off.indexOf(g) >= 0) return;
+                const c = typeof text[g] === 'string' && text[g].trim() ? text[g].trim() : '';
+                let t = item.text;
+                if (c && g === '#investment') t = c.replace(/\{investment\}/gi, () => item.text.replace(/ Most recent statement or screenshot$/, ''));
+                else if (c && g === '#expense') t = c.replace(/\{expense\}/gi, () => item.text.replace(/^3 months proof of payment \((.+)\)$/, '$1'));
+                else if (c) t = c;
+                out.push(Object.assign({}, item, { key: item.text, bkey: g, text: t, i: i }));
+            });
+            (cfg.custom || []).forEach((c, j) => {
+                if (!c || !c.id || !String(c.text || '').trim() || off.indexOf('custom:' + c.id) >= 0 || !docsWhenTrue(c.when)) return;
+                out.push({ type: 'simple', key: 'custom:' + c.id, bkey: 'custom:' + c.id, text: String(c.text).trim(), i: 1000 + j });
+            });
+            if (!Array.isArray(cfg.order) || !cfg.order.length) return out;
+            const rank = {};
+            docsOrderFor(cfg).forEach((k, n) => { rank[k] = n; });
+            const r = x => { const k = x.bkey === '3 months proof of payment for non-discretionary expense' ? '#expense' : x.bkey; return rank[k] != null ? rank[k] : 9999; };
+            return out.map(x => ({ x: x, r: r(x) })).sort((a, z) => a.r - z.r || a.x.i - z.x.i).map(o => o.x);
+        }
+        (function () {
+            const orig = getRelevantChecklistItems;
+            getRelevantChecklistItems = function () {
+                const items = orig.apply(this, arguments);
+                try { return applyDocChecklist(items); } catch (e) { return items; }
+            };
+        })();
+
+        // ---- The Settings tab ----
+        const docsUI = { draft: null, income: false };
+        function docsDraft() { if (!docsUI.draft) docsUI.draft = JSON.parse(JSON.stringify(docsClean(docChecklist))); return docsUI.draft; }
+        // Only the real changes: new words, documents turned off, an order that isn't the usual one, your own documents
+        function docsClean(cfg) {
+            cfg = cfg || {};
+            const out = {}, B = docsBuiltins(), keys = new Set(docsAllKeys(cfg));
+            const text = {};
+            B.forEach(x => { const v = (cfg.text || {})[x.k]; if (x.k !== '#income' && typeof v === 'string' && wordingNorm(v) && wordingNorm(v) !== wordingNorm(x.text)) text[x.k] = v.trim(); });
+            if (Object.keys(text).length) out.text = text;
+            const income = {};
+            docsIncomeKinds().forEach(x => { const v = (cfg.income || {})[x.k]; if (typeof v === 'string' && wordingNorm(v) && wordingNorm(v) !== wordingNorm(x.text)) income[x.k] = v.trim(); });
+            if (Object.keys(income).length) out.income = income;
+            const custom = (cfg.custom || []).filter(c => c && c.id && String(c.text || '').trim()).map(c => ({ id: String(c.id), text: String(c.text).trim(), when: DOCS_WHEN.some(w => w[0] === c.when) ? c.when : 'all' }));
+            if (custom.length) out.custom = custom;
+            const live = new Set(docsAllKeys(out));
+            const off = (Array.isArray(cfg.off) ? cfg.off : []).filter((k, i, a) => keys.has(k) && live.has(k) && a.indexOf(k) === i);
+            if (off.length) out.off = off;
+            const usual = docsAllKeys(out), ord = docsOrderFor({ order: cfg.order, custom: out.custom });
+            if (ord.join('\n') !== usual.join('\n')) out.order = ord;
+            return out;
+        }
+        function docsDirty() { return !!docsUI.draft && JSON.stringify(docsClean(docsUI.draft)) !== JSON.stringify(docsClean(docChecklist)); }
+        function keepDocChecklist() {
+            try {
+                const c = docsClean(docChecklist);
+                if (Object.keys(c).length) localStorage.setItem(DOCS_KEY, JSON.stringify(Object.assign({ v: 1 }, c, { savedAt: Date.now() })));
+                else localStorage.removeItem(DOCS_KEY);
+                return true;
+            } catch (e) { return false; }
+        }
+        function docsJs(k) { return escapeHtml(String(k).replace(/\\/g, '\\\\').replace(/'/g, "\\'")); }   // a key inside onclick="...('key')"
+        function docsSwitch(key, on) {
+            return `<label class="dc-sw" title="${on ? 'Asked (click to turn it off)' : 'Turned off (click to ask for it again)'}"><input type="checkbox"${on ? ' checked' : ''} onchange="docsToggle('${docsJs(key)}', this.checked)" aria-label="Ask for this document"><span></span></label>`;
+        }
+        function docsRowHtml(key, d) {
+            const off = (d.off || []).indexOf(key) >= 0, grip = `<span class="dc-grip" title="Drag to move" onmousedown="docsGrip(this)" ontouchstart="docsGrip(this)">⋮⋮</span>`;
+            if (key.indexOf('custom:') === 0) {
+                const c = (d.custom || []).find(x => 'custom:' + x.id === key);
+                if (!c) return '';
+                return `<div class="dc-row dc-custom${off ? ' off' : ''}" data-k="${escapeHtml(key)}">${grip}
+                    <input type="text" class="dc-in" value="${escapeHtml(c.text || '')}" placeholder="Name the document" oninput="docsCustomInput('${escapeHtml(c.id)}', this.value)" aria-label="Document">
+                    <span class="dc-yours">Yours</span>
+                    <select class="dc-when-sel" onchange="docsCustomWhen('${escapeHtml(c.id)}', this.value)" aria-label="When it's asked">${DOCS_WHEN.map(w => `<option value="${w[0]}"${(c.when || 'all') === w[0] ? ' selected' : ''}>${escapeHtml(w[1])}</option>`).join('')}</select>
+                    ${docsSwitch(key, !off)}<button type="button" class="dc-del" title="Delete this document" onclick="docsDelete('${escapeHtml(c.id)}')" aria-label="Delete"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div>`;
+            }
+            const x = docsBuiltins().find(y => y.k === key);
+            if (!x) return '';
+            if (key === '#income') {
+                const inc = d.income || {}, changed = docsIncomeKinds().some(k => typeof inc[k.k] === 'string' && wordingNorm(inc[k.k]) && wordingNorm(inc[k.k]) !== wordingNorm(k.text));
+                const kinds = docsUI.income ? `<div class="dc-kinds">${docsIncomeKinds().filter(k => !k.hide).map(k => {
+                    const v = typeof inc[k.k] === 'string' && wordingNorm(inc[k.k]) ? inc[k.k] : k.text, ch = wordingNorm(v) !== wordingNorm(k.text);
+                    return `<div class="dc-kind${ch ? ' changed' : ''}"><span class="dc-kind-l">${escapeHtml(k.label)}</span><input type="text" class="dc-in" value="${escapeHtml(v)}" placeholder="${escapeHtml(k.text)}" oninput="docsIncomeInput('${k.k}', this)" aria-label="${escapeHtml(k.label)}"><button type="button" class="dc-reset" title="Back to the usual words" onclick="docsIncomeReset('${k.k}')">Reset</button></div>`;
+                }).join('')}</div>` : '';
+                return `<div class="dc-row${off ? ' off' : ''}${changed ? ' changed' : ''}" data-k="#income">${grip}
+                    <button type="button" class="dc-kinds-btn" onclick="docsToggleIncome()" aria-expanded="${docsUI.income}"><span>Proof of income</span><span class="dc-chg">Changed</span><span class="dc-kinds-hint">${docsUI.income ? 'Hide the kinds of income' : 'Set for each kind of income'} <span class="dc-chev${docsUI.income ? ' open' : ''}">›</span></span></button>
+                    <span class="dc-when">${escapeHtml(x.when)}</span>${docsSwitch(key, !off)}<span class="dc-gap"></span></div>${kinds}`;
+            }
+            const v = typeof (d.text || {})[key] === 'string' && wordingNorm(d.text[key]) ? d.text[key] : x.text, changed = wordingNorm(v) !== wordingNorm(x.text);
+            return `<div class="dc-row${off ? ' off' : ''}${changed ? ' changed' : ''}" data-k="${escapeHtml(key)}">${grip}
+                <input type="text" class="dc-in" value="${escapeHtml(v)}" placeholder="${escapeHtml(x.text)}" oninput="docsTextInput(this)" aria-label="Document"${x.field ? ` title="Keep {${x.field}} where its name goes"` : ''}>
+                <span class="dc-chg">Changed</span><span class="dc-when">${escapeHtml(x.when)}</span>${docsSwitch(key, !off)}<button type="button" class="dc-reset" title="Back to the usual words" onclick="docsTextReset('${docsJs(key)}')">Reset</button></div>`;
+        }
+        function renderDocsSettings(host) {
+            host = host || document.getElementById('settingsHost');
+            if (!host) return;
+            if (docsUI.draft && !docsDirty()) docsUI.draft = null;
+            const d = docsDraft();
+            host.innerHTML = `<div class="set-card dc-card">
+                <h3 class="set-h">Documents</h3>
+                <p class="ew-sub">What the quote emails, the Documents box and Email What’s Missing ask for. Rename a document, turn one off, drag ⋮⋮ to change the order, or add your own and pick when it’s asked. Ticks already made stay with each document.</p>
+                <div class="dc-list" id="dcList" ondragover="docsDragOver(event)" ondrop="event.preventDefault()">${docsOrderFor(d).map(k => docsRowHtml(k, d)).join('')}</div>
+                <div class="dc-add"><button type="button" class="btn btn-outline" onclick="docsAdd()"><span style="font-size:15px;margin-right:6px;color:var(--dark-teal)">+</span>Add Document</button></div>
+                <div class="ew-foot"><span class="ew-hint">An empty box keeps the usual words. <button type="button" class="ew-reset ew-reset-all" onclick="docsResetAll()">Reset All to Default</button></span>
+                    <button type="button" class="btn btn-outline" id="dcCancel" onclick="docsCancel()">Cancel</button><button type="button" class="btn btn-green" id="dcSave" onclick="docsSave()">Save</button></div>
+            </div>`;
+            docsSyncFoot();
+        }
+        function docsSyncFoot() {
+            const dirty = docsDirty(), s = document.getElementById('dcSave'), c = document.getElementById('dcCancel');
+            if (s) s.disabled = !dirty;
+            if (c) c.disabled = !dirty;
+        }
+        function docsRerender(focusSel) {
+            renderDocsSettings();
+            if (focusSel) { const el = document.querySelector(focusSel); if (el) el.focus(); }
+        }
+        function docsTextInput(el) {
+            const row = el.closest('.dc-row'), key = row.dataset.k, d = docsDraft(), x = docsBuiltins().find(y => y.k === key);
+            (d.text = d.text || {})[key] = el.value;
+            row.classList.toggle('changed', !!wordingNorm(el.value) && wordingNorm(el.value) !== wordingNorm(x.text));
+            docsSyncFoot();
+        }
+        function docsTextReset(key) { const d = docsDraft(); if (d.text) delete d.text[key]; docsRerender(); }
+        function docsIncomeInput(kind, el) {
+            const d = docsDraft(), k = docsIncomeKinds().find(x => x.k === kind);
+            (d.income = d.income || {})[kind] = el.value;
+            const ch = !!wordingNorm(el.value) && wordingNorm(el.value) !== wordingNorm(k.text);
+            el.closest('.dc-kind').classList.toggle('changed', ch);
+            const row = document.querySelector('.dc-row[data-k="#income"]');
+            if (row) row.classList.toggle('changed', docsIncomeKinds().some(x => { const v = d.income[x.k]; return typeof v === 'string' && wordingNorm(v) && wordingNorm(v) !== wordingNorm(x.text); }));
+            docsSyncFoot();
+        }
+        function docsIncomeReset(kind) { const d = docsDraft(); if (d.income) delete d.income[kind]; docsRerender(); }
+        function docsToggleIncome() { docsUI.income = !docsUI.income; docsRerender(); }
+        function docsToggle(key, on) {
+            const d = docsDraft(), off = (d.off = Array.isArray(d.off) ? d.off : []);
+            const i = off.indexOf(key);
+            if (on && i >= 0) off.splice(i, 1);
+            if (!on && i < 0) off.push(key);
+            const row = Array.from(document.querySelectorAll('.dc-row')).find(r => r.dataset.k === key);
+            if (row) row.classList.toggle('off', !on);
+            docsSyncFoot();
+        }
+        function docsAdd() {
+            const d = docsDraft(), id = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+            (d.custom = d.custom || []).push({ id: id, text: '', when: 'all' });
+            d.order = docsOrderFor(d);   // yours go last
+            docsRerender(`.dc-row[data-k="custom:${id}"] .dc-in`);
+        }
+        function docsCustomInput(id, v) { const c = (docsDraft().custom || []).find(x => x.id === id); if (c) c.text = v; docsSyncFoot(); }
+        function docsCustomWhen(id, w) { const c = (docsDraft().custom || []).find(x => x.id === id); if (c) c.when = w; docsSyncFoot(); }
+        function docsDelete(id) {
+            const d = docsDraft();
+            d.custom = (d.custom || []).filter(x => x.id !== id);
+            if (Array.isArray(d.order)) d.order = d.order.filter(k => k !== 'custom:' + id);
+            if (Array.isArray(d.off)) d.off = d.off.filter(k => k !== 'custom:' + id);
+            docsRerender();
+        }
+        // Drag a row by its ⋮⋮ to move it
+        let docsDragRow = null;
+        function docsGrip(grip) {
+            const row = grip.closest('.dc-row');
+            if (!row) return;
+            row.draggable = true;
+            row.ondragstart = e => { docsDragRow = row; row.classList.add('dragging'); try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', row.dataset.k); } catch (err) { /* old browsers */ } };
+            row.ondragend = () => {
+                row.classList.remove('dragging'); row.draggable = false; docsDragRow = null;
+                const keys = Array.from(document.querySelectorAll('#dcList > .dc-row')).map(r => r.dataset.k);
+                const d = docsDraft();
+                d.order = keys.concat(docsOrderFor(d).filter(k => keys.indexOf(k) < 0));
+                docsRerender();
+            };
+        }
+        function docsDragOver(e) {
+            if (!docsDragRow) return;
+            e.preventDefault();
+            const list = document.getElementById('dcList');
+            const rows = Array.from(list.querySelectorAll(':scope > .dc-row')).filter(r => r !== docsDragRow);
+            const after = rows.find(r => { const b = r.getBoundingClientRect(); return e.clientY < b.top + b.height / 2; });
+            const kinds = list.querySelector(':scope > .dc-kinds');
+            if (kinds) kinds.remove();
+            if (after) list.insertBefore(docsDragRow, after); else list.appendChild(docsDragRow);
+        }
+        function docsResetAll() {
+            showConfirmModal('Put every document back to the usual list? Your own documents are removed too.', () => { docsUI.draft = {}; docsRerender(); }, { yes: 'Reset All', no: 'Keep' });
+        }
+        function docsSave(quiet) {
+            if (!docsUI.draft) return;
+            docChecklist = docsClean(docsUI.draft);
+            const ok = keepDocChecklist();
+            docsUI.draft = null;
+            if (getAppView() === 'settings' && settingsTab === 'docs') docsRerender();
+            try { docsRenderKey = ''; renderDocsChecklist(); } catch (e) { /* the box catches up on the next change */ }
+            if (!ok) showAlertModal('The document list couldn\u2019t be kept in this browser (its storage is full or switched off).');
+            else if (!quiet) showCopiedToast('Documents saved');
+        }
+        function docsCancel() { docsUI.draft = null; docsRerender(); }
+        (function () {   // leaving the tab (or the page) with changes not saved yet keeps them
+            const showTab = settingsShowTab;
+            settingsShowTab = function (k) { if (settingsTab === 'docs' && k !== 'docs' && docsDirty()) docsSave(); return showTab.apply(this, arguments); };
+            const switchView = switchAppView;
+            switchAppView = function (v) { if (v !== 'settings' && settingsTab === 'docs' && docsDirty()) docsSave(); return switchView.apply(this, arguments); };
+            window.addEventListener('pagehide', () => { if (docsDirty()) docsSave(true); });
+        })();
+        // ============================================================
+        // ENTER MOVES FORWARD (v1_325): in the intake (and Income Calc), Enter goes to the next box, skipping the grey
+        // worked-out boxes, buttons, tick boxes and notes. A box that already holds a number is selected when you land
+        // on it (by Enter or by a click), so typing replaces it. The debt rows and type-ahead lists keep their own Enter.
+        // ============================================================
+        (function () {
+            const card = () => document.querySelector('.intake-card');
+            const SKIP_TYPES = /^(checkbox|radio|hidden|file|button|submit|reset|range|color|image|password|search)$/;
+            function usable(el) {
+                if (!el || el.disabled || el.readOnly || el.tabIndex < 0) return false;
+                if (el.tagName === 'INPUT' && SKIP_TYPES.test(el.type)) return false;
+                if (el.tagName !== 'INPUT' && el.tagName !== 'SELECT') return false;
+                if (!el.getClientRects().length) return false;
+                const st = getComputedStyle(el); return st.visibility !== 'hidden';
+            }
+            function modalOpen() {
+                return [...document.querySelectorAll('.modal-overlay')].some(o => getComputedStyle(o).display !== 'none');
+            }
+            function isNumberBox(el) {
+                return el && el.tagName === 'INPUT' && !SKIP_TYPES.test(el.type) && el.type !== 'date' && !el.readOnly
+                    && /^\s*\$?\s*-?[\d,]+(\.\d+)?\s*%?\s*$/.test(el.value || '');
+            }
+            function land(el) {
+                el.focus();
+                if (isNumberBox(el)) { try { el.select(); } catch (e) {} }
+            }
+            document.addEventListener('keydown', function (e) {
+                if (e.key !== 'Enter' || e.defaultPrevented || e.isComposing || e.shiftKey || e.ctrlKey || e.altKey || e.metaKey) return;
+                const t = e.target, c = card();
+                if (!c || !t || !c.contains(t) || t.closest('.intake-sticky-head') || !usable(t) || modalOpen()) return;
+                const all = [...c.querySelectorAll('input, select')].filter(usable);
+                const i = all.indexOf(t);
+                if (i < 0) return;
+                e.preventDefault();
+                if (i < all.length - 1) land(all[i + 1]);
+            });
+            // A click into a box that holds a number selects it (a drag to select part of it still works)
+            let pending = null;
+            document.addEventListener('mousedown', function (e) {
+                const t = e.target, c = card();
+                pending = (c && t && c.contains(t) && isNumberBox(t) && document.activeElement !== t) ? t : null;
+            }, true);
+            document.addEventListener('mouseup', function (e) {
+                const t = pending; pending = null;
+                if (!t || e.target !== t) return;
+                setTimeout(() => { if (document.activeElement === t && t.selectionStart === t.selectionEnd) { try { t.select(); } catch (x) {} } }, 0);
+            }, true);
+        })();
+        // ============================================================
+        // CLEARER CONFIRM BUTTONS (v1_325): the confirm pop-up's button says what it does (Delete, Load, Replace...)
+        // and is red only when something is deleted, removed or taken off; otherwise it's the usual green.
+        // ============================================================
+        (function () {
+            const orig = showConfirmModal;
+            function guess(msg) {
+                const m = String(msg || '').trim();
+                const first = (m.match(/^[A-Za-z]+/) || [''])[0].toLowerCase();
+                const danger = /\b(delete|erase|erases|remove|removed|cannot be undone|can\u2019t be undone|take (it )?back off|take .{0,60}off)\b/i.test(m);
+                const yes = { delete: 'Delete', load: 'Load', open: 'Open', remove: 'Remove', replace: 'Replace', restore: 'Restore', start: 'Start New',
+                    put: 'Put Back', take: 'Take Off' }[first] || (/replace it with/i.test(m) ? 'Replace' : /take .{0,80}off/i.test(m) ? 'Take Off' : null);
+                return { danger, yes };
+            }
+            showConfirmModal = function (message, onConfirm, opts) {
+                const g = guess(message);
+                const o = Object.assign({}, opts || {});
+                if (!o.yes && g.yes) o.yes = g.yes;
+                orig(message, onConfirm, o);
+                const btn = document.getElementById('confirmModalConfirmBtn');
+                const red = o.danger != null ? !!o.danger : g.danger;
+                btn.classList.toggle('btn-danger', red); btn.classList.toggle('btn-green', !red);
+            };
+        })();
+
+        // ============================================================
+        // CLIENTS TABLE (v1_323): on the Clients page the saved clients are a full-width table: sortable columns, the
+        // documents in, the next email to send, a ... menu per row, tick boxes to export or delete several at once, and
+        // Export to Excel (a .csv file). The Load window keeps its short list. Search (both) also finds an email or a creditor.
+        // ============================================================
+        let clientsSort = null;   // { col, dir }: a column header clicked; null keeps each tab's own order
+        const clientsSel = new Set();
+        function clientMatches(e, q) {
+            const words = String(q || '').toLowerCase().split(/\s+/).filter(Boolean);
+            if (!words.length) return true;
+            const s = e.snapshot || {}, f = s.fields || {};
+            const debts = ((s.lists && s.lists.intakeDebtsList) || []).map(d => d && d.name).filter(Boolean);
+            const hay = [e.name, e.email, f.in_debtorEmail].concat(debts).filter(Boolean).join(' ').toLowerCase();
+            return words.every(w => hay.includes(w));
+        }
+        // Documents in, of the documents asked for, kept with each auto-save (older saves: the ticks alone)
+        (function () {
+            const cap = captureIntakeSnapshot;
+            captureIntakeSnapshot = function () {
+                const snap = cap.apply(this, arguments);
+                try { const items = docsItems(), map = docsInMap(); snap.docs = { n: items.filter(d => map[d.key]).length, total: items.length }; } catch (e) { /* none */ }
+                return snap;
+            };
+        })();
+        function clientDocs(e) {
+            const s = e.snapshot || {};
+            if (s.docs && s.docs.total) return { n: Math.min(s.docs.n, s.docs.total), total: s.docs.total };
+            let n = 0;
+            try { n = Object.keys(JSON.parse((s.fields || {}).in_docsIn || '{}')).length; } catch (err) { n = 0; }
+            return { n: n, total: 0 };
+        }
+        function clientQuoteParts(f) {
+            const w = f.in_signupWhat || f.in_quotedWhat || '';
+            const m = /^(.*?)\s*\((.*)\)\s*$/.exec(w);
+            return m ? { main: m[1], sub: m[2].replace(/ for (\d+) months?/, ' \u00d7 $1') } : { main: w, sub: '' };
+        }
+        const CLIENT_STAGE = { new: 0, quoted: 1, app: 2, signed: 3 };
+        function clientStageText(st) { return st.kind === 'signed' ? 'Booked' : st.kind === 'app' ? 'App Filled' : st.kind === 'quoted' ? (st.due ? 'Follow Up' : 'Quoted') : 'New'; }
+        function clientsRows(query) {
+            const all = getSavedIntakes().map(e => ({ e: e, st: intakeStatus(e) }));
+            loadFollowSales(all);
+            let rows = all.filter(x => loadTab === 'all' || (loadTab === 'follow' ? x.st.kind === 'quoted' && x.st.due : loadTab === 'app' ? x.st.kind === 'app' : x.st.kind === 'signed'));
+            rows = rows.filter(x => clientMatches(x.e, query));
+            if (loadTab === 'follow') rows.sort((a, b) => a.st.last < b.st.last ? -1 : a.st.last > b.st.last ? 1 : 0);
+            else if (loadTab === 'app') rows.sort((a, b) => a.st.on < b.st.on ? -1 : a.st.on > b.st.on ? 1 : 0);
+            else if (loadTab === 'signed') rows.sort((a, b) => a.st.on > b.st.on ? -1 : a.st.on < b.st.on ? 1 : new Date(b.e.savedAt) - new Date(a.e.savedAt));
+            else rows.sort((a, b) => new Date(b.e.savedAt) - new Date(a.e.savedAt));
+            if (clientsSort) {
+                const key = x => {
+                    const f = x.st.f || {}, d = clientDocs(x.e);
+                    switch (clientsSort.col) {
+                        case 'name': return (x.e.name || '').toLowerCase();
+                        case 'status': return CLIENT_STAGE[x.st.kind] * 2 + (x.st.due ? 1 : 0);
+                        case 'quote': return clientQuoteParts(f).main.toLowerCase() + ' ' + clientQuoteParts(f).sub;
+                        case 'quoted': return f.in_quotedOn || '';
+                        case 'docs': return d.total ? d.n / d.total : d.n ? 0.001 : -1;
+                        default: return new Date(x.e.savedAt).getTime();
+                    }
+                };
+                const dir = clientsSort.dir === 'asc' ? 1 : -1;
+                rows = rows.map((x, i) => ({ x: x, k: key(x), i: i })).sort((a, b) => (a.k < b.k ? -1 : a.k > b.k ? 1 : a.i - b.i) * (a.k === b.k ? 1 : dir)).map(o => o.x);
+            }
+            return rows;
+        }
+        function clientsTableRender(query) {
+            const box = document.getElementById('savedIntakesList');
+            if (!box || !clientsHosted) return;
+            const search = document.getElementById('savedIntakesSearchInput');
+            if (search) search.placeholder = 'Search name, email or creditor';
+            if (!getSavedIntakes().length) return;   // the "No saved intakes yet" line stays
+            const rows = clientsRows(query);
+            const ids = new Set(getSavedIntakes().map(e => e.id));
+            Array.from(clientsSel).forEach(id => { if (!ids.has(id)) clientsSel.delete(id); });
+            if (!rows.length) return;   // the tab's own "Nobody ..." line stays
+            const th = (col, label) => {
+                const on = clientsSort && clientsSort.col === col;
+                return `<th><button type="button" class="ct-sort${on ? ' on' : ''}" onclick="clientsSortBy('${col}')" title="Sort by ${label}">${label}<span aria-hidden="true">${on ? (clientsSort.dir === 'asc' ? ' \u2191' : ' \u2193') : ''}</span></button></th>`;
+            };
+            const allOn = rows.every(x => clientsSel.has(x.e.id));
+            const body = rows.map(({ e, st }) => {
+                const f = st.f || {}, q = clientQuoteParts(f), d = clientDocs(e), sel = clientsSel.has(e.id);
+                const mail = e.email || f.in_debtorEmail || '';
+                const docs = d.total ? `<span class="ct-bar"><i style="width:${Math.round(100 * d.n / d.total)}%"></i></span><span class="ct-sub">${d.total && d.n === d.total ? 'All in' : d.n + ' of ' + d.total}</span>`
+                    : `<span class="ct-sub">${d.n ? d.n + ' in' : '\u2014'}</span>`;
+                const next = st.kind === 'quoted' && st.due ? `<button type="button" class="btn btn-add ct-next" onclick="event.stopPropagation(); followUpEmail('${e.id}')">Follow-Up Email</button>`
+                    : st.kind === 'app' ? `<button type="button" class="btn btn-add ct-next" onclick="event.stopPropagation(); bookingEmail('${e.id}')">Booking Email</button>` : '';
+                const daysLeft = savedIntakeDaysLeft(e);
+                const expiry = daysLeft !== null && daysLeft <= 14 ? `<span class="ct-sub fig-amber">removed in ${daysLeft} day${daysLeft === 1 ? '' : 's'}</span>` : '';
+                return `<tr class="${sel ? 'sel' : ''}" onclick="clientsRowClick(event, '${e.id}')">
+                    <td class="ct-ck"><input type="checkbox" aria-label="Select ${escapeHtml(e.name)}"${sel ? ' checked' : ''} onclick="event.stopPropagation(); clientsPick('${e.id}', this.checked)"></td>
+                    <td><div class="ct-who"><span class="top-hit-av">${escapeHtml(clientInitials(e.name) || '?')}</span><div class="ct-min"><b>${escapeHtml(e.name)}</b><span class="ct-sub">${escapeHtml(mail)}</span></div></div></td>
+                    <td>${statusTagHtml(st)}</td>
+                    <td>${q.main ? `<div class="ct-min"><span>${escapeHtml(q.main)}</span><span class="ct-sub">${escapeHtml(q.sub)}</span></div>` : '<span class="ct-sub">Not quoted yet</span>'}</td>
+                    <td>${f.in_quotedOn ? `<div class="ct-min"><span>${escapeHtml(monthDay(f.in_quotedOn))}</span><span class="ct-sub">${escapeHtml(daysAgoText(f.in_quotedOn))}</span></div>` : '<span class="ct-sub">\u2014</span>'}</td>
+                    <td><div class="ct-docs">${docs}</div></td>
+                    <td><div class="ct-min"><span class="ct-sub ct-dark">${escapeHtml(savedAtText(new Date(e.savedAt)))}</span>${expiry}</div></td>
+                    <td class="ct-act">${next}<button type="button" class="ct-more" aria-label="More for ${escapeHtml(e.name)}" onclick="event.stopPropagation(); clientsMenu('${e.id}', this)">\u22ef</button></td>
+                </tr>`;
+            }).join('');
+            const n = clientsSel.size;
+            box.innerHTML = `<div class="ct-top${n ? ' is-sel' : ''}">${n
+                ? `<b>${n} selected</b><span class="ct-sp"></span><button type="button" class="btn btn-add" onclick="clientsExport(Array.from(clientsSel))">Export</button><button type="button" class="btn btn-add ct-del" onclick="clientsDeleteSel()">Delete</button><button type="button" class="ct-link" onclick="clientsSel.clear(); renderSavedIntakesList(document.getElementById('savedIntakesSearchInput').value)">Clear</button>`
+                : `<span class="ct-sub">${rows.length} client${rows.length === 1 ? '' : 's'}${query && query.trim() ? ' found' : ''}</span><span class="ct-sp"></span><button type="button" class="btn btn-add" onclick="clientsExport(null)" title="Downloads every saved client as a spreadsheet (.csv) that opens in Excel">Export</button>`}</div>
+                <div class="ct-wrap"><table class="ct"><thead><tr><th class="ct-ck"><input type="checkbox" aria-label="Select all"${allOn ? ' checked' : ''} onclick="clientsPickAll(this.checked)"></th>${th('name', 'Client')}${th('status', 'Status')}${th('quote', 'Quote')}${th('quoted', 'Quoted')}${th('docs', 'Documents')}${th('updated', 'Updated')}<th></th></tr></thead><tbody>${body}</tbody></table></div>`;
+        }
+        (function () {
+            const orig = renderSavedIntakesList;
+            renderSavedIntakesList = function (query) {
+                const out = orig.apply(this, arguments);
+                try { clientsTableRender(query); } catch (e) { /* the short list stays */ }
+                return out;
+            };
+        })();
+        (function () {   // the Clients page opens with Load's own window moved in: then it's a table
+            const host = clientsHost;
+            clientsHost = function () { const r = host.apply(this, arguments); try { clientsRefresh(); } catch (e) { /* the short list stays */ } return r; };
+        })();
+        function clientsRefresh() { renderSavedIntakesList((document.getElementById('savedIntakesSearchInput') || {}).value || ''); }
+        function clientsSortBy(col) {
+            const first = col === 'name' || col === 'quote' ? 'asc' : 'desc';   // a click sorts, a second turns it round, a third goes back
+            if (clientsSort && clientsSort.col === col) clientsSort = clientsSort.dir === first ? { col: col, dir: first === 'asc' ? 'desc' : 'asc' } : null;
+            else clientsSort = { col: col, dir: first };
+            clientsRefresh();
+        }
+        function clientsPick(id, on) { if (on) clientsSel.add(id); else clientsSel.delete(id); clientsRefresh(); }
+        function clientsPickAll(on) {
+            const q = (document.getElementById('savedIntakesSearchInput') || {}).value || '';
+            clientsRows(q).forEach(x => { if (on) clientsSel.add(x.e.id); else clientsSel.delete(x.e.id); });
+            clientsRefresh();
+        }
+        function clientsRowClick(ev, id) {
+            if (ev.target.closest('button, input, a')) return;
+            loadSavedIntake(id);
+        }
+        // The ... menu of one row
+        function clientsMenuClose() { const m = document.getElementById('ctMenu'); if (m) m.remove(); }
+        function clientsMenu(id, btn) {
+            const open = document.getElementById('ctMenu');
+            clientsMenuClose();
+            if (open && open.dataset.id === id) return;
+            const all = [{ e: getSavedIntakes().find(x => x.id === id) }].filter(x => x.e).map(x => ({ e: x.e, st: intakeStatus(x.e) }));
+            if (!all.length) return;
+            loadFollowSales(all);
+            const st = all[0].st, items = [['Open', `loadSavedIntake('${id}')`]];
+            if (st.kind === 'quoted') items.push(['Follow-Up Email', `followUpEmail('${id}')`]);
+            if (st.kind === 'quoted' || st.kind === 'app') items.push(['Booking Email', `bookingEmail('${id}')`]);
+            items.push(['Export This Client', `clientsExport(['${id}'])`], null, ['Delete', `deleteSavedIntake('${id}')`, 1]);
+            const m = document.createElement('div');
+            m.id = 'ctMenu'; m.className = 'ct-menu'; m.dataset.id = id; m.setAttribute('role', 'menu');
+            m.innerHTML = items.map(it => it ? `<button type="button" role="menuitem"${it[2] ? ' class="ct-danger"' : ''} onclick="clientsMenuClose(); ${it[1]}">${it[0]}</button>` : '<div class="ct-menu-sep"></div>').join('');
+            document.body.appendChild(m);
+            const r = btn.getBoundingClientRect(), h = m.offsetHeight;
+            m.style.left = Math.max(8, r.right - m.offsetWidth) + 'px';
+            m.style.top = (r.bottom + 4 + h > window.innerHeight ? r.top - h - 4 : r.bottom + 4) + 'px';
+            const first = m.querySelector('button'); if (first) first.focus();
+        }
+        document.addEventListener('mousedown', e => { const m = document.getElementById('ctMenu'); if (m && !m.contains(e.target) && !e.target.closest('.ct-more')) m.remove(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') clientsMenuClose(); });
+        window.addEventListener('scroll', clientsMenuClose, true);
+        window.addEventListener('resize', clientsMenuClose);
+        // Export: a .csv spreadsheet (opens in Excel) of every client, or the ones ticked
+        function clientsExport(ids) {
+            const all = getSavedIntakes().filter(e => !ids || ids.indexOf(e.id) >= 0).map(e => ({ e: e, st: intakeStatus(e) }));
+            if (!all.length) return;
+            loadFollowSales(all);
+            const head = ['Name', 'Email', 'Status', 'Quote', 'Quoted On', 'Last Follow-Up', 'App Filled On', 'Booked On', 'Sign Date', 'First Payment', 'Documents In', 'Documents Asked', 'Updated'];
+            const cell = v => { const s = String(v == null ? '' : v); return /[",\n\r]/.test(s) || /^[=+\-@]/.test(s) ? '"' + (/^[=+\-@]/.test(s) ? "'" : '') + s.replace(/"/g, '""') + '"' : s; };
+            const lines = [head].concat(all.map(({ e, st }) => {
+                const f = st.f || {}, d = clientDocs(e);
+                return [e.name, e.email || f.in_debtorEmail || '', clientStageText(st), f.in_signupWhat || f.in_quotedWhat || '', f.in_quotedOn || '', f.in_followUpOn || '',
+                    f.in_appLogged || '', f.in_signupLogged || '', f.in_signupMeet || '', f.in_signupPay || '', d.n, d.total || '', localDateStr(new Date(e.savedAt))];
+            })).map(r => r.map(cell).join(','));
+            const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'Stillmere Clients ' + localDateStr(new Date()) + '.csv';
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+            showCopiedToast(`Exported ${all.length} client${all.length === 1 ? '' : 's'}`);
+        }
+        function clientsDeleteSel() {
+            const ids = Array.from(clientsSel), list = getSavedIntakes(), gone = list.filter(e => ids.indexOf(e.id) >= 0);
+            if (!gone.length) return;
+            showConfirmModal(`Delete ${gone.length} client${gone.length === 1 ? '' : 's'} (${gone.slice(0, 3).map(e => e.name).join(', ')}${gone.length > 3 ? '\u2026' : ''})? This cannot be undone.`, () => {
+                if (!setSavedIntakes(getSavedIntakes().filter(e => ids.indexOf(e.id) < 0))) return;
+                gone.forEach(e => markIntakeDeleted(e));
+                clientsSel.clear();
+                clientsRefresh();
+            }, { yes: 'Delete', no: 'Keep' });
+        }
+
+
+        // ============================================================
         // FOLLOW-UPS (Load): Quote CP, Quote BK and Summary note the day the quote went out (in_quotedOn) and what it
         // was (in_quotedWhat); the Follow-up email from Load notes its day (in_followUpOn). All three are kept with
         // the intake, so Load can show each client as New, Quoted or Signed up (see intakeStatus).
@@ -18949,7 +20072,7 @@ This email is confidential and intended solely for the recipient named above. Fi
                 const html = booking ? buildBookingEmailHtml(f) : buildFollowUpEmailHtml(f), text = booking ? buildBookingEmailText(f) : buildFollowUpEmailText(f);
                 const email = String(f.in_debtorEmail || entry.email || '').trim();
                 const copying = copyToClipboardRobust(html, text, booking ? 'Booking Email' : 'Follow-up Email');   // copy first, straight inside the click
-                window.location.href = `mailto:${email}?subject=${encodeURIComponent(booking ? 'Booking your signing' : 'Following up on your options')}`;
+                window.location.href = `mailto:${email}?subject=${encodeURIComponent(booking ? wordingSubject('booking', 'Booking your signing', [f]) : wordingSubject('followup', 'Following up on your options', [f]))}`;
                 copying.then(result => { if (result === 'clipboard') showCopiedToast((booking ? 'Booking' : 'Follow-up') + ' email copied. Paste it into the new email.'); })
                     .catch(err => showAlertModal('Something went wrong copying this: ' + err.message));
             } catch (err) { showAlertModal('Something went wrong building this email: ' + err.message); return; }
@@ -19089,7 +20212,7 @@ ${BRAND_LEGAL_TEXT}`;
             const c = signupConfirmInfo();
             if (!c.logged) { showAlertModal('Log the sign-up first with Booked: the confirmation uses its Expected Sign Date and First Payment Date.'); return; }
             if (!c.meet || !c.pay) { showAlertModal('This sign-up was logged before Booked asked for the Expected Sign Date and First Payment Date. Click Booked ✓ to add them.'); return; }
-            try { sendBrandEmail(buildSignupConfirmEmailHtml(), buildSignupConfirmEmailText(), 'Sign-up Confirmation', getQuoteEmailAddresses(), 'Your sign-up is confirmed'); }
+            try { sendBrandEmail(buildSignupConfirmEmailHtml(), buildSignupConfirmEmailText(), 'Sign-up Confirmation', getQuoteEmailAddresses(), wordingSubject('confirm', 'Your sign-up is confirmed')); }
             catch (err) { showAlertModal('Something went wrong building this email: ' + err.message); }
         }
 
@@ -19147,8 +20270,8 @@ ${BRAND_LEGAL_TEXT}`.replace(/\n{3,}/g, '\n\n');
         function docsItems() {
             const out = [];
             getRelevantChecklistItems().forEach(item => {
-                if (item.type === 'income') (item.parts || []).forEach(part => out.push({ key: 'income:' + part.label + '|' + part.text, text: `Proof of income (${part.label}): ${part.text}`, part: part }));
-                else out.push({ key: 'doc:' + item.text, text: item.text });
+                if (item.type === 'income') (item.parts || []).forEach(part => out.push({ key: 'income:' + (part.key || (part.label + '|' + part.text)), text: `Proof of income (${part.label}): ${part.text}`, part: part }));
+                else out.push({ key: 'doc:' + (item.key || item.text), text: item.text });
             });
             return out;
         }
@@ -19170,7 +20293,7 @@ ${BRAND_LEGAL_TEXT}`.replace(/\n{3,}/g, '\n\n');
                 } else { rows.push(checklistRowHtml(escapeHtml(d.text))); text.push(`✓ ${d.text}`); }
             });
             return { count: missing.length, received: docsItems().length - missing.length, html: rows.join(''), text: text.join('\n'),
-                form: intakeFormOn() && !!LINK_INTAKE_FORM && missing.some(d => d.text === 'Completed Intake Form') };
+                form: intakeFormOn() && !!LINK_INTAKE_FORM && missing.some(d => d.key === 'doc:Completed Intake Form') };
         }
         let docsRenderKey = '';
         function renderDocsChecklist() {
@@ -19225,7 +20348,7 @@ ${BRAND_LEGAL_TEXT}`;
         }
         function prepareMissingDocsEmail() {
             if (!docsMissingForEmail().count) return;
-            try { sendBrandEmail(buildMissingDocsEmailHtml(), buildMissingDocsEmailText(), 'Documents email', getQuoteEmailAddresses(), 'Documents still needed'); }
+            try { sendBrandEmail(buildMissingDocsEmailHtml(), buildMissingDocsEmailText(), 'Documents email', getQuoteEmailAddresses(), wordingSubject('missing', 'Documents still needed')); }
             catch (err) { showAlertModal('Something went wrong building this email: ' + err.message); }
         }
 
@@ -19341,7 +20464,7 @@ ${BRAND_LEGAL_TEXT}`;
                 const email = getQuoteEmailAddresses();
 
                 const copying = copyToClipboardRobust(html, text, 'Bankruptcy Email');   // copy first, straight inside the click
-                const subject = encodeURIComponent('Bankruptcy Summary');
+                const subject = encodeURIComponent(wordingSubject('bk', 'Bankruptcy Summary'));
                 window.location.href = `mailto:${email}?subject=${subject}`;
 
                 copying.then(result => {
@@ -19691,7 +20814,7 @@ These are estimates only, based on the information provided today, and are not a
                 const email = getQuoteEmailAddresses();
 
                 const copying = copyToClipboardRobust(html, text, 'Options Summary');   // copy first, straight inside the click
-                const subject = encodeURIComponent('Debt Relief Options');
+                const subject = encodeURIComponent(wordingSubject('summary', 'Debt Relief Options'));
                 window.location.href = `mailto:${email}?subject=${subject}`;
 
                 copying.then(result => {
@@ -19837,7 +20960,7 @@ ${DMP_NOTE}`;
                 const text = buildDmpEmailText();
                 const email = getQuoteEmailAddresses();
                 const copying = copyToClipboardRobust(html, text, 'Debt Management Plan');   // copy first, straight inside the click
-                const subject = encodeURIComponent('Debt Management Plan');
+                const subject = encodeURIComponent(wordingSubject('dmp', 'Debt Management Plan'));
                 window.location.href = `mailto:${email}?subject=${subject}`;
                 copying.then(result => {
                     if (result === 'clipboard') showCopiedToast('Debt Management Plan copied. Paste it into the new email.');
@@ -20099,7 +21222,7 @@ This email is confidential and intended solely for the recipient named above.`;
                 const email = document.getElementById('in_debtorEmail').value.trim();
 
                 const copying = copyToClipboardRobust(html, text, 'Email Consultation');   // copy first, straight inside the click
-                const subject = encodeURIComponent('Debt Relief, Email Consultation');
+                const subject = encodeURIComponent(wordingSubject('consult', 'Debt Relief, Email Consultation'));
                 window.location.href = `mailto:${email}?subject=${subject}`;
 
                 let notKept = false;
