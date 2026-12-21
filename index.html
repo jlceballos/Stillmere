@@ -2,7 +2,7 @@
 <html lang="en"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="application-version" content="v1_325">
+    <meta name="application-version" content="v1_331">
     <title>Stillmere</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMTRiOGE2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGY3NjZlIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOSIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0xMCAxNy41YTYgNiAwIDAgMSAxMiAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNy41IDE3LjVoMTciIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMS41IDIyaDkiIHN0cm9rZT0iIzk5ZjZlNCIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==">
     <style id="interFont">
@@ -163,7 +163,7 @@
         .creditor-manage-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 8px; font-size: 11.5px; color: var(--text-muted); }
         .creditor-manage-meta > span:last-child { white-space: nowrap; flex-shrink: 0; }
         .creditor-manage-msg { min-height: 18px; font-size: 12px; color: var(--text-muted); }
-        .creditor-manage-msg button { background: none; border: 0; color: var(--primary-teal); font-weight: 700; cursor: pointer; text-decoration: underline; padding: 0 0 0 4px; font-size: 12px; }
+        .creditor-manage-msg button { background: none; border: 0; color: var(--teal-text); font-weight: 700; cursor: pointer; text-decoration: underline; padding: 0 0 0 4px; font-size: 12px; }
         .creditor-manage-list { max-height: 250px; overflow-y: auto; border: 1px solid var(--border-light); border-radius: var(--radius-sm); margin-top: 6px; background: var(--surface); }
         .creditor-manage-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 6px 5px 10px; font-size: 12.5px; color: var(--text-dark); border-bottom: 1px solid var(--border-light); }
         .creditor-manage-row:last-child { border-bottom: 0; }
@@ -187,7 +187,7 @@
         .income-rate-tabs { display: flex; flex-wrap: wrap; gap: 2px; border-bottom: 1px solid var(--border-light); margin: 4px 0 12px; }
         .income-rate-tab { background: none; border: 0; padding: 7px 11px; font-size: 12px; font-weight: 700; color: var(--text-muted); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
         .income-rate-tab:hover { color: var(--dark-teal); }
-        .income-rate-tab.active { color: var(--primary-teal); border-bottom-color: var(--primary-teal); }
+        .income-rate-tab.active { color: var(--teal-text); border-bottom-color: var(--primary-teal); }
         .income-result-card { border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 14px 16px; background: var(--surface); box-shadow: var(--shadow-card); }
         .income-result-card h4 { font-size: 13px; font-weight: 700; color: var(--text-dark); margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border-light); }
         .income-result-body { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; }
@@ -197,7 +197,7 @@
         .income-table td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
         .income-table tr.head td, .income-table tr.total td, .income-table tr.net td { font-weight: 700; color: var(--text-dark); }
         .income-table tr.total td { border-top: 1px solid var(--border-color); }
-        .income-table tr.net td:last-child { color: var(--income-net); }
+        .income-table tr.net td:last-child { color: var(--teal-text); }
         .income-table tr:last-child td { border-bottom: 0; }
         .income-pie { flex: 0 1 170px; text-align: center; }
         .income-pie svg { display: block; margin: 0 auto 6px; max-width: 100%; height: auto; }
@@ -246,7 +246,7 @@
         .callout-warning.ps-impact { display: block; margin-top: 10px; font-size: 11.5px; }
         body.dark-mode .ps-row.ps-odd input[type="text"] { border-color: #f59e0b; background: rgba(245, 158, 11, 0.12); }
         body.dark-mode .ps-flag { color: #fbbf24; }
-        .income-send-note .ok { color: var(--income-net); font-weight: 700; }
+        .income-send-note .ok { color: var(--teal-text); font-weight: 700; }
         .income-send-note a { color: var(--accent-blue); font-weight: 600; cursor: pointer; text-decoration: underline; margin-left: 8px; }
 
         /* The Tracker lives in a frame (see the SIGN-UP TRACKER block
@@ -383,7 +383,7 @@
         .sv-cal-out { background: rgba(0,0,0,.025); }
         .sv-cal-wkend { background: rgba(0,0,0,.015); }
         .sv-cal-num { font-size: 12px; font-weight: 700; color: var(--text-dark); display: flex; align-items: center; gap: 6px; }
-        .sv-cal-today .sv-cal-num { color: var(--primary-teal); }
+        .sv-cal-today .sv-cal-num { color: var(--teal-text); }
         .sv-cal-today { box-shadow: inset 0 0 0 2px var(--primary-teal); }
         .sv-cal-cut { box-shadow: inset -3px 0 0 #B42318; }
         .sv-cal-today.sv-cal-cut { box-shadow: inset 0 0 0 2px var(--primary-teal), inset -3px 0 0 #B42318; }
@@ -391,7 +391,7 @@
         .sv-cal-chip { display: block; width: 100%; text-align: left; border: 0; border-radius: 5px; padding: 2px 6px; font: inherit; font-size: 11px; line-height: 16px; color: var(--text-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
         .sv-cal-chip b { font-weight: 700; margin-right: 2px; }
         .sv-cal-chip:hover { filter: brightness(.95); outline: 1px solid rgba(0,0,0,.15); }
-        .sv-cal-more { border: 0; background: none; text-align: left; font: inherit; font-size: 11px; color: var(--primary-teal); font-weight: 600; padding: 0 6px; cursor: pointer; }
+        .sv-cal-more { border: 0; background: none; text-align: left; font: inherit; font-size: 11px; color: var(--teal-text); font-weight: 600; padding: 0 6px; cursor: pointer; }
         .sv-cal-more:hover { text-decoration: underline; }
         .sv-panel { position: fixed; top: 0; right: 0; bottom: 0; width: 380px; max-width: 92vw; z-index: 1500; background: var(--surface); border-left: 1px solid var(--border-light); box-shadow: -12px 0 32px rgba(0,0,0,.12); display: flex; flex-direction: column; }
         .sv-panel[hidden] { display: none; }
@@ -407,7 +407,7 @@
         .svp-r { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; font-size: 12.5px; }
         .svp-r span { color: var(--text-muted); }
         .svp-r b { font-weight: 600; color: var(--text-dark); text-align: right; }
-        .svp-r a { color: var(--primary-teal); }
+        .svp-r a { color: var(--teal-text); }
         .svp-over { font-style: normal; color: #B42318; font-weight: 700; margin-left: 4px; }
         .svp-break { margin: 4px 0 6px; padding: 8px 10px; background: var(--surface-sunken); border-radius: 8px; font-size: 12px; }
         .svp-break .svt-r { display: flex; justify-content: space-between; }
@@ -460,13 +460,13 @@
         .sv-tile.sv-tile-over b, .sv-tile.sv-tile-over em { color: #B42318; }
         .sv-namewrap { position: relative; display: block; height: 100%; }
         .sv-namewrap input { padding-right: 52px; }
-        .sv-open { position: absolute; right: 5px; top: 50%; transform: translateY(-50%); border: 1px solid var(--primary-teal); background: var(--surface); color: var(--primary-teal); border-radius: 999px; font: inherit; font-size: 11px; font-weight: 700; padding: 1px 8px; cursor: pointer; opacity: 0; transition: opacity .12s; }
+        .sv-open { position: absolute; right: 5px; top: 50%; transform: translateY(-50%); border: 1px solid var(--primary-teal); background: var(--surface); color: var(--teal-text); border-radius: 999px; font: inherit; font-size: 11px; font-weight: 700; padding: 1px 8px; cursor: pointer; opacity: 0; transition: opacity .12s; }
         .sv-table tr:hover .sv-open, .sv-open:focus-visible { opacity: 1; }
         .sv-open:hover { background: var(--primary-teal); color: #fff; }
         .sv-datewrap input[data-f="firstPay"] { padding-right: 28px; }
         .sv-cal { position: absolute; right: 3px; top: 50%; transform: translateY(-50%); width: 22px; height: 22px; padding: 3px; border: 0; border-radius: 5px; background: transparent; color: var(--text-muted); cursor: pointer; opacity: .55; }
         .sv-cal svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-        .sv-cal:hover { opacity: 1; background: rgba(13, 148, 136, .12); color: var(--primary-teal); }
+        .sv-cal:hover { opacity: 1; background: rgba(13, 148, 136, .12); color: var(--teal-text); }
         .sv-hidedate { position: absolute; right: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
         .sv-table td.sv-n { font-weight: 700; color: var(--text-dark); }
         .sv-table td select { appearance: none; -webkit-appearance: none; cursor: pointer; }
@@ -1108,7 +1108,7 @@
         .cheat-term-cashable { color: #16a34a; }
         body.dark-mode .cheat-term-cashable { color: #4ade80; }
         .cheat-def { font-size: 11px; color: var(--text-muted); margin-top: 3px; line-height: 1.55; }
-        .cheat-def a { color: var(--primary-teal); text-decoration: underline; }
+        .cheat-def a { color: var(--teal-text); text-decoration: underline; }
         .cheat-row { display: flex; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--border-light); align-items: baseline; }
         .cheat-key { font-weight: 700; font-size: 11.5px; color: var(--dark-teal); flex: 0 0 28px; }
         .cheat-val { font-size: 11px; color: var(--text-muted); }
@@ -1400,7 +1400,7 @@
         }
         .email-menu button:hover,
         .email-menu button:focus-visible { background: var(--light-teal); color: var(--dark-teal); outline: none; }
-        .menu-pill { font-size: 9.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; background: rgba(13, 148, 136, .14); color: var(--primary-teal); white-space: nowrap; }
+        .menu-pill { font-size: 9.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; background: rgba(13, 148, 136, .14); color: var(--teal-text); white-space: nowrap; }
         .menu-kbd { font-size: 10.5px; font-weight: 600; color: var(--text-muted); white-space: nowrap; }
 
         /* Sleeker, lighter-weight "add a row" buttons used throughout the
@@ -1640,7 +1640,7 @@
         .veh-range { color: var(--text-muted); }
         .veh-acts { display: inline-flex; gap: 6px; align-items: center; flex-shrink: 0; margin-left: auto; }
         .veh-acts .veh-use { font-size: 10.5px; padding: 4px 9px; }
-        .veh-mkt { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--border-color); background: var(--surface); color: var(--primary-teal); font: inherit; font-size: 10.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+        .veh-mkt { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--border-color); background: var(--surface); color: var(--teal-text); font: inherit; font-size: 10.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
         .veh-mkt:hover { border-color: var(--primary-teal); }
         .veh-mkt svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
         .veh-note { margin-top: 4px; font-size: 10.5px; color: var(--text-muted); }
@@ -1681,7 +1681,7 @@
         .income-src-fixed { flex: 1; min-width: 0; font-weight: 700; font-size: 12px; color: var(--text-dark); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .income-src-name { flex: 1; min-width: 0; }
         .income-src-total { margin: -4px 0 12px; }
-        .income-src-total b { color: var(--primary-teal); }
+        .income-src-total b { color: var(--teal-text); }
         /* Autosave status beside the client's Name */
         .name-label-row { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
         /* Import Reply: the review list */
@@ -1769,7 +1769,7 @@
             padding-left: 26px;
             border-left: 1px solid var(--border-light);
         }
-        .debt-headline-secondary .amount { color: var(--primary-teal); }   /* same size as Total Unsecured Debts */
+        .debt-headline-secondary .amount { color: var(--teal-text); }   /* same size as Total Unsecured Debts */
 
         /* A blank intake: a dash in the option cards instead of the minimums (the text stays underneath for emails) */
         .hero-summary.no-debts :is(.opt-cp, .opt-bk) .option-stat-main :is(.val, .lbl),
@@ -1934,7 +1934,7 @@
             color: var(--text-dark);
         }
         .option-card.opt-diy .option-card-title { color: var(--opt-diy); }
-        .option-card.opt-cp  .option-card-title { color: var(--opt-cp); }
+        .option-card.opt-cp  .option-card-title { color: var(--teal-text); }
         .option-card.opt-bk  .option-card-title { color: var(--opt-bk); }
 
         .option-card-desc {
@@ -2412,7 +2412,7 @@
         .seg-switch button:focus-visible { outline: 2px solid var(--primary-teal); outline-offset: 1px; }
         /* 5. quieter section buttons: white, a teal tick once filled in */
         .nav-chip.is-done { border-color: var(--border-color); background: var(--surface); color: var(--text-dark); }
-        .nav-chip.is-done .nav-tick { color: var(--primary-teal); stroke: var(--primary-teal); }
+        .nav-chip.is-done .nav-tick { color: var(--teal-text); stroke: var(--primary-teal); }
         .nav-chip:hover, .nav-chip.is-done:hover { border-color: var(--primary-teal); background: var(--light-teal); color: var(--dark-teal); }
         /* v1_230: the intake fields */
         :root { --calc-fill: #f1f5f9; }
@@ -2544,7 +2544,7 @@
         /* v1_243: province clocks on the bottom bar's left side */
         .tz-strip { margin-right: auto; display: flex; align-items: center; gap: 2px; min-width: 0; overflow: hidden; white-space: nowrap; }
         .tz-more { margin-left: 4px; border: 1px solid var(--border-light); background: var(--surface); color: var(--text-muted); border-radius: 999px; font: inherit; font-size: 11px; font-weight: 600; padding: 1px 8px; cursor: pointer; }
-        .tz-more:hover { color: var(--primary-teal); border-color: var(--primary-teal); }
+        .tz-more:hover { color: var(--teal-text); border-color: var(--primary-teal); }
         .tz-chip { display: inline-flex; align-items: baseline; gap: 4px; padding: 3px 7px; border-radius: 6px; font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; cursor: default; }
         .tz-chip b { font-size: 10.5px; font-weight: 700; letter-spacing: 0.3px; color: var(--text-dark); }
         .tz-chip small { font-size: 9.5px; font-weight: 600; }
@@ -3190,6 +3190,115 @@
         .ct-menu .ct-danger { color: var(--alert-red, #b42318); }
         .ct-menu-sep { height: 1px; background: var(--border-light); margin: 4px 0; }
         @media (max-width: 760px) { .ct th:nth-child(4), .ct td:nth-child(4), .ct th:nth-child(7), .ct td:nth-child(7) { display: none; } }
+        /* v1_326: a Load row opens the client */
+        #sm .load-row { cursor: pointer; border-radius: 8px; transition: background .12s; }
+        #sm .load-row:hover { background: var(--bg-hover, rgba(15,118,110,.06)); }
+        /* ============================================================
+           v1_328 ONE HEADER ROW: the client's initials, name, saved status and tags sit in the top bar beside
+           "Assessment /"; the second header row is gone. Other pages keep just their title there.
+           RESULTS TABS JOIN THE CARD: the Income / Assets / Proposal / Bankruptcy tabs are the top of the card
+           they show, and a card whose heading only repeats the tab (Income, Assets, Proposal) loses it.
+        ============================================================ */
+        #sm .app-header { display: none !important; }
+        #sm .top-bar .client-head { flex: 0 1 auto; gap: 9px; min-width: 0; overflow: hidden; }
+        #sm .top-bar .client-head .client-mono { width: 28px; height: 28px; font-size: 10.5px; letter-spacing: 0.2px; }
+        #sm .top-bar .client-head .client-mono svg { width: 15px; height: 15px; }
+        #sm .top-bar .client-head-main { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        #sm .top-bar .app-crumb { font-size: 14px; line-height: 1.2; margin: 0; align-items: center; }
+        #sm .top-bar .app-crumb b { font-size: 14px !important; font-weight: 600 !important; }
+        #sm .top-bar .client-head h1 { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+        #sm .top-bar .client-facts { margin: 0; flex-wrap: nowrap; overflow: hidden; min-width: 0; }
+        body.view-home .top-bar .client-head, body.view-clients .top-bar .client-head, body.view-tracker .top-bar .client-head,
+        body.view-sales .top-bar .client-head, body.view-settings .top-bar .client-head { display: none !important; }
+        #sm .top-bar .top-crumbs { flex: 0 0 auto; }
+        #sm .top-bar .top-search { margin-left: auto; }
+        @media (max-width: 1100px) { #sm .top-bar .client-facts { display: none; } }
+        #sm .main-layout { margin-top: 16px; }
+
+        #sm .calc-tabs.is-joined { border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important; box-shadow: none !important; margin-bottom: 0 !important; position: relative; z-index: 1; }
+        #sm .calc-container > .excel-card.tabs-joined { border-top-left-radius: 0 !important; border-top-right-radius: 0 !important; }
+        #sm .calc-container > .excel-card.tabs-joined.tj-no-head > .excel-card-header { display: none !important; }
+        /* ============================================================
+           v1_329: easier-to-read colours (small teal text one shade darker, Fold Menu and Notes chips darker grey),
+           clear error messages
+        ============================================================ */
+        :root { --teal-text: #0f766e; }
+        body.dark-mode { --teal-text: #2dd4bf; }
+        body:not(.dark-mode) .rail-collapse { color: #64748b; }
+        body:not(.dark-mode) .notes-toggle-chip { color: #475569; }
+        #alertModalMessage .err-hint { margin-top: 10px; font-size: 12.5px; color: var(--text-muted); white-space: normal; }
+        #alertModalMessage .err-details { margin-top: 12px; border: 1px solid var(--border-light); border-radius: 8px; background: var(--surface-sunken, #f9fafb);
+            padding: 8px 10px; font: 12px/1.45 ui-monospace, Menlo, Consolas, monospace; color: var(--text-muted); white-space: pre-wrap; word-break: break-word; }
+        #alertModalOverlay .err-copy-btn { margin-right: 8px; }
+        /* ============================================================
+           v1_330 CLEANER INTAKE (see the CLEANER INTAKE script)
+        ============================================================ */
+        #sm .ti-hide { display: none !important; }
+        /* 1 debts: rows a little tighter, Student Loan on the + Debt line */
+        #section-debts .dynamic-row { margin-bottom: 6px !important; }
+        #section-debts .dynamic-row input, #section-debts .dynamic-row .currency-input-wrap { height: 34px !important; min-height: 34px !important; }
+        #sm .ti-sl { display: inline-flex !important; align-items: center; gap: 4px !important; margin: 0 0 0 2px !important; }
+        #sm .ti-sl label { font: 600 12px var(--font-body) !important; color: var(--text-dark) !important; cursor: pointer; }
+        #sm .ti-sl-host { margin-top: 0 !important; }
+        #sm .ti-sl-host #studentLoanBody { margin-top: 10px; }
+        /* 2 income & household */
+        #sm .ti-hh { display: flex !important; gap: 10px !important; align-items: flex-end; flex-wrap: nowrap; }
+        #sm .ti-hh > .form-group { flex: 1 1 0; min-width: 0; margin-bottom: 0; }
+        #sm .ti-hh > .form-group:first-child { flex: 1.35 1 0; }
+        #sm .ti-hh > .form-group[style*="display: none"] { display: none !important; }
+        #sm .ti-pill { margin-left: 10px; font: 600 11.5px var(--font-body); color: var(--text-muted); background: var(--surface-sunken, #f2f4f7); border-radius: 6px; padding: 2px 8px; vertical-align: 1px; }
+        #sm .ti-pill[hidden] { display: none; }
+        #sm .ti-sub { display: flex; align-items: center; gap: 10px; margin: 14px 0 8px; padding-top: 12px; border-top: 1px solid var(--border-light); }
+        #sm .ti-sub b, #sm .ti-sub-t { font: 700 11.5px var(--font-body) !important; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted) !important; }
+        #sm .ti-net { font: 500 12.5px var(--font-body); color: var(--text-muted); margin-left: 4px; }
+        #sm .ti-net strong { font: 700 14px var(--font-body); color: var(--text-dark); margin-left: 4px; }
+        #sm .ti-g3 > .form-group { flex: 1 1 0; min-width: 0; }
+        #sm .ti-dup { margin-left: auto !important; margin-right: 8px !important; margin-top: 0 !important; }
+        #sm .ti-ndx { margin-top: 12px !important; padding-top: 12px; border-top: 1px solid var(--border-light); }
+        /* 3 + 5 a single choice on the heading line */
+        #sm .ti-head { align-items: center !important; }
+        #sm .ti-head-sel { height: 32px !important; min-height: 32px !important; margin: 0 8px 0 auto !important; font-size: 13px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+        #sm .ti-w190 { width: 190px !important; } #sm .ti-w110 { width: 110px !important; }
+        /* 4 investment labels on one line */
+        #section-investments label { white-space: nowrap; }
+        /* 6 Joint Proposal as a slim row */
+        #section-joint { padding-top: 9px !important; padding-bottom: 9px !important; }
+        #section-priorbk .form-grid-2 { margin: 0 !important; min-height: 0 !important; gap: 0 !important; }
+        /* ============================================================
+           v1_331 FORMATTING CLEAN-UP
+        ============================================================ */
+        /* 2 Bankruptcy tab: the payments table heading like every other table; its cards read as one; the total in navy */
+        #sm .bk-sched-table th { background: rgb(249, 250, 251) !important; color: rgb(71, 84, 103) !important; font-size: 12px !important; font-weight: 600 !important;
+            border-top: 1px solid rgb(234, 236, 240) !important; border-bottom: 1px solid rgb(234, 236, 240) !important; border-radius: 0 !important; padding: 11px 12px !important; }
+        #sm.dark-mode .bk-sched-table th { background: rgb(23, 32, 51) !important; color: rgb(148, 163, 184) !important; border-color: rgb(51, 65, 85) !important; }
+        #sm #bkTotalCost { color: var(--opt-bk, #1e3a8a) !important; }
+        #sm .calc-container > .excel-card.tj-has-next { border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important; }
+        #sm .calc-container > .excel-card.tabs-joined-2 { border-top-left-radius: 0 !important; border-top-right-radius: 0 !important; }
+        /* 3 General Info: a tag says Cashable or Exempt; the names in regular text */
+        #sm .cheat-term-cashable, #sm .cheat-term-exempt { color: var(--text-dark) !important; }
+        #sm .cheat-term-cashable::after, #sm .cheat-term-exempt::after { margin-left: 8px; font: 600 11px var(--font-body); border-radius: 6px; padding: 1px 7px; vertical-align: 1px; white-space: nowrap; }
+        #sm .cheat-term-cashable::after { content: 'Cashable'; background: #fffaeb; color: #b54708; }
+        #sm .cheat-term-exempt::after { content: 'Exempt'; background: #ecfdf3; color: #027a48; }
+        #sm.dark-mode .cheat-term-cashable::after { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+        #sm.dark-mode .cheat-term-exempt::after { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; }
+        /* 4 Clients page: the name shows once, in the top bar */
+        #sm .clients-view .cv-head h2 { display: none !important; }
+        /* 6 Sales Sheet toolbar: the words fit */
+        #sm #svSearch { width: 230px !important; max-width: none !important; flex: 0 0 230px !important; }
+        #sm #svCycleFilter { width: 250px !important; max-width: none !important; flex: 0 0 250px !important; }
+        /* 8 vehicle estimate: Trim and the buttons on top, the sentence across below */
+        #section-vehicles .veh-line { display: grid !important; grid-template-columns: auto 1fr; grid-template-areas: 'trim acts' 'text text'; row-gap: 8px; }
+        #section-vehicles .veh-trim { grid-area: trim; }
+        #section-vehicles .veh-acts { grid-area: acts; justify-self: end; }
+        #section-vehicles .veh-text { grid-area: text; }
+        /* 9 Home: column headings like the Clients page */
+        #sm .hm-table th { text-transform: none !important; letter-spacing: normal !important; font-size: 12px !important; font-weight: 600 !important; color: rgb(71, 84, 103) !important; }
+        #sm.dark-mode .hm-table th { color: rgb(148, 163, 184) !important; }
+        /* the Income & Household section ends right after Non-Discretionary Expense */
+        #sm .ti-ndx { margin-bottom: 0 !important; }
+        #sm .ti-ndx > div:first-child { margin-bottom: 0 !important; }
+        /* 1 Settings: one heading style */
+        #sm .set-card > .set-head2 { margin-bottom: 14px; }
     </style>
 </head>
 <body class="single-filer" id="sm">
@@ -3514,7 +3623,7 @@
                         <tfoot>
                             <tr class="total-row">
                                 <td colspan="4" style="text-align: left;">Total Realizable Asset Value</td>
-                                <td id="totalRealizableCell" class="num" style="color:var(--primary-teal);">$0</td>
+                                <td id="totalRealizableCell" class="num" style="color:var(--teal-text);">$0</td>
                             </tr>
                         </tfoot>
                     </table>
@@ -3544,8 +3653,8 @@
                                 </tr>
                                 <tr class="total-row">
                                     <td>Total Asset Value</td>
-                                    <td id="summaryTotalEstateDisclose" class="num d-col" style="color:var(--primary-teal); font-size:13px;">$0</td>
-                                    <td id="summaryTotalEstateND" class="num nd-col" style="color:var(--primary-teal); font-size:13px;">$0</td>
+                                    <td id="summaryTotalEstateDisclose" class="num d-col" style="color:var(--teal-text); font-size:13px;">$0</td>
+                                    <td id="summaryTotalEstateND" class="num nd-col" style="color:var(--teal-text); font-size:13px;">$0</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -3600,8 +3709,8 @@
                             </tr>
                             <tr>
                                 <td>Monthly Proposal Payment</td>
-                                <td id="propMonthlyDisclose" class="num d-col" style="font-weight:700; color:var(--primary-teal);">$125</td>
-                                <td id="propMonthlyND" class="num nd-col" style="font-weight:700; color:var(--primary-teal);">$125</td>
+                                <td id="propMonthlyDisclose" class="num d-col" style="font-weight:700; color:var(--teal-text);">$125</td>
+                                <td id="propMonthlyND" class="num nd-col" style="font-weight:700; color:var(--teal-text);">$125</td>
                             </tr>
                             <tr id="slPaidTr">
                                 <td title="The student loan's share of what the creditors receive, after the trustee's fee, HST, counselling and the 5% levy">Student Loans Paid in CP</td>
@@ -3649,7 +3758,7 @@
                     <table class="bk-sched-table">
                         <thead>
                             <tr>
-                                <th class="left-col"></th>
+                                <th class="left-col">Monthly Payment</th>
                                 <th>Months 1–9</th>
                                 <th>Months 10–21</th>
                                 <th>Months 1–23</th>
@@ -4014,8 +4123,8 @@ TD Mastercard 1200"></textarea>
                         <div class="form-group">
                             <label>Employment</label>
                             <select id="in_employmentStatus" onchange="syncIntakeToCalc()">
-                                <option value="Employed Full-time" selected="selected">Employed Full-time</option>
-                                <option value="Employed Part-time">Employed Part-time</option>
+                                <option value="Employed Full-time" selected="selected">Employed Full-Time</option>
+                                <option value="Employed Part-time">Employed Part-Time</option>
                                 <option value="Self-employed">Self-Employed</option>
                                 <option value="Student">Student</option>
                                 <option value="Retired">Retired</option>
@@ -4265,7 +4374,7 @@ TD Mastercard 1200"></textarea>
                                     <input type="checkbox" id="chkAddNotes_vehicles" onchange="toggleSectionNotesCheckbox('vehicles', this, true)">
                                     Notes
                                 </label>
-                                <button type="button" class="btn btn-add" id="toggleNegEquityBtn" onclick="toggleNegativeEquityColumn()" title="Show/Hide Negative Equity column" style="font-size: 10.5px; padding: 4px 9px;">Show NE</button>
+                                <button type="button" class="btn btn-add" id="toggleNegEquityBtn" onclick="toggleNegativeEquityColumn()" title="Show/Hide Negative Equity column" style="font-size: 10.5px; padding: 4px 9px;">Show Negative Equity</button>
                             </div>
                         </div>
 
@@ -4319,28 +4428,28 @@ TD Mastercard 1200"></textarea>
                         </div>
                         <div class="form-grid-4 inv-fixed-grid">
                             <div class="form-group">
-                                <label>RRSP Last 12 Months</label>
+                                <label title="RRSP contributions in the last 12 months">RRSP (Last 12 Mo.)</label>
                                 <div class="currency-input-wrap">
                                     <span class="currency-prefix">$</span>
                                     <input type="text" id="in_rrspContrib" value="" placeholder="0" oninput="formatInput(this); syncIntakeToCalc()">
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label>TFSA Value</label>
+                                <label>TFSA</label>
                                 <div class="currency-input-wrap">
                                     <span class="currency-prefix">$</span>
                                     <input type="text" id="in_tfsaVal" value="" placeholder="0" oninput="formatInput(this); syncIntakeToCalc()">
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label>RESP Value</label>
+                                <label>RESP</label>
                                 <div class="currency-input-wrap">
                                     <span class="currency-prefix">$</span>
                                     <input type="text" id="in_respVal" value="" placeholder="0" oninput="formatInput(this); syncIntakeToCalc()">
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label>Other Asset Value <span style="white-space:nowrap;">(Non-Exempt)</span></label>
+                                <label title="Other asset value (non-exempt)">Other (Non-Exempt)</label>
                                 <div class="currency-input-wrap">
                                     <span class="currency-prefix">$</span>
                                     <input type="text" id="in_otherVal" value="" placeholder="0" oninput="formatInput(this); syncIntakeToCalc()">
@@ -4386,9 +4495,9 @@ TD Mastercard 1200"></textarea>
                             </div>
                             <input type="hidden" id="in_div1Auto" value="">
                             <select id="in_filingTypeSelect" onchange="document.getElementById('in_div1Auto').value = ''; syncIntakeToCalc()" hidden style="display:none;">
-                                        <option value="div2" selected="selected">CP (10% selling cost)</option>
-                                        <option value="div1">Div 1 (5% + $2k legal)</option>
-                                        <option value="bankruptcy">BK (no selling cost)</option>
+                                        <option value="div2" selected="selected">CP (10% Selling Cost)</option>
+                                        <option value="div1">Div 1 (5% + $2k Legal)</option>
+                                        <option value="bankruptcy">BK (No Selling Cost)</option>
                                     </select>
                         </div>
 
@@ -4499,10 +4608,10 @@ TD Mastercard 1200"></textarea>
                                 <div class="form-group" style="max-width: 230px;">
                                     <label for="ic_ps_freq">Pay Frequency</label>
                                     <select id="ic_ps_freq" onchange="paystubFrequencyPicked()">
-                                        <option value="weekly">Weekly (52 a year)</option>
-                                        <option value="biweekly" selected="selected">Bi-weekly (26 a year)</option>
-                                        <option value="semimonthly">Semi-monthly (24 a year)</option>
-                                        <option value="monthly">Monthly (12 a year)</option>
+                                        <option value="weekly">Weekly (52 a Year)</option>
+                                        <option value="biweekly" selected="selected">Bi-Weekly (26 a Year)</option>
+                                        <option value="semimonthly">Semi-Monthly (24 a Year)</option>
+                                        <option value="monthly">Monthly (12 a Year)</option>
                                     </select>
                                 </div>
                                 <div id="icPsFreqNote"></div>
@@ -4579,7 +4688,7 @@ TD Mastercard 1200"></textarea>
                                 <select id="ic_per" onchange="onIncomeCalcPerChange()">
                                     <option value="annual" selected="selected">Annual</option>
                                     <option value="month">Month</option>
-                                    <option value="biweekly">Bi-weekly</option>
+                                    <option value="biweekly">Bi-Weekly</option>
                                     <option value="weekly">Weekly</option>
                                     <option value="day">Day</option>
                                     <option value="hour">Hour</option>
@@ -5612,7 +5721,7 @@ TD Mastercard 1200"></textarea>
     <div class="modal-overlay no-print" id="savedIntakesModalOverlay" style="display: none;">
         <div class="modal-panel">
             <div class="modal-header">
-                <h3 class="mh"><span class="mh-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg></span><span class="mh-text"><span class="mh-title">Saved Intakes</span><span class="mh-sub">Pick a client to open their intake</span></span></h3>
+                <h3 class="mh"><span class="mh-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg></span><span class="mh-text"><span class="mh-title">Clients</span><span class="mh-sub">Pick a client to open them</span></span></h3>
                 <button type="button" class="modal-close-btn" onclick="closeSavedIntakesModal()" aria-label="Close">×</button>
             </div>
             <div class="modal-body">
@@ -5625,7 +5734,7 @@ TD Mastercard 1200"></textarea>
                 <div id="savedIntakesList"><div class="field-hint">No saved intakes yet. Intakes are saved automatically once a Debtor's Name and Email are both entered.</div></div>
                 <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:12px; padding-top:12px; border-top:1px solid var(--border-light);">
                     <span id="savedIntakesRetentionNote" style="font-size:11px; line-height:1.45; color:var(--text-muted);"></span>
-                    <button type="button" class="btn btn-outline" id="clearAllSavedIntakesBtn" onclick="clearAllSavedIntakes()" style="color:var(--alert-red); border-color:var(--alert-red); flex-shrink:0;">Clear All Saved Intakes</button>
+                    <button type="button" class="btn btn-outline" id="clearAllSavedIntakesBtn" onclick="clearAllSavedIntakes()" style="color:var(--alert-red); border-color:var(--alert-red); flex-shrink:0;">Clear All Clients</button>
                 </div>
             </div>
             <div class="modal-footer">
@@ -7448,7 +7557,6 @@ TD Mastercard 1200"></textarea>
         // or Sales Sheet) only live in an older file, not in this browser. Nothing already here is replaced: links fill in
         // only where this browser has none, clients merge (the newest version of each wins), and the Tracker and Sales
         // Sheet come over only when this browser has none yet.
-        function pickOldCopy() { backupPickRestore(); }   // an older copy comes in through Restore From a Backup
         async function importOldCopy(input) {
             const file = input.files && input.files[0]; if (!file) return;
             let text = '';
@@ -7743,7 +7851,7 @@ TD Mastercard 1200"></textarea>
         // up (so the browser's own doesn't show as well) and put back after; screen readers get it as a description.
         // ============================================================
         (function () {
-            const SEL = 'button, [role="button"], [role="menuitem"], label.notes-toggle-chip';
+            const SEL = 'button, [role="button"], [role="menuitem"], label.notes-toggle-chip, [title]:not(input):not(select):not(textarea):not(option):not(iframe):not(svg):not(html):not(body)';
             const canHover = !window.matchMedia || window.matchMedia('(hover: hover)').matches;
             let tip = null, held = null, timer = null;
             const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -7779,7 +7887,8 @@ TD Mastercard 1200"></textarea>
                     const m = /\s*\(((?:Alt|Ctrl|Shift|Cmd|Option)\+[^()]*)\)\s*$/.exec(text);
                     if (m) { key = m[1]; text = text.slice(0, m.index).trim(); }
                 }
-                const name = (t.innerText || '').replace(/\s+/g, ' ').trim();
+                let name = (t.innerText || '').replace(/\s+/g, ' ').trim();
+                if (key) name = name.split(key).join('').replace(/\s+/g, ' ').trim();
                 const showName = name && name.length <= 32 && text && text.toLowerCase().indexOf(name.toLowerCase()) !== 0;
                 return (key ? '<kbd>' + esc(key) + '</kbd>' : '') + (showName ? '<b>' + esc(name) + '</b>' : '') + esc(text);
             }
@@ -7890,6 +7999,8 @@ TD Mastercard 1200"></textarea>
                 trackerFontLinks = [];
                 const interCss = (document.getElementById('interFont') || {}).textContent || '';
                 html = html.replace('</head>', () => '<style>' + interCss + '</style></head>');
+                // v1_331: buttons and tabs the same compact size as the rest of the tool
+                html = html.replace('</head>', () => '<style>.btn{height:30px!important;min-height:30px!important;font-size:12.5px!important;font-weight:600!important;padding:0 12px!important;border-radius:8px!important}.btn.sq{width:30px!important;padding:0!important}.tab{font-size:13px!important;font-weight:600!important}</style></head>');
 
                 // Hand the tracker its numbers the same way a standalone copy does.
                 let seed = null;
@@ -8337,12 +8448,6 @@ TD Mastercard 1200"></textarea>
             if (getAppView() !== 'clients') switchAppView('clients');
             if (tab) setLoadTab(tab);
         }
-        function homeAct(what) {
-            if (what === 'tracker') { switchAppView('tracker'); return; }
-            if (what === 'new') { topNewIntake(); return; }
-            switchAppView('assessment');
-            if (what === 'notes') openImportNotesModal(); else if (what === 'reply') openImportReplyModal();
-        }
         function renderHomeView() {
             const box = document.getElementById('homeView');
             if (!box) return;
@@ -8375,7 +8480,7 @@ TD Mastercard 1200"></textarea>
                     + '<td><div class="hm-who"><span class="hm-av">' + escapeHtml(clientInitials(x.e.name) || '?') + '</span><span><b>' + escapeHtml(x.e.name) + '</b>' + (mail ? '<small>' + escapeHtml(mail) + '</small>' : '') + '</span></div></td>'
                     + '<td>' + statusTagHtml(x.st) + '</td><td>' + what + '</td><td class="hm-mut">' + escapeHtml(savedAtText(new Date(x.e.savedAt))) + '</td></tr>';
             }).join('');
-            box.innerHTML = '<div class="hm-head"><h2>' + escapeHtml(greet) + '</h2><div class="hm-date">' + escapeHtml(now.toLocaleDateString('en-CA', { weekday: 'long', month: 'long', day: 'numeric' })) + '</div></div>'
+            box.innerHTML = '<div class="hm-head"><h2>' + escapeHtml(greet) + '</h2><div class="hm-date">' + escapeHtml(now.toLocaleDateString('en-CA', { weekday: 'long' }) + ' ' + now.getDate() + ' ' + now.toLocaleDateString('en-CA', { month: 'long' })) + '</div></div>'
                 + '<div class="hm-kpis">'
                 + kpi('all', 'Quoted This Week', quotedWeek, quotedLast + ' last week')
                 + kpi('follow', 'Follow-Ups Due', follow.length, fOld ? 'oldest quoted ' + daysAgoText(fOld) : 'nobody waiting', follow.length > 0)
@@ -9009,7 +9114,7 @@ function parseInternalNotes(text) {
                 document.getElementById('in_priorBK').value = priorBKValue;
             }
             if (parsed.filingType) {
-                const filingNameToCode = { 'CP (10% selling cost)': 'div2', 'Div 1 (5% + $2k legal)': 'div1', 'Div 1 (5% + $2,000 legal)': 'div1', 'Div 1 (5% selling cost + $2,000 legal)': 'div1', 'Div 1 (5% selling cost)': 'div1', 'BK (no selling cost)': 'bankruptcy', 'Division 1 Proposal': 'div1', 'Bankruptcy': 'bankruptcy' };
+                const filingNameToCode = { 'CP (10% Selling Cost)': 'div2', 'Div 1 (5% + $2k Legal)': 'div1', 'BK (No Selling Cost)': 'bankruptcy', 'CP (10% selling cost)': 'div2', 'Div 1 (5% + $2k legal)': 'div1', 'Div 1 (5% + $2,000 legal)': 'div1', 'Div 1 (5% selling cost + $2,000 legal)': 'div1', 'Div 1 (5% selling cost)': 'div1', 'BK (no selling cost)': 'bankruptcy', 'Division 1 Proposal': 'div1', 'Bankruptcy': 'bankruptcy' };
                 const code = filingNameToCode[parsed.filingType];
                 if (code) { document.getElementById('in_filingTypeSelect').value = code; const da = document.getElementById('in_div1Auto'); if (da) da.value = ''; }
             }
@@ -9310,7 +9415,7 @@ function parseInternalNotes(text) {
                 ? `Removed ${removed.length} saved intake${removed.length === 1 ? '' : 's'} not updated in ${SAVED_INTAKE_RETENTION_DAYS}+ days: ${describeIntakes(removed)}. The tracker’s Clients tab keeps their names and stage dates.`
                 : '';
             document.getElementById('savedIntakesRetentionNote').textContent =
-                `Saved intakes that haven't been updated in ${SAVED_INTAKE_RETENTION_DAYS} days are removed automatically (the tracker's Clients tab keeps their names and stage dates). Opening and editing one keeps it.`;
+                `Clients not updated in ${SAVED_INTAKE_RETENTION_DAYS} days are removed automatically (the Tracker's Clients tab keeps their names and stage dates). Opening and editing one keeps it.`;
             const inclChk = document.getElementById('saveIncludesIntakesChk'); if (inclChk) inclChk.checked = isSaveIncludingIntakes();
             renderSavedIntakesList();
             document.getElementById('savedIntakesModalOverlay').style.display = 'flex';
@@ -9424,13 +9529,13 @@ function parseInternalNotes(text) {
                     sub = `Quoted ${st.f.in_quotedWhat ? escapeHtml(st.f.in_quotedWhat) + ' ' : ''}${daysAgoText(st.on)}${fu && fu >= st.on ? ' &middot; followed up ' + daysAgoText(fu) : ''} &middot; no sign-up yet`;
                     more = `<button type="button" class="btn btn-add load-followup-btn" onclick="followUpEmail('${entry.id}')" title="Copies a short follow-up email and opens a new email addressed to ${escapeHtml(entry.name)} &mdash; just paste">Follow-Up Email</button>`;
                 }
-                return `<div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 0; border-bottom:1px solid var(--border-light);">
+                return `<div class="load-row" title="Open ${escapeHtml(entry.name)}" onclick="if (!event.target.closest('button')) loadSavedIntake('${entry.id}')" style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 8px; margin:0 -8px; border-bottom:1px solid var(--border-light);">
                     <div style="min-width:0;">
                         <div style="font-weight:700; font-size:12.5px; color:var(--text-dark); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(entry.name)}${chip}</div>
                         <div style="font-size:10.5px; color:var(--text-muted);">${sub}${expiryNote}</div>
                     </div>
                     <div style="display:flex; gap:6px; flex-shrink:0;">
-                        ${more}<button type="button" class="btn btn-add" onclick="loadSavedIntake('${entry.id}')">Load</button>
+                        ${more}
                         <button type="button" class="btn-icon-danger" onclick="deleteSavedIntake('${entry.id}')" title="Delete">
                             <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         </button>
@@ -9443,7 +9548,7 @@ function parseInternalNotes(text) {
             const list = getSavedIntakes();
             const entry = list.find(e => e.id === id);
             if (!entry) return;
-            showConfirmModal(`Load "${entry.name}"? This will replace everything currently in the Intake Section.`, () => {
+            const open = () => {
                 try {
                     intakeLoadedAt = Date.now();   // opening a client isn't a change to their sign-up
                     flushAutoSave();   // the client on screen keeps their last edits
@@ -9455,9 +9560,13 @@ function parseInternalNotes(text) {
                     // the Sales sheet's panel asked for an email from this client (Sign-up Confirmation)
                     if (typeof svAfterLoad !== 'undefined' && svAfterLoad) { const a = svAfterLoad; svAfterLoad = null; if (a.k === fresh.id && Date.now() - a.at < 120000) setTimeout(a.run, 0); }
                 } catch (err) {
-                    showAlertModal('Something went wrong loading this: ' + err.message + '\n\nPlease let your Claude session know this exact message so it can be fixed.');
+                    showAlertModal('Something went wrong loading this: ' + err.message);
                 }
-            });
+            };
+            // the client on screen is saved (their last edits are kept) or nothing is typed yet: open straight away
+            const safe = !intakeHasStarted() || (currentIntakeId && list.some(e => e.id === currentIntakeId));
+            if (safe) open();
+            else showConfirmModal(`Open "${entry.name}"? What\u2019s typed in the intake now isn\u2019t saved yet (it needs a Name and Email), so it will be lost.`, open, { yes: 'Open', danger: true });
         }
 
         // Wipes the whole list. The marks keep an older saved file from quietly bringing them back.
@@ -9743,9 +9852,6 @@ function parseInternalNotes(text) {
         function isSaveIncludingIntakes() {
             try { return localStorage.getItem(SAVE_INCLUDES_INTAKES_KEY) !== '0'; } catch (e) { return true; }
         }
-        function setSaveIncludingIntakes(on) {
-            try { localStorage.setItem(SAVE_INCLUDES_INTAKES_KEY, on ? '1' : '0'); } catch (e) { /* default (on) applies */ }
-        }
 
         function savedIntakeAgeMs(e) {
             const t = new Date(e && e.savedAt).getTime();
@@ -9900,7 +10006,7 @@ function parseInternalNotes(text) {
             const parts = [];
             if (r.added) parts.push(`${r.added} saved intake${r.added === 1 ? '' : 's'} restored`);
             if (r.updated) parts.push(`${r.updated} updated to the newer version in this file`);
-            if (parts.length) lines.push(`${parts.join(', ')}. They're in Load (Saved Intakes).`);
+            if (parts.length) lines.push(`${parts.join(', ')}. They're in Clients.`);
             if (removed.length) lines.push(`${removed.length} saved intake${removed.length === 1 ? ' that hadn\'t' : 's that hadn\'t'} been updated in ${SAVED_INTAKE_RETENTION_DAYS}+ days ${removed.length === 1 ? 'was' : 'were'} removed automatically: ${describeIntakes(removed)}. ${removed.length === 1 ? 'Their name and stage dates stay' : 'Their names and stage dates stay'} in the tracker’s Clients tab.`);
             if (!lines.length) return;
             showAlertModal(lines.join('\n\n'), parts.length ? 'Opened a saved file' : 'Old saved intakes removed');
@@ -9945,7 +10051,7 @@ function parseInternalNotes(text) {
                 closeImportNotesModal();
                 showAlertModal('Import complete. Double-check the form — Discharged status and Self-Pay Assumptions are never part of the notes export, so those two still need to be set manually.');
             } catch (err) {
-                showAlertModal('Something went wrong importing this: ' + err.message + '\n\nPlease let your Claude session know this exact message so it can be fixed.');
+                showAlertModal('Something went wrong importing this: ' + err.message);
             }
         }
 
@@ -14356,7 +14462,7 @@ function parseInternalNotes(text) {
             catch (err) {
                 restoreIntakeSnapshot(before);
                 closeImportReplyModal();
-                showAlertModal('Something went wrong filling this in: ' + err.message + '\n\nNothing was changed. Please let your Claude session know this exact message so it can be fixed.');
+                showAlertModal('Something went wrong filling this in: ' + err.message + '\n\nNothing was changed.');
                 return;
             }
             closeImportReplyModal();
@@ -14646,7 +14752,7 @@ function parseInternalNotes(text) {
             if (t) t.setAttribute('aria-pressed', String(!ownershipModeIsPercent));
             if (pc) pc.setAttribute('aria-pressed', String(!!ownershipModeIsPercent));
             const ne = document.getElementById('toggleNegEquityBtn');
-            if (ne) ne.innerText = showNegativeEquityCol ? 'Hide NE' : 'Show NE';
+            if (ne) ne.innerText = showNegativeEquityCol ? 'Hide Negative Equity' : 'Show Negative Equity';
             const addNe = document.getElementById('addNegEquityToDebtBtn');
             if (addNe) addNe.style.display = showNegativeEquityCol ? 'inline-flex' : 'none';
             syncNegEquityBtn();
@@ -15069,7 +15175,7 @@ function parseInternalNotes(text) {
             let opts;
             if (list) {
                 const cur = p.trimHit ? p.trimHit.n : '';
-                opts = `<option value=""${cur ? '' : ' selected'}>Pick the trim</option>` + list.trims.map(x => `<option value="${E(x.n)}"${x.n === cur ? ' selected' : ''}>${E(x.n)}</option>`).join('');
+                opts = `<option value=""${cur ? '' : ' selected'}>Pick the Trim</option>` + list.trims.map(x => `<option value="${E(x.n)}"${x.n === cur ? ' selected' : ''}>${E(x.n)}</option>`).join('');
             } else {
                 const cur = p.trimHit ? '' : (v.trimTier >= 0 ? String(v.trimTier) : '');
                 opts = `<option value=""${cur === '' ? ' selected' : ''}>Trim level?</option>` + VEH_TIER_NAMES.map((n, k) => `<option value="${k}"${String(k) === cur ? ' selected' : ''}>${n}</option>`).join('');
@@ -18752,7 +18858,7 @@ This email is confidential and intended solely for the recipient named above. Fi
                     showAlertModal('Something went wrong copying this: ' + err.message);
                 });
             } catch (err) {
-                showAlertModal('Something went wrong building the email: ' + err.message + '\n\nPlease let your Claude session know this exact message so it can be fixed.');
+                showAlertModal('Something went wrong building the email: ' + err.message);
             }
         }
 
@@ -19773,6 +19879,266 @@ This email is confidential and intended solely for the recipient named above. Fi
             window.addEventListener('pagehide', () => { if (docsDirty()) docsSave(true); });
         })();
         // ============================================================
+        // FORMATTING CLEAN-UP (v1_331): Settings pages that had a plain title get the icon + title + description
+        // heading the other Settings pages use; a second card under the results tabs joins the first.
+        // ============================================================
+        (function () {
+            const ICON = {
+                General: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.6 15a1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.6a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>',
+                'Email Wording': '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+                Documents: '<svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
+                Tracker: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>'
+            };
+            const SUB = {
+                General: 'Your name, the look of the tool, and backups',
+                'Email Wording': 'The words in each client email',
+                Documents: 'What the emails and the Documents checklist ask for',
+                Tracker: 'Monthly target, cut-off day and working days'
+            };
+            function headings() {
+                document.querySelectorAll('.settings-view .set-card').forEach(card => {
+                    const h = card.querySelector(':scope > h3.set-h');
+                    if (!h || !ICON[h.textContent.trim()]) return;
+                    const t = h.textContent.trim(), st = getComputedStyle(card);
+                    const d = document.createElement('div'); d.className = 'modal-header set-head2';
+                    d.innerHTML = '<h3 class="mh"><span class="mh-ico" aria-hidden="true">' + ICON[t] + '</span><span class="mh-text"><span class="mh-title"></span><span class="mh-sub"></span></span></h3>';
+                    d.querySelector('.mh-title').textContent = t; d.querySelector('.mh-sub').textContent = SUB[t];
+                    d.style.margin = '-' + st.paddingTop + ' -' + st.paddingRight + ' 14px -' + st.paddingLeft;
+                    h.replaceWith(d);
+                });
+            }
+            let t = null;
+            const later = () => { clearTimeout(t); t = setTimeout(headings, 30); };
+            function start() {
+                headings();
+                const v = document.querySelector('.settings-view');
+                if (v && window.MutationObserver) new MutationObserver(later).observe(v, { childList: true, subtree: true });
+            }
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+        })();
+        // ============================================================
+        // CLEANER INTAKE (v1_330). Moves existing boxes (ids and handlers unchanged):
+        // 1 Student Loan joins the + Debt line; 2 Income & Household: household facts in one row (Marital Status first,
+        // CCB), Household Size as a tag in the heading, Debtor and Spouse headings with Net Income as text, Employment
+        // with the Debtor's pay, Non-Discretionary Expense after both incomes, Duplicate as Spouse beside the
+        // non-disclose tick; 3 + 5 Living Arrangement and Prior Bankruptcy choices on the heading line.
+        // ============================================================
+        (function () {
+            const q = id => document.getElementById(id);
+            const fmt = v => { const n = parseFloat(String(v || '').replace(/[^0-9.\-]/g, '')); return isFinite(n) ? '$' + Math.round(n).toLocaleString('en-CA') : '$0'; };
+            function setup() {
+            try {
+                // 1 Student Loan on the + Debt line
+                const paste = q('bulkDebtsToggleLink'), slBtn = q('studentLoanToggle');
+                if (paste && slBtn) {
+                    const row = slBtn.parentElement, fg = row.closest('.form-group');
+                    row.classList.add('ti-sl'); paste.after(row);
+                    if (fg) fg.classList.add('ti-sl-host');
+                }
+                // 2 Income & Household
+                const sec = q('section-income');
+                if (sec && q('in_maritalStatus') && q('in_employmentStatus') && q('in_debtorPayFreq')) {
+                    const hh = sec.querySelector('.hh-grid');
+                    hh.classList.add('ti-hh'); hh.prepend(q('in_maritalStatus').closest('.form-group'));
+                    const ccbLab = q('ctbFieldWrapper') && q('ctbFieldWrapper').querySelector('label');
+                    if (ccbLab) { ccbLab.title = ccbLab.title || 'Canada Child Benefit'; ccbLab.textContent = 'CCB'; }
+                    const sizeRow = sec.querySelector('.hh-size-row'); if (sizeRow) sizeRow.classList.add('ti-hide');
+                    const head = sec.querySelector('.section-head-row > span') || sec.querySelector('.section-head-row');
+                    const pill = document.createElement('span'); pill.className = 'ti-pill'; pill.id = 'tiHhPill'; head.appendChild(pill);
+                    const g2 = q('in_employmentStatus').closest('.form-grid-2'), g3 = q('in_debtorPayFreq').closest('.form-grid-3');
+                    const dh = document.createElement('div'); dh.className = 'ti-sub';
+                    dh.innerHTML = '<b>Debtor</b><span class="ti-net">Net Income<strong id="tiDebtorNet"></strong> /mo</span>';
+                    g3.before(dh);
+                    g3.prepend(q('in_employmentStatus').closest('.form-group'));
+                    g3.classList.add('ti-g3');
+                    if (g2 && !g2.querySelector('select, input')) g2.classList.add('ti-hide');
+                    const dInc = q('in_debtorInc'); if (dInc) dInc.closest('.form-group').classList.add('ti-hide');
+                    const sw = q('spouseIncWrapper'), qj = q('quickJointBox');
+                    if (qj) {
+                        const t = qj.querySelector('.qj-title'); if (t) t.classList.add('ti-sub-t');
+                        const n = document.createElement('span'); n.className = 'ti-net'; n.innerHTML = 'Net Income<strong id="tiSpouseNet"></strong> /mo';
+                        if (t) t.after(n);
+                    }
+                    const sInc = q('in_spouseInc'); if (sInc) sInc.closest('.form-group').classList.add('ti-hide');
+                    const nd = q('in_spouseNonDisclose'), dup = sec.querySelector('.dup-spouse-btn');
+                    if (nd && dup) { const row = nd.closest('.section-head-row'); if (row) { row.insertBefore(dup, row.lastElementChild); dup.classList.add('ti-dup'); } }
+                    const ndx = [...sec.querySelectorAll(':scope > .form-group')].find(x => /Non-Discretionary/.test(x.textContent));
+                    if (ndx && sw) { sw.after(ndx); ndx.classList.add('ti-ndx'); }
+                }
+                // 3 + 5 one-line sections
+                const oneLine = (secId, selId, cls) => {
+                    const s = q(secId), sel = q(selId); if (!s || !sel) return;
+                    const head = s.querySelector('.section-head-row'); if (!head) return;
+                    const fg = sel.closest('.form-group');
+                    sel.classList.add('ti-head-sel', cls); head.insertBefore(sel, head.lastElementChild); head.classList.add('ti-head');
+                    const lab = fg && fg.querySelector(':scope > label'); if (lab && !lab.querySelector('input')) lab.classList.add('ti-hide');
+                    if (fg && ![...fg.children].some(c => !c.classList.contains('ti-hide') && c.tagName !== 'LABEL')) fg.classList.add('ti-hide');
+                };
+                oneLine('section-housing', 'in_housingType', 'ti-w190');
+                oneLine('section-priorbk', 'in_priorBK', 'ti-w110');
+            } catch (e) { /* the intake keeps its usual layout */ }
+            sync();
+            }
+            // the worked-out figures shown as text follow their (hidden) boxes
+            function sync() {
+                const a = q('tiDebtorNet'), b = q('tiSpouseNet'), p = q('tiHhPill');
+                if (a) { const v = fmt(q('in_debtorInc') && q('in_debtorInc').value); if (a.textContent !== v) a.textContent = v; }
+                if (b) { const v = fmt(q('in_spouseInc') && q('in_spouseInc').value); if (b.textContent !== v) b.textContent = v; }
+                if (p) { const n = (q('in_hhSize') && q('in_hhSize').value) || ''; const v = n ? 'Household of ' + n : ''; if (p.textContent !== v) { p.textContent = v; p.hidden = !v; } }
+            }
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup); else setup();
+            setInterval(() => { if (!document.hidden) sync(); }, 300);
+            ['input', 'change'].forEach(t => document.addEventListener(t, () => setTimeout(sync, 0), true));
+        })();
+        // ============================================================
+        // CLEAR ERROR MESSAGES (v1_329): "Something went wrong …: <technical text>" becomes a plain title, what to do,
+        // and the technical part in a small Details box with Copy Details. Other notices show as before.
+        // ============================================================
+        (function () {
+            const orig = showAlertModal;
+            const TITLES = { building: 'Couldn\u2019t Build This', 'building the email': 'Couldn\u2019t Build the Email', 'building this email': 'Couldn\u2019t Build the Email',
+                copying: 'Couldn\u2019t Copy This', preparing: 'Couldn\u2019t Prepare This', opening: 'Couldn\u2019t Open This', loading: 'Couldn\u2019t Open the Client',
+                importing: 'Couldn\u2019t Import This', 'filling this in': 'Couldn\u2019t Fill This In' };
+            function reset() {
+                const ov = document.getElementById('alertModalOverlay');
+                const c = ov && ov.querySelector('.err-copy-btn'); if (c) c.remove();
+            }
+            function friendly(message) {
+                const m = String(message || '');
+                let x = m.match(/^Something went wrong ([a-z ]+?)(?: (this email|the email|this))?: ([\s\S]*?)(\n\nNothing was changed\.)?\s*$/);
+                if (x) {
+                    const key = x[2] && x[2] !== 'this' ? x[1] + ' ' + x[2] : x[1];
+                    return { title: TITLES[key] || TITLES[x[1]] || 'Something Went Wrong',
+                        text: (x[4] || /^(building|copying|preparing|opening)/.test(x[1]) ? 'Nothing was changed. ' : '') + 'Please try again.',
+                        details: x[3].trim() };
+                }
+                x = m.match(/^Could not save \u2014 your browser storage may be full or unavailable\. Error: ([\s\S]*)$/);
+                if (x) return { title: 'Couldn\u2019t Save', text: 'This browser\u2019s storage is full or turned off, so the latest changes weren\u2019t saved. Make a backup, then delete clients you no longer need and try again.', details: x[1].trim() };
+                return null;
+            }
+            showAlertModal = function (message, title) {
+                reset();
+                const f = friendly(message);
+                if (!f) return orig.apply(this, arguments);
+                orig('', f.title);
+                const box = document.getElementById('alertModalMessage');
+                box.innerHTML = '';
+                const p = document.createElement('div'); p.textContent = f.text; box.appendChild(p);
+                const hint = document.createElement('div'); hint.className = 'err-hint';
+                hint.innerHTML = 'If it keeps happening, click <b>Copy Details</b> and send them to whoever looks after this tool.'; box.appendChild(hint);
+                const d = document.createElement('div'); d.className = 'err-details'; d.textContent = 'Details: ' + f.details; box.appendChild(d);
+                const foot = document.querySelector('#alertModalOverlay .modal-footer');
+                if (foot) {
+                    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-outline err-copy-btn'; b.textContent = 'Copy Details';
+                    b.onclick = function () {
+                        const t = f.title + '\n' + f.details + '\nVersion ' + ((document.querySelector('meta[name="application-version"]') || {}).content || '');
+                        const done = () => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy Details'; }, 1500); };
+                        try { navigator.clipboard.writeText(t).then(done, done); } catch (e) { done(); }
+                    };
+                    foot.insertBefore(b, foot.firstChild);
+                }
+            };
+        })();
+
+        // ============================================================
+        // LABELS THAT WORK (v1_329): each label in the intake and Settings is tied to its box, so clicking the word
+        // goes to the box and screen readers can name it. Boxes with no label (debt rows and the like) get a name
+        // from their placeholder or column heading. Runs again when rows are added.
+        // ============================================================
+        (function () {
+            let n = 0;
+            const CTRL = 'input:not([type=hidden]):not([type=button]):not([type=submit]), select, textarea';
+            function nameOf(el) {
+                if (el.getAttribute('aria-label') || el.getAttribute('aria-labelledby') || el.title) return true;
+                if (el.id && document.querySelector('label[for="' + CSS.escape(el.id) + '"]')) return true;
+                return !!el.closest('label');
+            }
+            function link(root) {
+                root.querySelectorAll('label:not([for])').forEach(l => {
+                    if (l.querySelector('input, select, textarea')) return;
+                    const box = l.parentElement; if (!box) return;
+                    const all = [...box.querySelectorAll(CTRL)].filter(c => !c.closest('label') && (l.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING));
+                    const c = all[0]; if (!c || (c.id && document.querySelector('label[for="' + CSS.escape(c.id) + '"]')) || c.closest('label')) return;
+                    if (!c.id) c.id = 'lblBox' + (++n);
+                    l.htmlFor = c.id;
+                });
+                root.querySelectorAll(CTRL).forEach(c => {
+                    if (nameOf(c)) return;
+                    let t = c.getAttribute('placeholder') || '';
+                    if (!t || /^[\d$.,\s]*$/.test(t)) {
+                        const row = c.closest('.debt-row, .asset-grid, tr, .form-group');
+                        t = c.closest('.debt-col-amt') ? 'Amount' : c.closest('.debt-col-name') ? 'Creditor Name' : (row && row.querySelector('label') ? row.querySelector('label').textContent.trim() : '');
+                    }
+                    if (!t && c.closest('td')) {
+                        const td = c.closest('td'), tr = td.parentElement, tb = td.closest('table');
+                        const first = tr && tr.firstElementChild && tr.firstElementChild !== td ? tr.firstElementChild.textContent.trim() : '';
+                        const th = tb && tb.tHead && tb.tHead.rows[0] && tb.tHead.rows[0].cells[td.cellIndex];
+                        t = [first, th ? th.textContent.trim() : ''].filter(Boolean).join(' \u00b7 ');
+                    }
+                    if (!t && c.tagName === 'TEXTAREA') t = 'Text';
+                    if (t) c.setAttribute('aria-label', t.replace(/\s+/g, ' ').slice(0, 60));
+                });
+            }
+            function run() { ['.intake-card', '.settings-view', '#savedIntakesModalOverlay', '#importNotesModalOverlay'].forEach(s => document.querySelectorAll(s).forEach(link)); }
+            let t = null;
+            const later = () => { clearTimeout(t); t = setTimeout(run, 120); };
+            run();
+            if (window.MutationObserver) new MutationObserver(muts => { if (muts.some(m => m.addedNodes.length)) later(); })
+                .observe(document.body, { childList: true, subtree: true });
+        })();
+
+        // ============================================================
+        // ONE HEADER ROW + RESULTS TABS JOIN THE CARD (v1_328)
+        // ============================================================
+        (function () {
+            const bar = document.getElementById('topBar'), crumbs = document.getElementById('topCrumbs');
+            const head = document.querySelector('.app-header .client-head');
+            if (bar && crumbs && head) crumbs.after(head);
+            // the top bar says "Assessment /" and the client follows it
+            const origCrumbs = renderTopCrumbs;
+            renderTopCrumbs = function () {
+                origCrumbs.apply(this, arguments);
+                const el = document.getElementById('topCrumbs');
+                if (el && getAppView() === 'assessment') el.innerHTML = '<span>Assessment</span><span class="sep">/</span>';
+            };
+            try { renderTopCrumbs(); } catch (e) {}
+
+            function joinTabs() {
+                const tabs = document.getElementById('calcTabs');
+                if (!tabs) return;
+                const on = tabs.querySelector('.calc-tab.active');
+                const cards = [...document.querySelectorAll('.calc-container > .excel-card[data-calc-tab]')];
+                cards.forEach(c => { c.classList.remove('tabs-joined', 'tj-no-head', 'tj-has-next', 'tabs-joined-2'); c.style.marginTop = ''; });
+                // the card straight after the tabs, when it belongs to the open tab
+                let next = tabs.nextElementSibling;
+                while (next && (next.classList.contains('calc-tab-off') || next.style.display === 'none' || !next.matches('.excel-card'))) next = next.nextElementSibling;
+                const ok = !!(next && on && next.dataset.calcTab === on.dataset.tab);
+                tabs.classList.toggle('is-joined', ok);
+                if (!ok) return;
+                next.classList.add('tabs-joined');
+                const gap = parseFloat(getComputedStyle(tabs.parentElement).rowGap) || 0;
+                next.style.marginTop = (-gap - 1) + 'px';
+                let more = next.nextElementSibling;
+                while (more && (more.classList.contains('calc-tab-off') || more.style.display === 'none' || !more.matches('.excel-card'))) more = more.nextElementSibling;
+                if (more && more.dataset.calcTab === on.dataset.tab) { next.classList.add('tj-has-next'); more.classList.add('tabs-joined-2'); more.style.marginTop = (-gap - 1) + 'px'; }
+                const h = next.querySelector(':scope > .excel-card-header');
+                if (h) {
+                    const rest = [...h.children].filter(c => !c.matches('.card-collapse-btn'));
+                    if (rest.length === 1 && rest[0].tagName === 'SPAN' && !rest[0].children.length) {
+                        const body = next.querySelector(':scope > .excel-card-body'), btn = h.querySelector('.card-collapse-btn');
+                        if (body && btn && body.style.display === 'none') toggleCardCollapse(body.id, btn);
+                        next.classList.add('tj-no-head');
+                    }
+                }
+            }
+            const origSel = selectCalcTab;
+            selectCalcTab = function () { const r = origSel.apply(this, arguments); try { joinTabs(); } catch (e) {} return r; };
+            try { joinTabs(); } catch (e) {}
+            // the Joint Proposal Breakdown showing or hiding can change which card sits under the tabs
+            const origSync = syncCalcTabs;
+            syncCalcTabs = function () { const r = origSync.apply(this, arguments); try { joinTabs(); } catch (e) {} return r; };
+        })();
+        // ============================================================
         // ENTER MOVES FORWARD (v1_325): in the intake (and Income Calc), Enter goes to the next box, skipping the grey
         // worked-out boxes, buttons, tick boxes and notes. A box that already holds a number is selected when you land
         // on it (by Enter or by a click), so typing replaces it. The debt rows and type-ahead lists keep their own Enter.
@@ -20475,7 +20841,7 @@ ${BRAND_LEGAL_TEXT}`;
                     showAlertModal('Something went wrong copying this: ' + err.message);
                 });
             } catch (err) {
-                showAlertModal('Something went wrong building the email: ' + err.message + '\n\nPlease let your Claude session know this exact message so it can be fixed.');
+                showAlertModal('Something went wrong building the email: ' + err.message);
             }
         }
 
@@ -20825,7 +21191,7 @@ These are estimates only, based on the information provided today, and are not a
                     showAlertModal('Something went wrong copying this: ' + err.message);
                 });
             } catch (err) {
-                showAlertModal('Something went wrong building this: ' + err.message + '\n\nPlease let your Claude session know this exact message so it can be fixed.');
+                showAlertModal('Something went wrong building this: ' + err.message);
             }
         }
 
@@ -20968,7 +21334,7 @@ ${DMP_NOTE}`;
                     showAlertModal('Something went wrong copying this: ' + err.message);
                 });
             } catch (err) {
-                showAlertModal('Something went wrong building this: ' + err.message + '\n\nPlease let your Claude session know this exact message so it can be fixed.');
+                showAlertModal('Something went wrong building this: ' + err.message);
             }
         }
 
@@ -21240,7 +21606,7 @@ This email is confidential and intended solely for the recipient named above.`;
                     showAlertModal('Something went wrong copying this: ' + err.message);
                 });
             } catch (err) {
-                showAlertModal('Something went wrong building the email: ' + err.message + '\n\nPlease let your Claude session know this exact message so it can be fixed.');
+                showAlertModal('Something went wrong building the email: ' + err.message);
             }
         }
 
