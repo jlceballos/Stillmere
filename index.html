@@ -2,7 +2,7 @@
 <html lang="en"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="application-version" content="v1_331">
+    <meta name="application-version" content="v1_335">
     <title>Stillmere</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMTRiOGE2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGY3NjZlIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOSIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0xMCAxNy41YTYgNiAwIDAgMSAxMiAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNy41IDE3LjVoMTciIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMS41IDIyaDkiIHN0cm9rZT0iIzk5ZjZlNCIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==">
     <style id="interFont">
@@ -3237,10 +3237,6 @@
         /* 1 debts: rows a little tighter, Student Loan on the + Debt line */
         #section-debts .dynamic-row { margin-bottom: 6px !important; }
         #section-debts .dynamic-row input, #section-debts .dynamic-row .currency-input-wrap { height: 34px !important; min-height: 34px !important; }
-        #sm .ti-sl { display: inline-flex !important; align-items: center; gap: 4px !important; margin: 0 0 0 2px !important; }
-        #sm .ti-sl label { font: 600 12px var(--font-body) !important; color: var(--text-dark) !important; cursor: pointer; }
-        #sm .ti-sl-host { margin-top: 0 !important; }
-        #sm .ti-sl-host #studentLoanBody { margin-top: 10px; }
         /* 2 income & household */
         #sm .ti-hh { display: flex !important; gap: 10px !important; align-items: flex-end; flex-wrap: nowrap; }
         #sm .ti-hh > .form-group { flex: 1 1 0; min-width: 0; margin-bottom: 0; }
@@ -3258,7 +3254,7 @@
         /* 3 + 5 a single choice on the heading line */
         #sm .ti-head { align-items: center !important; }
         #sm .ti-head-sel { height: 32px !important; min-height: 32px !important; margin: 0 8px 0 auto !important; font-size: 13px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
-        #sm .ti-w190 { width: 190px !important; } #sm .ti-w110 { width: 110px !important; }
+        #sm .ti-w190 { width: 228px !important; flex: 0 0 228px; } #sm .ti-w110 { width: 110px !important; }
         /* 4 investment labels on one line */
         #section-investments label { white-space: nowrap; }
         /* 6 Joint Proposal as a slim row */
@@ -4233,6 +4229,19 @@ TD Mastercard 1200"></textarea>
                                     <div class="field-hint">Both spouses&rsquo; debts, assets and pay go in this intake. One proposal or bankruptcy for the couple.</div>
                                 </div>
                             <div class="form-grid-3">
+                                <div class="form-group">
+                                    <label>Employment</label>
+                                    <select id="in_spouseEmploymentStatus" onchange="syncIntakeToCalc()">
+                                        <option value="Employed Full-time" selected="selected">Employed Full-Time</option>
+                                        <option value="Employed Part-time">Employed Part-Time</option>
+                                        <option value="Self-employed">Self-Employed</option>
+                                        <option value="Student">Student</option>
+                                        <option value="Retired">Retired</option>
+                                        <option value="Not Employed">Not Employed</option>
+                                        <option value="Not Employed (EI)">Not Employed (EI)</option>
+                                        <option value="Not Employed (Disabled)">Not Employed (Disabled)</option>
+                                    </select>
+                                </div>
                                 <div class="form-group">
                                     <label>Pay Frequency</label>
                                     <select id="in_spousePayFreq" onchange="convertPayToMonthly('spouse')">
@@ -8997,6 +9006,7 @@ function parseInternalNotes(text) {
             else if (m = line.match(/^C[CT]B\s*:\s*\$?([\d,]+(?:\.\d+)?)/)) result.ctb = parseFloat(m[1].replace(/,/g, ''));
             else if (m = line.match(/^Debtor Income Note\s*:\s*(.+)$/)) result.debtorIncomeNote = m[1].trim();
             else if (m = line.match(/^Spouse Income Note\s*:\s*(.+)$/)) result.spouseIncomeNote = m[1].trim();
+            else if (m = line.match(/^Spouse Employment\s*:\s*(.+)$/)) result.spouseEmployment = m[1].trim();
         } else if (section === 'housing') {
             if (m = line.match(/^Housing Status\s*:\s*(.+)$/)) result.housingType = m[1].trim();
             else if (m = line.match(/^[•\-]\s*(.+?):\s*Value\s*\$?([\d,]+(?:\.\d+)?)\s*\|\s*1st Mortgage\s*\$?([\d,]+(?:\.\d+)?)(?:\s*\|\s*Add'l Secured:\s*\$?([\d,]+(?:\.\d+)?))?\s*\|\s*(\d+)%?\s*(?:Ownership|Titles)\s*\|\s*Exemption:\s*(ON|OFF)/)) {
@@ -9142,6 +9152,11 @@ function parseInternalNotes(text) {
                 const empSelect = document.getElementById('in_employmentStatus');
                 const opt = Array.from(empSelect.options).find(o => o.value && (o.value.toLowerCase() === parsed.employment.toLowerCase() || o.text.trim().toLowerCase() === parsed.employment.toLowerCase()));
                 empSelect.value = opt ? opt.value : parsed.employment;
+            }
+            if (parsed.spouseEmployment) {
+                const se = document.getElementById('in_spouseEmploymentStatus');
+                const opt = se && Array.from(se.options).find(o => o.value.toLowerCase() === parsed.spouseEmployment.toLowerCase() || o.text.trim().toLowerCase() === parsed.spouseEmployment.toLowerCase());
+                if (opt) se.value = opt.value;
             }
             if (parsed.maritalStatus) {
                 document.getElementById('in_maritalStatus').value = parsed.maritalStatus;
@@ -9771,7 +9786,7 @@ function parseInternalNotes(text) {
         // is a client being kept in Load, never one being removed with something in it.
         const BLANK_INTAKE_VALUES = {   // the values clearIntakeSection() sets
             in_provinceSelect: 'ON', in_priorBK: '0', in_filingTypeSelect: 'div2', in_div1Auto: '', in_maritalStatus: 'Single',
-            in_adults: '1', in_childrenUnder18: '0', in_childrenOver18: '0', in_employmentStatus: 'Employed Full-time',
+            in_adults: '1', in_childrenUnder18: '0', in_childrenOver18: '0', in_employmentStatus: 'Employed Full-time', in_spouseEmploymentStatus: 'Employed Full-time',
             in_housingType: 'Rent', in_debtorPayFreq: 'biweekly', in_spousePayFreq: 'biweekly'
         };
         const BLANK_INTAKE_ROWS = {     // the rows clearIntakeSection() starts each list with
@@ -10084,6 +10099,7 @@ function parseInternalNotes(text) {
             document.getElementById('in_childrenUnder18').value = '0';
             document.getElementById('in_childrenOver18').value = '0';
             document.getElementById('in_employmentStatus').value = 'Employed Full-time';
+            { const se = document.getElementById('in_spouseEmploymentStatus'); if (se) se.value = 'Employed Full-time'; }
             document.getElementById('in_housingType').value = 'Rent';
             { const oc = document.getElementById('in_ownsOtherProperty'); if (oc) oc.checked = false; }
 
@@ -10243,6 +10259,7 @@ function parseInternalNotes(text) {
             setStudentLoanFields(0, '', false);
 
             document.getElementById('in_employmentStatus').value = 'Employed Full-time';
+            { const se = document.getElementById('in_spouseEmploymentStatus'); if (se) se.value = 'Employed Full-time'; }
             document.getElementById('in_nonDiscExp').value = '';
             document.getElementById('in_nonDiscExpType').value = '';
             document.getElementById('in_nonDiscMore').value = '';
@@ -10318,7 +10335,7 @@ function parseInternalNotes(text) {
 
         function localDateStr(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
         // Every intake field's value on a fresh start (taken from a blank file), for saving a file with a blank form
-        const INTAKE_FIELD_DEFAULTS = {"in_div1Auto": "", "in_signupTrustee": "", "in_signupLead": "", "in_ownsOtherProperty": false, "chkAddNotes_reasonForInsolvency": false, "in_debtorName": "", "in_debtorEmail": "", "in_provinceSelect": "ON", "in_reasonForInsolvency": "", "chkAddNotes_debts": false, "bulkDebtsInput": "", "in_studentLoanAmount": "", "in_studentLoanLastStudy": "", "in_studentLoanAssumeUnder7": false, "in_sectionNotes_debts": "", "chkAddNotes_debtorIncome": false, "in_adults": "1", "in_childrenUnder18": "0", "in_childrenOver18": "0", "in_employmentStatus": "Employed Full-time", "in_debtorPayFreq": "biweekly", "in_debtorPayAmount": "", "in_debtorInc": "", "in_nonDiscExpType": "", "in_nonDiscExp": "", "in_nonDiscMore": "", "in_sectionNotes_debtorIncome": "", "in_maritalStatus": "Single", "in_spousePayFreq": "biweekly", "in_spousePayAmount": "", "in_spouseInc": "", "in_spouseNonDisclose": false, "chkAddNotes_spouseIncome": false, "in_sectionNotes_spouseIncome": "", "in_ctbVal": "", "chkAddNotes_housing": false, "in_housingType": "Rent", "in_sectionNotes_housing": "", "chkAddNotes_vehicles": false, "in_sectionNotes_vehicles": "", "chkAddNotes_investments": false, "in_rrspContrib": "", "in_tfsaVal": "", "in_respVal": "", "in_otherVal": "", "in_sectionNotes_investments": "", "chkAddNotes_bankruptcy": false, "in_priorBK": "0", "in_filingTypeSelect": "div2", "in_sectionNotes_bankruptcy": "", "in_payoffRate": "", "in_payoffMonthly": "", "ic_ps_method": "stubs", "ic_ps_freq_manual": "", "ic_ps_freq": "biweekly", "ic_ytd_net": "", "ic_ytd_date": "", "ic_ytd_started": false, "ic_ytd_start": "", "ic_se_revenue": "", "ic_se_expenses": "", "ic_se_per": "annual", "ic_gross": "", "ic_per": "annual", "ic_prov": "ON", "ic_se_nocpp": true, "ic_hours": "", "ic_days": "", "hiddenNotesText": "PROPOSAL: $7,500 ($125/mo for 60 months)\nBANKRUPTCY: $2,250 ($250/mo for 9 months)\nRealizable Assets: $0\n⠀\nCLIENT\nOntario · No prior bankruptcy\nSingle · Household of 1 (1 adult) · Employed Full-time\n⠀\nDEBTS: none\n⠀\nINCOME\nDebtor Net Income: $0/mo\n⠀\nHOME: Renting\n⠀\nVEHICLES: none\n⠀\nINVESTMENTS: none", "in_quickJoint": false, "in_quickJointSpouseName": "", "in_noVehicle": false, "in_signupLogged": "", "in_paymentIn": "", "in_signupWhat": "", "in_appLogged": "", "in_signupMeet": "", "in_signupPay": "", "in_signupNext": "", "in_quotedOn": "", "in_quotedWhat": "", "in_followUpOn": "", "in_docsIn": "", "in_noInvestment": false};
+        const INTAKE_FIELD_DEFAULTS = {"in_div1Auto": "", "in_signupTrustee": "", "in_signupLead": "", "in_ownsOtherProperty": false, "chkAddNotes_reasonForInsolvency": false, "in_debtorName": "", "in_debtorEmail": "", "in_provinceSelect": "ON", "in_reasonForInsolvency": "", "chkAddNotes_debts": false, "bulkDebtsInput": "", "in_studentLoanAmount": "", "in_studentLoanLastStudy": "", "in_studentLoanAssumeUnder7": false, "in_sectionNotes_debts": "", "chkAddNotes_debtorIncome": false, "in_adults": "1", "in_childrenUnder18": "0", "in_childrenOver18": "0", "in_employmentStatus": "Employed Full-time", "in_spouseEmploymentStatus": "Employed Full-time", "in_debtorPayFreq": "biweekly", "in_debtorPayAmount": "", "in_debtorInc": "", "in_nonDiscExpType": "", "in_nonDiscExp": "", "in_nonDiscMore": "", "in_sectionNotes_debtorIncome": "", "in_maritalStatus": "Single", "in_spousePayFreq": "biweekly", "in_spousePayAmount": "", "in_spouseInc": "", "in_spouseNonDisclose": false, "chkAddNotes_spouseIncome": false, "in_sectionNotes_spouseIncome": "", "in_ctbVal": "", "chkAddNotes_housing": false, "in_housingType": "Rent", "in_sectionNotes_housing": "", "chkAddNotes_vehicles": false, "in_sectionNotes_vehicles": "", "chkAddNotes_investments": false, "in_rrspContrib": "", "in_tfsaVal": "", "in_respVal": "", "in_otherVal": "", "in_sectionNotes_investments": "", "chkAddNotes_bankruptcy": false, "in_priorBK": "0", "in_filingTypeSelect": "div2", "in_sectionNotes_bankruptcy": "", "in_payoffRate": "", "in_payoffMonthly": "", "ic_ps_method": "stubs", "ic_ps_freq_manual": "", "ic_ps_freq": "biweekly", "ic_ytd_net": "", "ic_ytd_date": "", "ic_ytd_started": false, "ic_ytd_start": "", "ic_se_revenue": "", "ic_se_expenses": "", "ic_se_per": "annual", "ic_gross": "", "ic_per": "annual", "ic_prov": "ON", "ic_se_nocpp": true, "ic_hours": "", "ic_days": "", "hiddenNotesText": "PROPOSAL: $7,500 ($125/mo for 60 months)\nBANKRUPTCY: $2,250 ($250/mo for 9 months)\nRealizable Assets: $0\n⠀\nCLIENT\nOntario · No prior bankruptcy\nSingle · Household of 1 (1 adult) · Employed Full-time\n⠀\nDEBTS: none\n⠀\nINCOME\nDebtor Net Income: $0/mo\n⠀\nHOME: Renting\n⠀\nVEHICLES: none\n⠀\nINVESTMENTS: none", "in_quickJoint": false, "in_quickJointSpouseName": "", "in_noVehicle": false, "in_signupLogged": "", "in_paymentIn": "", "in_signupWhat": "", "in_appLogged": "", "in_signupMeet": "", "in_signupPay": "", "in_signupNext": "", "in_quotedOn": "", "in_quotedWhat": "", "in_followUpOn": "", "in_docsIn": "", "in_noInvestment": false};
         function blankIntakeInHtml(html) {
             const doc = new DOMParser().parseFromString(html, 'text/html');
             Object.keys(INTAKE_FIELD_DEFAULTS).forEach(id => {
@@ -18079,6 +18096,7 @@ function parseInternalNotes(text) {
             if (marital === 'Married' || marital === 'Common Law') {
                 const spouseNoted = intakeIncomeSourcesList.filter(src => isSpouseSource(src) && !isUntouchedIncomeSource(src));
                 lines.push(`Spouse Net Income: ${mo(getVal('in_spouseInc'))}`);
+                { const se = document.getElementById('in_spouseEmploymentStatus'); if (se && se.selectedIndex >= 0) lines.push(`Spouse Employment: ${se.options[se.selectedIndex].text.trim()}`); }
                 spouseNoted.forEach(src => lines.push(`Spouse Other Income (${incomeSourceLabel(src)}): ${mo(src.amount || 0)}`));
                 if (spouseNoted.length) lines.push(`Total Spouse Income: ${mo(data.sInc)}`);
             }
@@ -19928,13 +19946,6 @@ This email is confidential and intended solely for the recipient named above. Fi
             const fmt = v => { const n = parseFloat(String(v || '').replace(/[^0-9.\-]/g, '')); return isFinite(n) ? '$' + Math.round(n).toLocaleString('en-CA') : '$0'; };
             function setup() {
             try {
-                // 1 Student Loan on the + Debt line
-                const paste = q('bulkDebtsToggleLink'), slBtn = q('studentLoanToggle');
-                if (paste && slBtn) {
-                    const row = slBtn.parentElement, fg = row.closest('.form-group');
-                    row.classList.add('ti-sl'); paste.after(row);
-                    if (fg) fg.classList.add('ti-sl-host');
-                }
                 // 2 Income & Household
                 const sec = q('section-income');
                 if (sec && q('in_maritalStatus') && q('in_employmentStatus') && q('in_debtorPayFreq')) {
@@ -22227,7 +22238,7 @@ function svDefaults() {
         rows: [],
         statuses: [
             { name: 'Pending', color: 'blue', numbered: false, note: '' },
-            { name: 'Ready to book', color: 'purple', numbered: false, note: '' },
+            { name: 'Ready To Book', color: 'purple', numbered: false, note: '' },
             { name: 'Booked', color: 'yellow', numbered: false, note: 'For S/U appointment with trustee' },
             { name: 'Outstanding Deposit', color: 'orange', numbered: false, note: 'Signed all documents, waiting for first payment' },
             { name: 'Filed', color: 'green', numbered: true, note: '' }
@@ -22293,20 +22304,41 @@ function svLoad() {
     sales.rows = sales.rows.filter(r => ['name', 'status', 'sign', 'firstPay', 'lead', 'notes', 'province', 'trustee', 'estate', 'remarks'].some(k => String(r[k] == null ? '' : r[k]).trim()) || (r.size != null && r.size !== ''));
 }
 // The statuses the tool moves a file through on its own are there even in a sheet made before they existed
+// v1_335: statuses that differ only in capitals are one status. The spelling with the most capitals (the Title Case one
+// in Settings) wins; every row and the tool's own moves (SV_S) use it.
+function svLc(x) { return String(x || '').trim().toLowerCase(); }
+function svCaps(x) { return (String(x || '').match(/[A-Z]/g) || []).length; }
+function svUnifyStatuses() {
+    if (!sales || !Array.isArray(sales.statuses)) return;
+    const keep = {};
+    sales.statuses.forEach(st => { const k = svLc(st.name); if (!keep[k] || svCaps(st.name) > svCaps(keep[k].name)) keep[k] = st; });
+    sales.statuses = sales.statuses.filter(st => keep[svLc(st.name)] === st);
+    (sales.rows || []).forEach(r => { const k = keep[svLc(r.status)]; if (k && r.status !== k.name) r.status = k.name; });
+    sales.statusesRemoved = (sales.statusesRemoved || []).filter(n => !keep[svLc(n)]);
+    try {
+        const canon = { PENDING: 'pending', READY: 'ready to book', BOOKED: 'booked', DEPOSIT: 'outstanding deposit', FILED: 'filed' };
+        Object.keys(canon).forEach(key => { const st = keep[canon[key]]; if (st) SV_S[key] = st.name; });
+        for (let i = 0; i < SV_GROUPS.length; i++) { const st = keep[svLc(SV_GROUPS[i])]; if (st) SV_GROUPS[i] = st.name; }
+    } catch (e) { /* the sheet's names aren't set up yet while the page loads */ }
+}
 function svEnsureStatus(name, color, first, note, after) {
-    if (sales.statuses.some(s => s.name === name) || (sales.statusesRemoved || []).includes(name)) return;
+    if (sales.statuses.some(s => svLc(s.name) === svLc(name)) || (sales.statusesRemoved || []).some(n => svLc(n) === svLc(name))) return;
     const st = { name: name, color: color, numbered: name === 'Filed', note: note || '' };
-    const at = after ? sales.statuses.findIndex(s => s.name === after) : -1;
+    const at = after ? sales.statuses.findIndex(s => svLc(s.name) === svLc(after)) : -1;
     if (first) sales.statuses.unshift(st); else if (at >= 0) sales.statuses.splice(at + 1, 0, st); else sales.statuses.push(st);
 }
 function svEnsureFlowStatuses() {
+    svUnifyStatuses();
     svEnsureStatus('Pending', 'blue', true);
-    svEnsureStatus('Ready to book', 'purple', false, '', 'Pending');
-    svEnsureStatus('Booked', 'yellow', false, 'For S/U appointment with trustee', 'Ready to book');
+    svEnsureStatus('Ready To Book', 'purple', false, '', svStatusLike('Pending'));
+    svEnsureStatus('Booked', 'yellow', false, 'For S/U appointment with trustee', svStatusLike('Ready To Book'));
     svEnsureStatus('Outstanding Deposit', 'orange', false, 'Signed all documents, waiting for first payment');
     svEnsureStatus('Filed', 'green');
+    svUnifyStatuses();
 }
+function svStatusLike(name) { const st = sales.statuses.find(x => svLc(x.name) === svLc(name)); return st ? st.name : name; }
 function svSave() {
+    try { svUnifyStatuses(); } catch (e) { /* saved as is */ }
     clearTimeout(svSaveTimer);
     if (sales) sales.savedAt = Date.now();
     svSaveTimer = setTimeout(() => { try { localStorage.setItem(SALES_KEY, JSON.stringify(sales)); } catch (e) { /* kept until the page closes */ } try { const t = trackerNow(); if (t) t.render(); } catch (e) { /* not open */ } }, 250);
@@ -22360,7 +22392,7 @@ function svCycleLabel(startIso, cut) {
 }
 
 // ---- rows in sheet order, with the # for filed ones (restarting every cycle)
-function svStatus(name) { return sales.statuses.find(s => s.name === name); }
+function svStatus(name) { return sales.statuses.find(s => s.name === name) || sales.statuses.find(s => svLc(s.name) === svLc(name)); }
 function svIsFiled(r) { const s = svStatus(r.status); return !!(s && s.numbered); }
 // The sheet's groups, top to bottom; any other status comes after them, in Sheet Settings' order, and no status last
 const SV_GROUPS = ['Filed', 'Outstanding Deposit', 'Booked', 'Ready to book', 'Pending'];
@@ -22942,7 +22974,7 @@ function svTidyFix(i) {
     if (x.g === 'app') {
         const F = (x.e.snapshot && x.e.snapshot.fields) || {};
         svEnsureFlowStatuses();
-        const r = salesNewRow({ k: x.e.id, name: x.e.name || F.in_debtorName || '' }, 'Pending');
+        const r = salesNewRow({ k: x.e.id, name: x.e.name || F.in_debtorName || '' }, SV_S.PENDING);
         r.src = 'app';
         r.province = SV_PROV_CODES[F.in_provinceSelect] || '';
         if (F.in_signupLead) { r.lead = F.in_signupLead; r.autoLead = true; }
@@ -23551,7 +23583,7 @@ function salesShortDoc(t) {
 // What's still missing, from the Documents section of the intake
 // Pending / Ready to book: once a meeting with the trustee is booked the note says so; until then, which documents are missing
 const SALES_SU_NOTE = 'For S/U appointment with trustee';
-function salesPendingNote(r, docsNote) { return r && r.status === 'Booked' ? SALES_SU_NOTE : docsNote; }
+function salesPendingNote(r, docsNote) { return r && r.status === SV_S.BOOKED ? SALES_SU_NOTE : docsNote; }
 function salesDocsNote() {
     try {
         const items = docsItems(), map = docsInMap();
@@ -23570,7 +23602,7 @@ function salesDocsNote() {
 function salesFindRow(info) {
     svLoad();
     let r = info.k ? sales.rows.find(x => x.k === info.k) : null;
-    if (!r && info.name) { const n = info.name.toLowerCase(); r = sales.rows.find(x => !x.k && String(x.name || '').toLowerCase() === n && x.status !== 'Filed'); }
+    if (!r && info.name) { const n = info.name.toLowerCase(); r = sales.rows.find(x => !x.k && String(x.name || '').toLowerCase() === n && x.status !== SV_S.FILED); }
     return r || null;
 }
 function salesRefreshIfOpen() { const v = document.getElementById('salesView'); if (v && !v.hidden) svRender(); }
@@ -23590,7 +23622,7 @@ function salesOnAppFilled() {
     if (!info.name && !info.k) return;
     svLoad(); svEnsureFlowStatuses();
     let r = salesFindRow(info);
-    if (!r) { r = salesNewRow(info, 'Pending'); r.src = 'app'; sales.rows.push(r); }
+    if (!r) { r = salesNewRow(info, SV_S.PENDING); r.src = 'app'; sales.rows.push(r); }
     salesFill(r, info);
     const dn = salesDocsNote(); r.docsNote = dn; r.docsDone = dn === 'All documents in';
     salesDeriveStatus(r);
@@ -23599,7 +23631,7 @@ function salesOnAppFilled() {
 function salesOnAppRemoved() {
     const info = salesIntakeInfo(), r = salesFindRow(info);
     // only a row the app fill made and nothing has been added to since goes away with it
-    if (r && r.src === 'app' && r.status === 'Pending' && !r.sign && !r.firstPay && r.autoNote !== false && r.autoRemark !== false) {
+    if (r && r.src === 'app' && r.status === SV_S.PENDING && !r.sign && !r.firstPay && r.autoNote !== false && r.autoRemark !== false) {
         sales.rows = sales.rows.filter(x => x.id !== r.id);
         svSave(); salesRefreshIfOpen();
     }
@@ -23609,7 +23641,7 @@ function salesOnSignup(d) {
     if (!info.name && !info.k) return;
     svLoad(); svEnsureFlowStatuses();
     let r = salesFindRow(info);
-    if (!r) { r = salesNewRow(info, 'Pending'); r.src = 'signup'; sales.rows.push(r); }
+    if (!r) { r = salesNewRow(info, SV_S.PENDING); r.src = 'signup'; sales.rows.push(r); }
     salesFill(r, info);
     r.sign = d.meetIso || r.sign;            // Expected Sign Date: the meeting with the trustee
     r.firstPay = d.payIso || r.firstPay;     // First Payment Date
@@ -23623,7 +23655,7 @@ function salesOnSignup(d) {
 function salesOnSignupRemoved() {
     const info = salesIntakeInfo(), r = salesFindRow(info);
     if (!r) return;
-    if (r.src === 'signup' && r.status === 'Pending' && r.autoNote !== false && r.autoRemark !== false) sales.rows = sales.rows.filter(x => x.id !== r.id);
+    if (r.src === 'signup' && r.status === SV_S.PENDING && r.autoNote !== false && r.autoRemark !== false) sales.rows = sales.rows.filter(x => x.id !== r.id);
     else { r.sign = ''; r.firstPay = ''; salesDeriveStatus(r); if (r.autoNote !== false && r.notes === SALES_SU_NOTE) { r.notes = r.docsNote || ''; r.autoNote = true; } }
     svSave(); salesRefreshIfOpen();
 }
@@ -23849,7 +23881,7 @@ function salesMigrateOnce() {
         svLoad();
         if (sales.migrated >= 5) return;
         // once: the four statuses the tool moves a file through sit in their order in the drop-down
-        const flow = ['Pending', 'Ready to book', 'Outstanding Deposit', 'Filed'];
+        const flow = [SV_S.PENDING, SV_S.READY, SV_S.DEPOSIT, SV_S.FILED];
         svEnsureFlowStatuses();
         sales.statuses = flow.map(n => sales.statuses.find(x => x.name === n)).filter(Boolean).concat(sales.statuses.filter(x => !flow.includes(x.name)));
         const res = salesMigrate();
