@@ -2,7 +2,7 @@
 <html lang="en"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="application-version" content="v1_335">
+    <meta name="application-version" content="v1_336">
     <title>Stillmere</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMTRiOGE2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGY3NjZlIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOSIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0xMCAxNy41YTYgNiAwIDAgMSAxMiAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNy41IDE3LjVoMTciIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMS41IDIyaDkiIHN0cm9rZT0iIzk5ZjZlNCIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==">
     <style id="interFont">
@@ -15773,8 +15773,8 @@ function parseInternalNotes(text) {
         function getDivision1DebtTotals() {
             const unsecured = intakeDebtsList.reduce((sum, d) => sum + (d.amount || 0), 0) + getVal('in_studentLoanAmount');
             const owns = homeIsOwned();
-            // The first property is the home only when Housing is Own; a property they don't live in always counts
-            const otherProps = owns ? intakePropertyList.slice(1) : (ownsRealEstate() ? intakePropertyList : []);
+            // v1_336: a property marked Exempt is the home and isn't counted; every property not marked Exempt counts
+            const otherProps = ownsRealEstate() ? intakePropertyList.filter(p => p.exempt === false) : [];
             const otherProperty = otherProps.reduce((sum, prop) => sum + (prop.mortgage || 0)
                 + (prop.securedDebts || []).reduce((s2, sd) => s2 + (sd.amount || 0), 0), 0);
             const vehicles = intakeVehiclesList.reduce((sum, v) => sum + (v.loan || 0), 0);
@@ -15789,9 +15789,9 @@ function parseInternalNotes(text) {
             const limitText = fmtCurr(div1Limit());
             if (d.unsecured > div1Limit()) return WARN_ICON_HTML + 'Total unsecured debts exceed ' + limitText + '.' + tail;
             const parts = [`unsecured ${fmtCurr(d.unsecured)}`];
-            if (d.otherProperty > 0) parts.push(`${d.otherPropertyCount > 1 ? 'other properties' : 'second property'} ${fmtCurr(d.otherProperty)}`);
+            if (d.otherProperty > 0) parts.push(`${d.otherPropertyCount > 1 ? 'non-exempt properties' : 'non-exempt property'} ${fmtCurr(d.otherProperty)}`);
             if (d.vehicles > 0) parts.push(`vehicle financing ${fmtCurr(d.vehicles)}`);
-            const homeNote = d.owns ? ' (the home&rsquo;s mortgage isn&rsquo;t counted)' : '';
+            const homeNote = ownsRealEstate() && intakePropertyList.some(p => p.exempt !== false) ? ' (exempt property isn&rsquo;t counted)' : '';
             return `${WARN_ICON_HTML}Debts exceed ${limitText}: ${parts.join(' + ')} = ${fmtCurr(d.total)}${homeNote}.` + tail;
         }
 
@@ -19983,7 +19983,7 @@ This email is confidential and intended solely for the recipient named above. Fi
                     const fg = sel.closest('.form-group');
                     sel.classList.add('ti-head-sel', cls); head.insertBefore(sel, head.lastElementChild); head.classList.add('ti-head');
                     const lab = fg && fg.querySelector(':scope > label'); if (lab && !lab.querySelector('input')) lab.classList.add('ti-hide');
-                    if (fg && ![...fg.children].some(c => !c.classList.contains('ti-hide') && c.tagName !== 'LABEL')) fg.classList.add('ti-hide');
+                    if (fg && ![...fg.children].some(c => !c.classList.contains('ti-hide') && (c.tagName !== 'LABEL' || c.querySelector('input')))) fg.classList.add('ti-hide');
                 };
                 oneLine('section-housing', 'in_housingType', 'ti-w190');
                 oneLine('section-priorbk', 'in_priorBK', 'ti-w110');
