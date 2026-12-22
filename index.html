@@ -2,7 +2,7 @@
 <html lang="en"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="application-version" content="v1_336">
+    <meta name="application-version" content="v1_338">
     <title>Stillmere</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMTRiOGE2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGY3NjZlIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOSIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0xMCAxNy41YTYgNiAwIDAgMSAxMiAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNy41IDE3LjVoMTciIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMS41IDIyaDkiIHN0cm9rZT0iIzk5ZjZlNCIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==">
     <style id="interFont">
@@ -3835,7 +3835,7 @@
                                 <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2.2" fill="none"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
                                 Load
                             </button>
-                            <button type="button" onclick="openImportNotesModal()" title="Import a previously copied Internal Notes file to auto-fill this form" style="background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.3); color:white; font-size:10.5px; font-weight:700; padding:5px 11px; border-radius:999px; cursor:pointer; display:inline-flex; align-items:center; gap:5px; transition:all 0.15s ease;">
+                            <button type="button" onclick="openImportNotesModal()" title="Fill this form from notes copied with Copy Notes" style="background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.3); color:white; font-size:10.5px; font-weight:700; padding:5px 11px; border-radius:999px; cursor:pointer; display:inline-flex; align-items:center; gap:5px; transition:all 0.15s ease;">
                                 <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2.2" fill="none"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12" stroke-linecap="round" stroke-linejoin="round"></path></svg>
                                 Import Notes
                             </button>
@@ -5685,9 +5685,9 @@ TD Mastercard 1200"></textarea>
             </div>
             <div class="modal-body">
                 <div class="field-hint" style="margin-bottom: 12px;">
-                    Paste the Internal Notes below, then click Import.
+                    Paste the notes from Copy Notes below, then click Import.
                 </div>
-                <textarea id="importNotesTextarea" rows="12" placeholder="Paste the Internal Notes text here" style="font-family: monospace; font-size:11.5px;"></textarea>
+                <textarea id="importNotesTextarea" rows="12" placeholder="Paste the notes here" style="font-family: monospace; font-size:11.5px;"></textarea>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-outline" onclick="closeImportNotesModal()">Cancel</button>
@@ -5706,7 +5706,7 @@ TD Mastercard 1200"></textarea>
             </div>
             <div class="modal-body">
                 <div id="importReplyPasteStep">
-                    <div class="field-hint" style="margin-bottom: 12px;">Paste the client's reply to the Email Consultation. The whole email is fine, questions and all. Answers typed on each line (&ldquo;Province: Ontario&rdquo;) and numbered answers (&ldquo;1. Ontario&rdquo;) both work, from this email or the earlier ones. You'll see what it found before anything is filled in.</div>
+                    <div class="field-hint" style="margin-bottom: 12px;">Paste the client's reply to the Email Consultation. The whole email is fine, questions and all. Answers typed on each line (&ldquo;Province: Ontario&rdquo;), numbered answers (&ldquo;1. Ontario&rdquo;) and a message in their own words all work, from this email or the earlier ones. You'll see what it found before anything is filled in.</div>
                     <textarea id="importReplyTextarea" rows="14" placeholder="Paste the client's reply here"></textarea>
                     <div id="importReplyPasteMsg" class="field-hint reply-paste-msg" style="margin-top: 8px;"></div>
                 </div>
@@ -8359,12 +8359,12 @@ TD Mastercard 1200"></textarea>
         }
         var topSearchHits = [], topSearchSel = 0;
         function topSearchFind(q) {
-            const words = String(q || '').toLowerCase().split(/\s+/).filter(Boolean);
+            const words = searchFold(q).split(/\s+/).filter(Boolean);
             if (!words.length) return [];
             const all = getSavedIntakes().map(e => ({ e: e, st: intakeStatus(e) }));
             const hits = all.filter(x => {
                 const f = (x.e.snapshot && x.e.snapshot.fields) || {};
-                const hay = [x.e.name, x.e.email, f.in_debtorEmail].filter(Boolean).join(' ').toLowerCase();
+                const hay = searchFold([x.e.name, x.e.email, f.in_debtorEmail].filter(Boolean).join(' '));
                 return words.every(w => hay.includes(w));
             }).sort((a, b) => new Date(b.e.savedAt) - new Date(a.e.savedAt)).slice(0, 8);
             try { loadFollowSales(hits); } catch (e) { /* stages from the client alone */ }
@@ -8875,6 +8875,11 @@ TD Mastercard 1200"></textarea>
         // background auto-save is still waiting (it starts a moment after typing stops)
         window.addEventListener('pagehide', function () { try { if (!backupRestoring) flushAutoSave(); } catch (e) { /* nothing waiting */ } });
 
+// v1_338: "(pay $2,450 bi-weekly)" after an income line -> { amount, freq } (else null)
+function notesPaidAs(line) {
+    const m = /\(pay \$([\d,]+(?:\.\d+)?) (weekly|bi-weekly|semi-monthly|monthly)\)/i.exec(String(line || ''));
+    return m ? { amount: parseFloat(m[1].replace(/,/g, '')) || 0, freq: { 'weekly': 'weekly', 'bi-weekly': 'biweekly', 'semi-monthly': 'semimonthly', 'monthly': 'monthly' }[m[2].toLowerCase()] } : null;
+}
 function parseInternalNotes(text) {
     const lines = text.split('\n');
     const result = {
@@ -8894,6 +8899,7 @@ function parseInternalNotes(text) {
         tryOfferMonthly: null,   // null: the notes don't say; 0: no offer to try
         netOfFees: null,         // null: the notes don't say; true: Net of Fees was quoted
         ownershipPercent: null,  // from a property line: true for "% ownership", false for "on title" / Titles
+        debtorEmail: null, quickJoint: false, quickJointSpouseName: '', debtorPay: null, spousePay: null, spouseNonDisclose: false,   // v1_338
     };
     let quotedTop = false;   // the current layout's PROPOSAL line, above the client
 
@@ -8959,6 +8965,9 @@ function parseInternalNotes(text) {
                 }
                 else if (choice('in_maritalStatus', t)) result.maritalStatus = choice('in_maritalStatus', t);
                 else if (choice('in_employmentStatus', t)) result.employment = choice('in_employmentStatus', t);
+                // v1_338: both spouses in one intake ("Mary O'Brien & John O'Brien (joint, both in this intake)"), and the email
+                else if (k = t.match(/^(.+?)(?:\s+&\s+(.+?))?\s+\(joint, both in this intake\)$/i)) { result.debtorName = k[1].trim(); result.quickJointSpouseName = (k[2] || '').trim(); result.quickJoint = true; }
+                else if (/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(t)) result.debtorEmail = t;
                 else if (result.debtorName === null) result.debtorName = t;
             });
         } else if (section === 'debts') {
@@ -8992,11 +9001,12 @@ function parseInternalNotes(text) {
             else if (m = line.match(/^Children 18\+\s*:\s*(\d+)/)) result.childrenO18 = m[1];
             else if (m = line.match(/^Employment\s*:\s*(.+)$/)) result.employment = m[1].trim();
             else if (m = line.match(/^Marital Status\s*:\s*(.+)$/)) result.maritalStatus = m[1].trim();
-            else if (m = line.match(/^Debtor Net Income\s*:\s*\$?([\d,]+(?:\.\d+)?)/)) result.debtorIncome = parseFloat(m[1].replace(/,/g, ''));
+            else if (m = line.match(/^Debtor Net Income\s*:\s*\$?([\d,]+(?:\.\d+)?)/)) { result.debtorIncome = parseFloat(m[1].replace(/,/g, '')); result.debtorPay = notesPaidAs(line); }
+            else if (/^Spouse chooses not to disclose/i.test(line)) result.spouseNonDisclose = true;
             else if (/^Also owns real estate/i.test(line)) result.ownsOtherProperty = true;
-            else if (m = line.match(/^Spouse Other Income \((.+)\)\s*:\s*\$?([\d,]+(?:\.\d+)?)/)) result.spouseIncomeSources.push({ label: m[1].trim(), amount: parseFloat(m[2].replace(/,/g, '')) || 0 });
-            else if (m = line.match(/^Other Income \((.+)\)\s*:\s*\$?([\d,]+(?:\.\d+)?)/)) result.incomeSources.push({ label: m[1].trim(), amount: parseFloat(m[2].replace(/,/g, '')) || 0 });
-            else if (m = line.match(/^Spouse Net Income\s*:\s*\$?([\d,]+(?:\.\d+)?)/)) result.spouseIncome = parseFloat(m[1].replace(/,/g, ''));
+            else if (m = line.match(/^Spouse Other Income \((.+)\)\s*:\s*\$?([\d,]+(?:\.\d+)?)/)) result.spouseIncomeSources.push({ label: m[1].trim(), amount: parseFloat(m[2].replace(/,/g, '')) || 0, paid: notesPaidAs(line) });
+            else if (m = line.match(/^Other Income \((.+)\)\s*:\s*\$?([\d,]+(?:\.\d+)?)/)) result.incomeSources.push({ label: m[1].trim(), amount: parseFloat(m[2].replace(/,/g, '')) || 0, paid: notesPaidAs(line) });
+            else if (m = line.match(/^Spouse Net Income\s*:\s*\$?([\d,]+(?:\.\d+)?)/)) { result.spouseIncome = parseFloat(m[1].replace(/,/g, '')); result.spousePay = notesPaidAs(line); }
             else if (m = line.match(/^Non-Disc\. Expenses\s*:\s*\$?([\d,]+(?:\.\d+)?)(?:\s*\/\s*mo)?(?:\s*\(([^)]+)\))?/)) {
                 result.nonDiscExpense = parseFloat(m[1].replace(/,/g, ''));
                 const each = m[2] && /\$/.test(m[2]) ? [...m[2].matchAll(/\s*,?\s*([^$]+?)\s*\$([\d,]+(?:\.\d+)?)(?:\s*\/\s*mo)?/g)].map(x => ({ t: x[1].trim() === 'Other' ? '' : x[1].trim(), a: parseFloat(x[2].replace(/,/g, '')) || 0 })) : [];
@@ -9009,6 +9019,7 @@ function parseInternalNotes(text) {
             else if (m = line.match(/^Spouse Employment\s*:\s*(.+)$/)) result.spouseEmployment = m[1].trim();
         } else if (section === 'housing') {
             if (m = line.match(/^Housing Status\s*:\s*(.+)$/)) result.housingType = m[1].trim();
+            else if (/^Also owns real estate/i.test(line)) result.ownsOtherProperty = true;     // v1_338: under HOME
             else if (m = line.match(/^[•\-]\s*(.+?):\s*Value\s*\$?([\d,]+(?:\.\d+)?)\s*\|\s*1st Mortgage\s*\$?([\d,]+(?:\.\d+)?)(?:\s*\|\s*Add'l Secured:\s*\$?([\d,]+(?:\.\d+)?))?\s*\|\s*(\d+)%?\s*(?:Ownership|Titles)\s*\|\s*Exemption:\s*(ON|OFF)/)) {
                 result.properties.push({
                     name: m[1].trim(),
@@ -9032,11 +9043,11 @@ function parseInternalNotes(text) {
                 m[3].split(/\s+·\s+/).forEach(part => {
                     const t = part.trim();
                     let k;
-                    if (k = t.match(/^1st Mortgage\s*\$([\d,]+(?:\.\d+)?)$/i)) prop.mortgage = parseFloat(k[1].replace(/,/g, '')) || 0;
+                    if (k = t.match(/^1st Mortgage\s*\$([\d,]+(?:\.\d+)?)(?:\s*\((.+)\))?$/i)) { prop.mortgage = parseFloat(k[1].replace(/,/g, '')) || 0; prop.creditor = (k[2] || '').trim(); }
                     else if (k = t.match(/^(\d+)\s+on title$/i)) { prop.owners = parseInt(k[1]) || 1; result.ownershipPercent = false; }
                     else if (k = t.match(/^(\d+)%\s+ownership$/i)) { prop.owners = parseInt(k[1]) || 100; result.ownershipPercent = true; }
                     else if (k = t.match(/^Exemption\s+(ON|OFF)$/i)) prop.exempt = k[1].toUpperCase() === 'ON';
-                    else if (k = t.match(/^(.+?)\s+\$([\d,]+(?:\.\d+)?)$/)) prop.securedDebts.push({ name: k[1].trim(), amount: parseFloat(k[2].replace(/,/g, '')) || 0, creditor: '' });
+                    else if (k = t.match(/^(.+?)\s+\$([\d,]+(?:\.\d+)?)(?:\s*\((.+)\))?$/)) prop.securedDebts.push({ name: k[1].trim(), amount: parseFloat(k[2].replace(/,/g, '')) || 0, creditor: (k[3] || '').trim() });
                 });
                 result.properties.push(prop);
             }
@@ -9061,12 +9072,13 @@ function parseInternalNotes(text) {
             }
             // the current layout: "• 2019 Corolla: $14,000 · Loan $9,000 (Toyota Financial) · 1 owner" ("No loan" when none)
             else if (m = line.match(/^•\s*(.+?):\s*\$([\d,]+(?:\.\d+)?)\s+·\s+(.+)$/)) {
-                const veh = { notes: m[1].trim(), value: parseFloat(m[2].replace(/,/g, '')) || 0, creditor: '', loan: 0, owners: 1, exempt: true };
+                const veh = { notes: m[1].trim(), value: parseFloat(m[2].replace(/,/g, '')) || 0, creditor: '', loan: 0, owners: 1, exempt: result.vehicles.length === 0 };   // v1_338: notes that don't say: the first one, as on the form
                 m[3].split(/\s+·\s+/).forEach(part => {
                     const t = part.trim();
                     let k;
                     if (k = t.match(/^Loan\s*\$([\d,]+(?:\.\d+)?)(?:\s*\((.+)\))?$/i)) { veh.loan = parseFloat(k[1].replace(/,/g, '')) || 0; veh.creditor = (k[2] || '').trim(); }
                     else if (k = t.match(/^(\d+)\s+owners?$/i)) veh.owners = parseInt(k[1]) || 1;
+                    else if (k = t.match(/^Exemption\s+(ON|OFF)$/i)) veh.exempt = k[1].toUpperCase() === 'ON';
                 });
                 result.vehicles.push(veh);
             }
@@ -9108,6 +9120,7 @@ function parseInternalNotes(text) {
         // simply left as-is rather than being blanked out.
         function applyParsedNotesToForm(parsed) {
             if (parsed.debtorName) document.getElementById('in_debtorName').value = parsed.debtorName;
+            if (parsed.debtorEmail) document.getElementById('in_debtorEmail').value = parsed.debtorEmail;     // v1_338
             if (parsed.province) {
                 const provNameToCode = {};
                 for (const code in PROV_EXEMPTIONS) provNameToCode[PROV_EXEMPTIONS[code].name] = code;
@@ -9128,7 +9141,11 @@ function parseInternalNotes(text) {
                 const code = filingNameToCode[parsed.filingType];
                 if (code) { document.getElementById('in_filingTypeSelect').value = code; const da = document.getElementById('in_div1Auto'); if (da) da.value = ''; }
             }
-            if (parsed.reasonForInsolvency) document.getElementById('in_reasonForInsolvency').value = parsed.reasonForInsolvency;
+            if (parsed.reasonForInsolvency) {
+                document.getElementById('in_reasonForInsolvency').value = parsed.reasonForInsolvency;
+                const rc = document.getElementById('chkAddNotes_reasonForInsolvency');     // v1_338: and shown
+                if (rc) { rc.checked = true; toggleSectionNotesCheckbox('reasonForInsolvency', rc); }
+            }
 
             if (parsed.debts.length > 0 || parsed.studentLoan) {
                 // Older notes tag student loans "[Student Loan]" on a debt line: those go into the Student Loan part
@@ -9162,12 +9179,20 @@ function parseInternalNotes(text) {
                 document.getElementById('in_maritalStatus').value = parsed.maritalStatus;
                 toggleSpouseIncome();
             }
+            // v1_338: both spouses in this one intake (Quick Joint)
+            { const q = document.getElementById('in_quickJoint'), qn = document.getElementById('in_quickJointSpouseName');
+              if (q && (parsed.quickJoint || parsed.debtorName)) q.checked = !!parsed.quickJoint;
+              if (qn && parsed.quickJoint) qn.value = parsed.quickJointSpouseName || ''; }
             if (parsed.debtorIncome !== null) { document.getElementById('in_debtorInc').value = fmtAmountBox(parsed.debtorIncome); clearPayIfItDisagrees('debtor'); }
+            // v1_338: the pay and how often (kept only while it still works out to the monthly figure)
+            if (parsed.debtorPay) { document.getElementById('in_debtorPayFreq').value = parsed.debtorPay.freq; document.getElementById('in_debtorPayAmount').value = fmtAmountBox(parsed.debtorPay.amount); clearPayIfItDisagrees('debtor'); }
             // The income section lists every other income source, so it replaces whatever was on screen.
-            if (parsed.debtorIncome !== null) intakeIncomeSourcesList = intakeIncomeSourcesList.filter(isSpouseSource).concat((parsed.incomeSources || []).map(src => incomeSourceFromLabel(src.label, src.amount)));
+            if (parsed.debtorIncome !== null) intakeIncomeSourcesList = intakeIncomeSourcesList.filter(isSpouseSource).concat((parsed.incomeSources || []).map(src => Object.assign(incomeSourceFromLabel(src.label, src.amount), src.paid ? { freq: src.paid.freq, pay: src.paid.amount } : {})));
             if (parsed.spouseIncome !== null) {
                 document.getElementById('in_spouseInc').value = fmtAmountBox(parsed.spouseIncome); clearPayIfItDisagrees('spouse');
-                intakeIncomeSourcesList = intakeIncomeSourcesList.filter(src => !isSpouseSource(src)).concat((parsed.spouseIncomeSources || []).map(src => Object.assign(incomeSourceFromLabel(src.label, src.amount), { owner: 'spouse' })));
+                if (parsed.spousePay) { document.getElementById('in_spousePayFreq').value = parsed.spousePay.freq; document.getElementById('in_spousePayAmount').value = fmtAmountBox(parsed.spousePay.amount); clearPayIfItDisagrees('spouse'); }
+                document.getElementById('in_spouseNonDisclose').checked = !!parsed.spouseNonDisclose;     // v1_338
+                intakeIncomeSourcesList = intakeIncomeSourcesList.filter(src => !isSpouseSource(src)).concat((parsed.spouseIncomeSources || []).map(src => Object.assign(incomeSourceFromLabel(src.label, src.amount), { owner: 'spouse' }, src.paid ? { freq: src.paid.freq, pay: src.paid.amount } : {})));
             }
             if (parsed.nonDiscExpense !== null) { document.getElementById('in_nonDiscExp').value = fmtAmountBox(parsed.nonDiscExpense); setNonDiscExtras(parsed.nonDiscMore || []); }
             if (parsed.nonDiscExpenseType) document.getElementById('in_nonDiscExpType').value = parsed.nonDiscExpenseType;
@@ -9195,7 +9220,7 @@ function parseInternalNotes(text) {
             if (parsed.properties.length > 0 && typeof parsed.ownershipPercent === 'boolean') ownershipModeIsPercent = parsed.ownershipPercent;
             if (parsed.properties.length > 0) {
                 intakePropertyList = parsed.properties.map(p => ({
-                    name: p.name, value: p.value, mortgage: p.mortgage, owners: p.owners, exempt: p.exempt,
+                    name: p.name, value: p.value, creditor: p.creditor || '', mortgage: p.mortgage, owners: p.owners, exempt: p.exempt,
                     securedDebts: p.securedDebts.map(sd => ({ name: sd.name, amount: sd.amount, creditor: sd.creditor || '' }))
                 }));
             }
@@ -10050,7 +10075,7 @@ function parseInternalNotes(text) {
         function runImportNotes() {
             const text = document.getElementById('importNotesTextarea').value;
             if (!text || text.trim() === '') {
-                showAlertModal('Paste the Internal Notes text first.');
+                showAlertModal('Paste the notes first.');
                 return;
             }
             try {
@@ -10059,12 +10084,12 @@ function parseInternalNotes(text) {
                     parsed.debtorIncome !== null || parsed.properties.length > 0 || parsed.vehicles.length > 0 ||
                     parsed.investments.length > 0 || parsed.incomeSources.length > 0;
                 if (!foundAnything) {
-                    showAlertModal("Didn't recognize this as an Internal Notes export — no fields matched. Make sure you're pasting the exact text from \"Copy Internal Notes,\" not something else.");
+                    showAlertModal('Nothing in this matched the notes from Copy Notes. Paste the text exactly as Copy Notes copied it.');
                     return;
                 }
                 applyParsedNotesToForm(parsed);
                 closeImportNotesModal();
-                showAlertModal('Import complete. Double-check the form — Discharged status and Self-Pay Assumptions are never part of the notes export, so those two still need to be set manually.');
+                showAlertModal('Imported. Check the form: Self-Pay Assumptions aren’t in the notes, so set those by hand.');
             } catch (err) {
                 showAlertModal('Something went wrong importing this: ' + err.message);
             }
@@ -10217,7 +10242,7 @@ function parseInternalNotes(text) {
             const clears = jointNow.length ? 'the other Debts (including the Student Loan)' : 'Debts (including the Student Loan; tick Joint on a debt to keep it)';
             const pairs = document.getElementById('in_debtorName').value.trim() && document.getElementById('in_debtorEmail').value.trim()
                 ? ' The new intake is paired with this one for a joint proposal (Joint Proposal, near the end of the intake).' : '';
-            showConfirmModal(`This keeps ${keeps} as-is, and swaps the current Debtor/Spouse income figures into their new roles (the debtor's other income sources are added into the new Spouse Net Income, and the spouse's other income sources become the new Debtor's). Debtor's Name, Email, ${clears}, Employment, Investments, Prior Bankruptcy, and Self-Pay Assumptions will be cleared so you can enter the spouse's own information.${pairs} Continue?`, () => {
+            showConfirmModal(`This keeps ${keeps} as-is, and swaps the current Debtor/Spouse income figures and employment into their new roles (the debtor's other income sources are added into the new Spouse Net Income, and the spouse's other income sources become the new Debtor's). Debtor's Name, Email, ${clears}, Investments, Prior Bankruptcy, and Self-Pay Assumptions will be cleared so you can enter the spouse's own information.${pairs} Continue?`, () => {
 
             // The first spouse goes into Load with their latest edits (and their figures, for the joint estimate)
             if (autoSavePending || !currentIntakeId) { clearTimeout(autoSaveTimer); performAutoSave(); }
@@ -10258,8 +10283,9 @@ function parseInternalNotes(text) {
             do { intakeDebtsList.push({ name: "", amount: 0 }); } while (intakeDebtsList.length < 5);
             setStudentLoanFields(0, '', false);
 
-            document.getElementById('in_employmentStatus').value = 'Employed Full-time';
-            { const se = document.getElementById('in_spouseEmploymentStatus'); if (se) se.value = 'Employed Full-time'; }
+            // v1_338: the spouse's employment becomes the new debtor's, and the old debtor's the spouse's
+            { const de = document.getElementById('in_employmentStatus'), se = document.getElementById('in_spouseEmploymentStatus');
+              const was = de.value; de.value = (se && se.value) || 'Employed Full-time'; if (se) se.value = was || 'Employed Full-time'; }
             document.getElementById('in_nonDiscExp').value = '';
             document.getElementById('in_nonDiscExpType').value = '';
             document.getElementById('in_nonDiscMore').value = '';
@@ -13099,9 +13125,10 @@ function parseInternalNotes(text) {
         function cleanReplyText(text) {
             return String(text || '')
                 .replace(/\r\n?/g, '\n')
+                .replace(/[\u200b-\u200d\u2060\ufeff\u00ad]/g, '')       // v1_337: hidden characters some mail apps add
                 .replace(/[‘’‛′`´]/g, "'")
                 .replace(/[“”„″]/g, '"')
-                .replace(/[   \t]/g, ' ')
+                .replace(/[\u00a0\u2000-\u200a\u202f\u205f\u3000\t]/g, ' ')
                 .replace(/[–—]/g, '-')
                 .split('\n')
                 .map(line => line.replace(/^\s*(?:>\s*)+/, '').replace(/ {2,}/g, ' ').replace(/\s+$/, ''))
@@ -13118,6 +13145,17 @@ function parseInternalNotes(text) {
             return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
         }
 
+        // v1_337: their name, phone number, email or website under the last answer is their signature
+        function trimReplySignature(text) {
+            const lines = String(text || '').split('\n');
+            const SIG = /^\s*(?:(?:cell|mobile|phone|tel|ph|c|m|p|t)\s*[:.]?\s*)?[+(]?\d[\d\s().-]{8,}\d\s*$|^\s*[\w.+-]+@[\w-]+\.[\w.]+\s*$|^\s*(?:https?:\/\/|www\.)\S+\s*$/i;
+            const NAME = /^\s*[A-Z][a-zA-Z'-]+(?:\s+[A-Z][a-zA-Z'-]+){0,3}\s*$/;
+            while (lines.length > 1) {
+                const last = lines[lines.length - 1];
+                if (!last.trim() || SIG.test(last) || NAME.test(last)) lines.pop(); else break;
+            }
+            return lines.join('\n');
+        }
         // Where each question of a questionnaire sits in the pasted text
         function locateReplyQuestions(text, specs) {
             const found = [];
@@ -13245,6 +13283,7 @@ function parseInternalNotes(text) {
                 } else {
                     answer = tidyReplyAnswer(stripReplyHint(region, f.spec));
                 }
+                if (answer && i === found.length - 1) answer = tidyReplyAnswer(trimReplySignature(answer));   // v1_337: not their signature
                 if (answer) answers[f.spec.n] = answer;
             });
             return { answers, fields };
@@ -13291,6 +13330,9 @@ function parseInternalNotes(text) {
                 if (!line || REPLY_SIGNOFF_RE.test(line) || isQuestion(line) || /^answer\s*:/i.test(line)) { cur = null; return; }
                 if (cur) answers[cur] += '\n' + line;
             });
+            // v1_337: their name, phone or email under the last answer isn't part of it
+            const lastN = Math.max(...Object.keys(answers).map(Number));
+            if (isFinite(lastN)) answers[lastN] = trimReplySignature(answers[lastN]);
             Object.keys(answers).forEach(n => { answers[n] = tidyReplyAnswer(answers[n]); if (!answers[n]) delete answers[n]; });
             return answers;
         }
@@ -13354,22 +13396,37 @@ function parseInternalNotes(text) {
         // Splits "Visa 5000, MC 3000 and CRA 8000" into one piece per item
         function splitReplyItems(text) {
             const pieces = [];
+            const hasAmt = x => replyAmounts(x.replace(/^\s*(?:\(?\d{1,2}[.)]|#\d{1,2}[.):]?)\s+/, '')).some(a => !a.year);   // not a list number
             String(text).split(/\n|;|•|•/).forEach(part => {
                 part = part.replace(/^\s*[-*]\s+/, '').trim();
                 if (!part) return;
-                part.split(/,(?!\d{3}\b)/).forEach(p => {
+                // v1_337: commas and "and" inside brackets stay together ("credit cards (Visa 12k, MC 10k)")
+                part = part.replace(/\(([^()]*)\)/g, (m, inner) => '(' + inner.replace(/,/g, '\u0001').replace(/\s+(and|&|plus)\s+/gi, ' \u0002$1 ') + ')');
+                // v1_337: " - ", " / " or " | " between two items with amounts ("Visa $5,000 - Mastercard $3,000"),
+                // not in a range ("1,800 - 2,000") or after a model year ("2019 Honda CR-V - 14,000")
+                const bits = part.split(/(\s+[-\/|]\s+)/);
+                const subs = [];
+                let acc = bits[0];
+                for (let i = 1; i < bits.length; i += 2) {
+                    const next = bits[i + 1] || '';
+                    const range = /[\dk]\s*$/i.test(acc) && /^\s*\$?\s*\d/.test(next);
+                    if (hasAmt(acc) && hasAmt(next) && !range) { subs.push(acc); acc = next; }
+                    else acc += bits[i] + next;
+                }
+                subs.push(acc);
+                subs.forEach(sub => sub.split(/,(?!\d{3}\b)/).forEach(p => {
                     // " and " / " & " / " plus " only splits when both sides have a number
-                    const bits = p.split(/\s+(?:and|&|plus)\s+/i);
-                    let acc = '';
-                    bits.forEach((b, i) => {
-                        if (i === 0) { acc = b; return; }
-                        if (/\d/.test(acc) && /\d/.test(b)) { pieces.push(acc.trim()); acc = b; }
-                        else acc += ' and ' + b;
+                    const parts = p.split(/\s+(?:and|&|plus)\s+/i);
+                    let acc2 = '';
+                    parts.forEach((b, i) => {
+                        if (i === 0) { acc2 = b; return; }
+                        if (/\d/.test(acc2) && /\d/.test(b)) { pieces.push(acc2.trim()); acc2 = b; }
+                        else acc2 += ' and ' + b;
                     });
-                    if (acc.trim()) pieces.push(acc.trim());
-                });
+                    if (acc2.trim()) pieces.push(acc2.trim());
+                }));
             });
-            return pieces.filter(Boolean);
+            return pieces.map(x => x.replace(/\u0001/g, ',').replace(/\u0002/g, '')).filter(Boolean);
         }
 
         const REPLY_ACRONYMS = ['cra', 'td', 'rbc', 'bmo', 'cibc', 'mbna', 'amex', 'loc', 'heloc', 'osap', 'nslsc', 'hst', 'gst', 'ei', 'pc', 'hsbc', 'atb', 'cerb'];
@@ -13397,20 +13454,102 @@ function parseInternalNotes(text) {
         //   -> { kind: 'debt' | 'student' | 'skip' (mortgage, car loan, lease) | 'total' | 'none', name, amount, why }
         const DEBT_NOT_AMOUNT_BEFORE = /(?:\bending(?:\s+in)?|\bends\s+in|\blast\s+(?:4|four)|\bacct\.?|\baccount(?:\s*(?:no\.?|number|#))?|#|\*{2,}|\bx)\s*[:#]?\s*$/i;
         const DEBT_LIMIT_BEFORE = /\b(?:credit\s+)?limit(?:\s+(?:of|is))?\s*:?\s*\$?\s*$/i;
-        function readDebtSegment(seg) {
-            const s = String(seg || '').replace(/^\s*(?:\(?\d{1,2}[.)]|#\d{1,2}[.):]?)\s+/, '').trim();
-            const amounts = replyAmounts(s).filter(a => {
+        // v1_337: a payment, a minimum payment or an interest rate on a debt's line isn't what's owed
+        const DEBT_PAYMENT_RES = [
+            /\(?\s*\b(?:min(?:imum)?\.?\s*)?(?:monthly\s+|bi-?weekly\s+|weekly\s+)?(?:payments?|pmts?)\b\s*(?:of|is|are|=)?\s*:?\s*(?:about|around|approx\.?|~)?\s*\$?\s*\d[\d,]*(?:\.\d+)?\s*k?\b\s*(?:\/\s*(?:mo|month|mth|wk|week|bi-?weekly)\b|(?:a|per|each|every)\s+(?:month|week|two weeks|2 weeks|pay(?:cheque|check|day)?)\b|monthly\b|bi-?weekly\b|weekly\b)?\s*\)?/gi,
+            /\(?\s*\b(?:paying|i pay|we pay)\b\s*(?:about|around|approx\.?|~)?\s*\$?\s*\d[\d,]*(?:\.\d+)?\s*k?\b\s*(?:\/\s*(?:mo|month|mth|wk|week)\b|(?:a|per|each|every)\s+(?:month|week|two weeks|2 weeks|pay(?:cheque|check|day)?)\b|monthly\b|bi-?weekly\b|weekly\b)?\s*\)?/gi,
+            /\(?\s*\bmin(?:imum)?\.?\s*:?\s*\$?\s*\d[\d,]*(?:\.\d+)?\s*\)?/gi,
+            /\(?\s*(?:(?:\bat|@|\binterest(?:\s+rate)?(?:\s+(?:of|is))?|\bapr|\brate(?:\s+(?:of|is))?)\s*:?\s*)?\d{1,2}(?:\.\d{1,3})?\s*%\s*(?:interest|apr)?\s*\)?/gi,
+            /\$?\s*\d[\d,]*(?:\.\d+)?\s*(?:\/\s*(?:mo|month|mth)\b|(?:a|per)\s+month\b)/gi
+        ];
+        function stripDebtPayments(seg) {
+            let s = String(seg || ''), cut = false;
+            DEBT_PAYMENT_RES.forEach(re => { s = s.replace(re, () => { cut = true; return ' '; }); });
+            return { text: s.replace(/\(\s*\)/g, ' ').replace(/\s{2,}/g, ' ').trim(), cut };
+        }
+        // The amounts on a debt's line that could be what's owed (not a credit limit or a card number)
+        function debtAmounts(s) {
+            return replyAmounts(s).filter(a => {
                 const before = s.slice(0, a.index);
                 return !(DEBT_LIMIT_BEFORE.test(before) || (!a.dollar && DEBT_NOT_AMOUNT_BEFORE.test(before)));
             });
-            if (!amounts.length) return { kind: 'none' };
+        }
+        // "Visa 5,000 Mastercard 3,000 TD 2,000" or "I owe 5,000 on Visa 3,000 on MC": one piece per debt
+        const DEBT_FILLER_RE = /\b(?:i|we|owe|owed|owing|about|around|approx|approximately|roughly|maybe|like|or so|ish|and|or|plus|cad|cdn|dollars?|on|to|with|at|my|the|a|an|for|left|still|total|balance|of|k)\b/gi;
+        function splitDebtRun(s) {
+            const amts = debtAmounts(s).filter(a => !a.year);
+            if (amts.length < 2) return [s];
+            const wordsIn = x => /[a-z]{2,}/i.test(x.replace(DEBT_FILLER_RE, ' '));
+            const amountFirst = !wordsIn(s.slice(0, amts[0].index));
+            const cuts = [];
+            for (let i = 0; i < amts.length - 1; i++) {
+                if (!wordsIn(s.slice(amts[i].end, amts[i + 1].index))) continue;     // "$2,500 or maybe $3,000": no name between
+                cuts.push(amountFirst ? amts[i + 1].index : amts[i].end);
+            }
+            if (!cuts.length) return [s];
+            const out = [];
+            let at = 0;
+            cuts.forEach(c => { out.push(s.slice(at, c)); at = c; });
+            out.push(s.slice(at));
+            return out.map(x => x.trim()).filter(Boolean);
+        }
+        // One line of debts -> each debt on it, as { seg, r } (r from readDebtSegment). "Visa, 4500" stays one;
+        // an amount with no name right after a debt is another debt with that name ("Capital One $2,500 and $1,200").
+        // Used by Import Reply and Paste a list.
+        function readDebtLine(line) {
+            const hasAmt = x => replyAmounts(x).some(a => !a.year);
+            line = String(line || '').replace(/^\s*(?:\(?\d{1,2}[.)]|#\d{1,2}[.):]?)\s+/, '');      // not the list number
+            // "I owe about 22,000 total: Visa 9,000, ...": the total before the list isn't a debt
+            const ci = line.indexOf(':');
+            if (ci > 0 && /\b(?:total|altogether|in all|overall|combined)\b/i.test(line.slice(0, ci)) && hasAmt(line.slice(0, ci)) && hasAmt(line.slice(ci + 1))) {
+                const left = line.slice(0, ci);
+                return [{ seg: left.trim(), r: { kind: 'total', amount: replyMoney(left)[0].value, why: 'a total, not a debt' } }].concat(readDebtLine(line.slice(ci + 1)));
+            }
+            // "30k on credit cards (Visa 12k, MC 10k, Amex 8k)": the debts in brackets, not the total before them
+            const pm = /\(([^()]*)\)/.exec(line);
+            if (pm && debtAmounts(pm[1]).filter(a => !a.year).length >= 2) {
+                const before = line.slice(0, pm.index), after = line.slice(pm.index + pm[0].length).replace(/^\s*(?:and|&|plus|,|;)\s*/i, '');
+                const out = [];
+                if (hasAmt(before)) out.push({ seg: before.trim(), r: { kind: 'total', amount: replyMoney(before)[0].value, why: 'a total, broken down in brackets' } });
+                return out.concat(readDebtLine(pm[1]), /[a-z0-9]/i.test(after) ? readDebtLine(after) : []);
+            }
+            const merged = [];
+            splitReplyItems(line).forEach(p => {
+                const prev = merged.length ? merged[merged.length - 1] : null;
+                const amountOnly = hasAmt(p) && !/[a-z]{2,}/i.test(p.replace(/\b(?:k|cad|cdn|dollars?|about|around|approx|roughly|maybe|owing|owed)\b/gi, ''));
+                if (prev !== null && !hasAmt(prev) && /[a-z]{2,}/i.test(prev) && amountOnly) merged[merged.length - 1] = prev + ' ' + p;
+                else merged.push(p);
+            });
+            const out = [];
+            merged.forEach(p => {
+                const st = stripDebtPayments(p);
+                const parts = st.text && debtAmounts(st.text).filter(a => !a.year).length > 1 ? splitDebtRun(st.text) : [p];
+                parts.forEach(seg => {
+                    let r = readDebtSegment(seg);
+                    if (r.kind === 'total' && !/\b(?:total|altogether|in all|overall|combined|everything|all together|all in)\b/i.test(seg)) {
+                        const prev = out.length ? out[out.length - 1].r : null;
+                        if (prev && prev.kind === 'debt') r = { kind: 'debt', name: prev.name, amount: r.amount };
+                    }
+                    out.push({ seg, r });
+                });
+            });
+            return out;
+        }
+        function readDebtSegment(seg) {
+            const plain = String(seg || '').replace(/^\s*(?:\(?\d{1,2}[.)]|#\d{1,2}[.):]?)\s+/, '').trim();
+            const stripped = stripDebtPayments(plain), s = stripped.text;    // v1_337: not a payment or a rate
+            const amounts = debtAmounts(s);
+            if (!amounts.length) return stripped.cut ? { kind: 'none', why: 'a payment or interest rate, not what’s owed' } : { kind: 'none' };
             // the last number is the amount, as in "Paste a list", skipping years ("CRA 8000 for 2023 taxes")
             const notYears = amounts.filter(x => !x.year), pool = notYears.length ? notYears : amounts, a = pool[pool.length - 1];
             const rawName = (s.slice(0, a.index) + ' ' + s.slice(a.end))
+                .replace(/\s+x\s?\d\b/gi, ' ')     // "Capital One x2"
+                .replace(/^(.{3,}?)\s+(?:is|are|was|were|taking|suing|sued|garnishing|calling|wants|keeps|that|which|who)\b.*$/i, '$1')     // "Capital One is taking me to court for"
                 .replace(/\(?\s*\b(?:credit\s+)?limit(?:\s+(?:of|is))?\s*:?\s*\$?\s*[\d,]+(?:\.\d+)?\s*k?\b\s*\)?/gi, ' ')
                 .replace(/\b(?:cad|cdn|dollars?|bucks)\b|\$/gi, ' ')
                 .replace(/\(\s*\)/g, ' ')
                 .replace(/\bfor\s+((?:19|20)\d\d)\s+(tax(?:es)?|returns?)\b/i, '($1 $2)')
+                .replace(/\bfor\s+((?:19|20)\d\d)\b(?!\s*\))/i, '($1)')      // "CRA 4,200 for 2023"
                 .replace(/\s+/g, ' ');
             if (REPLY_STUDENT_LOAN_RE.test(rawName)) return { kind: 'student', name: tidyReplyName(rawName) || 'Student loan', amount: a.value };
             if (/mortgage|car loan|auto loan|vehicle|truck|car payment|\blease/i.test(rawName))
@@ -13424,12 +13563,14 @@ function parseInternalNotes(text) {
         function readDebtsAnswer(text) {
             const out = { debts: [], studentLoan: 0, totals: [], skipped: [] };
             if (REPLY_NONE_RE.test(text)) return out;
-            splitReplyItems(text).forEach(seg => {
-                const r = readDebtSegment(seg);
-                if (r.kind === 'none' || r.kind === 'skip') out.skipped.push(seg);
-                else if (r.kind === 'student') out.studentLoan += r.amount;
-                else if (r.kind === 'total') out.totals.push(r.amount);
-                else out.debts.push({ name: r.name, amount: r.amount });
+            // v1_337: line by line with readDebtLine, so several debts on a line, payments and rates read right
+            String(text).split('\n').forEach(line => {
+                readDebtLine(line).forEach(({ seg, r }) => {
+                    if (r.kind === 'none' || r.kind === 'skip') { if (/[a-z0-9]/i.test(seg)) out.skipped.push(seg.trim() + (r.why ? ` (${r.why})` : '')); }
+                    else if (r.kind === 'student') out.studentLoan += r.amount;
+                    else if (r.kind === 'total') out.totals.push(r.amount);
+                    else out.debts.push({ name: r.name, amount: r.amount });
+                });
             });
             if (!out.debts.length && out.totals.length) out.debts.push({ name: 'Unsecured debts (rough total)', amount: Math.max(...out.totals) });
             return out;
@@ -13437,16 +13578,16 @@ function parseInternalNotes(text) {
 
         const REPLY_PROVINCE_NAMES = [
             ['BCV', /\b(vancouver|victoria|burnaby|surrey|coquitlam|new westminster|saanich|langford|north van)\b/i],
-            ['BC', /\bbritish columbia\b|\bb\.\s?c\.?(?![a-z])|\bkelowna\b|\bkamloops\b|\bnanaimo\b|\babbotsford\b|\bprince george\b/i],
-            ['AB', /\balberta\b|\bcalgary\b|\bedmonton\b|\bred deer\b|\blethbridge\b|\bfort mcmurray\b/i],
-            ['SK', /\bsaskatchewan\b|\bsask\b|\bregina\b|\bsaskatoon\b/i],
-            ['MB', /\bmanitoba\b|\bwinnipeg\b|\bbrandon\b/i],
-            ['QC', /\bqu[eé]bec\b|\bmontr[eé]al\b|\blaval\b|\bgatineau\b|\bsherbrooke\b/i],
-            ['NB', /\bnew brunswick\b|\bmoncton\b|\bfredericton\b|\bsaint john\b/i],
-            ['NS', /\bnova scotia\b|\bhalifax\b|\bdartmouth\b/i],
+            ['BC', /\bbritish columbia\b|\bb\.\s?c\.?(?![a-z])|\bkelowna\b|\bkamloops\b|\bnanaimo\b|\babbotsford\b|\bprince george\b|\bchilliwack\b|\bmaple ridge\b|\bport coquitlam\b|\bport moody\b|\bpenticton\b|\bvernon\b|\bwest kelowna\b|\bcampbell river\b|\bcourtenay\b|\blangley\b|\bwhite rock\b|\bsquamish\b|\bcranbrook\b|\bfort st\.? john\b|\bprince rupert\b|\bparksville\b|\bsalmon arm\b|\bpowell river\b/i],
+            ['AB', /\balberta\b|\bcalgary\b|\bedmonton\b|\bred deer\b|\blethbridge\b|\bfort mcmurray\b|\bairdrie\b|\bst\.? albert\b|\bgrande prairie\b|\bmedicine hat\b|\bspruce grove\b|\bsherwood park\b|\bokotoks\b|\bleduc\b|\bfort saskatchewan\b|\bcanmore\b|\bstrathmore\b|\bchestermere\b|\bwetaskiwin\b|\bcamrose\b|\blloydminster\b/i],
+            ['SK', /\bsaskatchewan\b|\bsask\b|\bregina\b|\bsaskatoon\b|\bprince albert\b|\bmoose jaw\b|\bswift current\b|\byorkton\b|\bnorth battleford\b|\bestevan\b|\bweyburn\b/i],
+            ['MB', /\bmanitoba\b|\bwinnipeg\b|\bbrandon\b|\bsteinbach\b|\bportage la prairie\b|\bwinkler\b|\bmorden\b|\bdauphin\b/i],
+            ['QC', /\bqu[eé]bec\b|\bmontr[eé]al\b|\blaval\b|\bgatineau\b|\bsherbrooke\b|\blongueuil\b|\btrois[\s-]rivi[eè]res\b|\bl[eé]vis\b|\bterrebonne\b|\bsaguenay\b|\bdrummondville\b|\bgranby\b|\brimouski\b/i],
+            ['NB', /\bnew brunswick\b|\bmoncton\b|\bfredericton\b|\bsaint john\b|\bmiramichi\b|\bbathurst\b|\bedmundston\b|\bdieppe\b|\briverview\b|\bquispamsis\b|\brothesay\b/i],
+            ['NS', /\bnova scotia\b|\bhalifax\b|\bdartmouth\b|\btruro\b|\bnew glasgow\b|\bcape breton\b|\bbridgewater\b|\bkentville\b|\bwolfville\b|\bantigonish\b|\byarmouth\b/i],
             ['PE', /\bprince edward island\b|\bp\.?e\.?i\.?\b|\bcharlottetown\b|\bsummerside\b/i],
-            ['NL', /\bnewfoundland\b|\blabrador\b|\bst\.? john'?s\b|\bcorner brook\b/i],
-            ['ON', /\bontario\b|\btoronto\b|\bottawa\b|\bmississauga\b|\bbrampton\b|\bhamilton\b|\bmarkham\b|\bvaughan\b|\boakville\b|\bburlington\b|\boshawa\b|\bbarrie\b|\bkitchener\b|\bwaterloo\b|\bguelph\b|\bkingston\b|\bsudbury\b|\bthunder bay\b|\bwindsor\b|\bniagara\b|\bst\.? catharines\b|\bscarborough\b|\betobicoke\b|\bnorth york\b|\brichmond hill\b|\bajax\b|\bpickering\b|\bwhitby\b|\bmilton\b|\bbrantford\b|\bpeterborough\b|\bcambridge\b|\bnewmarket\b|\bbelleville\b|\bsault ste\b/i]
+            ['NL', /\bnewfoundland\b|\blabrador\b|\bst\.? john'?s\b|\bcorner brook\b|\bmount pearl\b|\bgander\b|\bgrand falls\b|\bconception bay\b/i],
+            ['ON', /\bontario\b|\btoronto\b|\bottawa\b|\bmississauga\b|\bbrampton\b|\bhamilton\b|\bmarkham\b|\bvaughan\b|\boakville\b|\bburlington\b|\boshawa\b|\bbarrie\b|\bkitchener\b|\bwaterloo\b|\bguelph\b|\bkingston\b|\bsudbury\b|\bthunder bay\b|\bwindsor\b|\bniagara\b|\bst\.? catharines\b|\bscarborough\b|\betobicoke\b|\bnorth york\b|\brichmond hill\b|\bajax\b|\bpickering\b|\bwhitby\b|\bmilton\b|\bbrantford\b|\bpeterborough\b|\bcambridge\b|\bnewmarket\b|\bbelleville\b|\bsault ste\b|\bont\b|\bgta\b|\bgreater toronto\b|\bdurham\b|\bpeel\b|\byork region\b|\bhalton\b|\blondon\b|\bsarnia\b|\bwelland\b|\bcornwall\b|\bnorth bay\b|\btimmins\b|\borillia\b|\bwoodstock\b|\bkanata\b|\bnepean\b|\borl[eé]ans\b|\bstoney creek\b|\bancaster\b|\bgeorgetown\b|\bbowmanville\b|\bcourtice\b|\bclarington\b|\bwasaga\b|\bcollingwood\b|\bowen sound\b|\bstratford\b|\bchatham\b|\bleamington\b|\bkenora\b|\bpembroke\b|\bbrockville\b|\bcobourg\b|\bport hope\b|\blindsay\b|\bhuntsville\b|\bbradford\b|\binnisfil\b|\bkeswick\b|\bstouffville\b|\buxbridge\b|\baurora\b|\bcaledon\b|\bbolton\b|\borangeville\b|\btillsonburg\b|\bniagara falls\b|\bfort erie\b|\bgrimsby\b|\bthorold\b|\bmuskoka\b|\bbracebridge\b/i]
         ];
         const REPLY_PROVINCE_CODES = { ON: 'ON', ONT: 'ON', AB: 'AB', BC: 'BC', SK: 'SK', MB: 'MB', QC: 'QC', QUE: 'QC', NB: 'NB', NS: 'NS', PE: 'PE', PEI: 'PE', NL: 'NL', NFLD: 'NL' };
 
@@ -13462,14 +13603,16 @@ function parseInternalNotes(text) {
         }
 
         function readMaritalAnswer(text) {
-            const t = text.toLowerCase();
+            const t = text.toLowerCase().replace(/\bex[\s-]?(?:husband|wife|spouse|partner)\b/g, ' ');   // v1_337: an ex isn't a spouse
             if (/common[\s-]?law/.test(t)) return 'Common Law';
             if (/separat/.test(t)) return 'Separated';
             if (/divorc/.test(t)) return 'Divorced';
             if (/widow/.test(t)) return 'Widowed';
             if (/not married|unmarried|never married/.test(t)) return 'Single';
             if (/married|husband|wife/.test(t)) return 'Married';
-            if (/single/.test(t)) return 'Single';
+            // v1_337: living with a partner is common-law (the review asks to check how long)
+            if (/\b(?:live|living|lived|moved in)\b.*\b(?:boyfriend|girlfriend|partner|bf|gf|fianc[eé]e?)\b|\b(?:boyfriend|girlfriend|partner|fianc[eé]e?)\b.*\b(?:live|living) (?:together|with)\b|^\s*(?:with (?:a|my) )?partner\b/.test(t)) return 'Common Law';
+            if (/single|engaged|dating|boyfriend|girlfriend/.test(t)) return 'Single';
             return null;
         }
 
@@ -13522,16 +13665,55 @@ function parseInternalNotes(text) {
             return null;
         }
 
+        // ---------- v1_337: shared by the Import Reply fixes ----------
+        // "1,800-2,000", "1,800 to 2,000", "between 1,800 and 2,000", "600-650k" -> { low, high } (else null)
+        function replyRange(text, amounts) {
+            for (let i = 0; i + 1 < amounts.length; i++) {
+                const a = amounts[i], b = amounts[i + 1];
+                const between = text.slice(a.end, b.index);
+                const before = text.slice(Math.max(0, a.index - 10), a.index);
+                if (/^\s*(?:-|to|or|~)\s*$/i.test(between) || (/between\s*$/i.test(before) && /^\s*and\s*$/i.test(between))) {
+                    let low = a.value;
+                    const high = b.value;
+                    if (!a.unit && b.unit && low < 1000) low *= /^(?:k|thousand)$/.test(b.unit) ? 1000 : 1000000;
+                    if (high > low) return { low, high };
+                }
+            }
+            return null;
+        }
+        // An amount that's a payment ("$520 bi-weekly", "payments of 410", "450/month"), not a balance
+        function replyIsPayment(text, a) {
+            const after = text.slice(a.end, a.end + 30), before = text.slice(Math.max(0, a.index - 30), a.index);
+            return /^\s*(?:\/\s*(?:mo|month|mth|wk|week|bi-?weekly)\b|(?:a|per|each|every)\s+(?:month|week|two weeks|2 weeks|other week|pay(?:cheque|check|day)?)\b|monthly\b|bi-?weekly\b|weekly\b|semi-?monthly\b)/i.test(after)
+                || /\b(?:payments?|pmts?|paying)\s*(?:are|is|of|=)?\s*:?\s*(?:about|around|~)?\s*$/i.test(before);
+        }
+        // A pay answer in parts, with where each part starts ("gross 2,900", "net 2,150")
+        function payClauses(text) {
+            const out = [];
+            const re = /[;\/]|,(?!\d{3}\b)|\.\s+|\s(?:but|and|while|whereas|plus)\s/gi;
+            let start = 0, m;
+            while ((m = re.exec(text))) { out.push({ start, end: m.index }); start = m.index + m[0].length; }
+            out.push({ start, end: text.length });
+            return out.map(c => ({ start: c.start, end: c.end, text: text.slice(c.start, c.end) }));
+        }
+
+        // v1_337: what's said first is their work ("full time, also on CPP"); maternity or parental leave is EI
+        const REPLY_WORK_KINDS = [
+            [/part[\s-]?time/, 'Employed Part-time'],
+            [/full[\s-]?time/, 'Employed Full-time'],
+            [/self[\s-]?employ|own (?:a |my )?(?:business|company)|contractor|freelanc|sole propriet|gig work|\buber\b|doordash|skip ?the ?dishes/, 'Self-employed'],
+            [/retired|retirement/, 'Retired'],
+            [/disab|\bodsp\b|\baish\b|cpp[\s-]?d\b|\bwsib\b|\bltd\b|sick leave|medical leave/, 'Not Employed (Disabled)'],
+            [/\bei\b|employment insurance|laid off|lay ?off/, 'Not Employed (EI)'],
+            [/not (?:currently )?working|unemployed|no job|between jobs|not employed|looking for work|out of work|stay[\s-]at[\s-]home|homemaker/, 'Not Employed'],
+            [/\bstudent\b|in school/, 'Student']
+        ];
         function readWorkAnswer(text) {
             const t = text.toLowerCase();
-            if (/part[\s-]?time/.test(t)) return 'Employed Part-time';
-            if (/full[\s-]?time/.test(t)) return 'Employed Full-time';
-            if (/self[\s-]?employ|own (a |my )?(business|company)|contractor|freelanc|sole propriet|gig work|\buber\b|doordash|skip ?the ?dishes/.test(t)) return 'Self-employed';
-            if (/retired|retirement/.test(t)) return 'Retired';
-            if (/disab|\bodsp\b|\baish\b|cpp[\s-]?d\b|\bwsib\b|\bltd\b|sick leave|medical leave/.test(t)) return 'Not Employed (Disabled)';
-            if (/\bei\b|employment insurance|laid off|lay ?off/.test(t)) return 'Not Employed (EI)';
-            if (/not (currently )?working|unemployed|no job|between jobs|not employed|looking for work|out of work|stay[\s-]at[\s-]home|homemaker/.test(t)) return 'Not Employed';
-            if (/\bstudent\b|in school/.test(t)) return 'Student';
+            if (/\b(?:mat(?:ernity)?|parental|pat(?:ernity)?)\s+leave\b/.test(t)) return 'Not Employed (EI)';
+            let best = null;
+            REPLY_WORK_KINDS.forEach(([re, v]) => { const m = re.exec(t); if (m && (!best || m.index < best.i)) best = { i: m.index, v }; });
+            if (best) return best.v;
             if (/employ|work|job|\bwage|salary|hourly|nurse|driver|technician|manager|clerk|teacher|labou?rer|warehouse|retail|office|government/.test(t)) return 'Employed Full-time';
             return null;
         }
@@ -13541,12 +13723,30 @@ function parseInternalNotes(text) {
             if (replyFrequency(t) === 'hourly' && replyAmounts(text).length) return { hourly: true };
             const amounts = replyMoney(text, 50);
             if (!amounts.length) return REPLY_NONE_RE.test(t) || /not working|no income|unemployed|nothing/.test(t) ? { none: true } : null;
-            const freq = replyFrequency(t);
+            // v1_337: a range uses the middle; with gross and take-home both given, the take-home
+            const notes = [];
+            let value = amounts[0].value, said = t;
+            const range = replyRange(text, amounts);
+            if (range) {
+                value = Math.round((range.low + range.high) / 2);
+                notes.push(`A range was given (${fmtCurr(range.low)} to ${fmtCurr(range.high)}), so the middle is used.`);
+            } else if (amounts.length > 1) {
+                const GROSS = /\bgross\b|before (?:tax|taxes|deductions)|pre-?tax/i;
+                const NET = /\bnet\b|after (?:tax|taxes|deductions)|take[\s-]?home|in (?:my|the|our) (?:bank|account)|deposit|\bclears?\b/i;
+                const parts = payClauses(text).map(c => ({ c, amts: amounts.filter(a => a.index >= c.start && a.index < c.end) })).filter(x => x.amts.length);
+                const net = parts.find(x => NET.test(x.c.text) && !GROSS.test(x.c.text));
+                const gross = parts.find(x => GROSS.test(x.c.text) && !NET.test(x.c.text));
+                const use = net || (gross ? parts.find(x => x !== gross) : null);
+                if (use) {
+                    value = use.amts[0].value; said = use.c.text.toLowerCase();
+                    if (gross && use !== gross) notes.push(`Gross pay (${fmtCurr(gross.amts[0].value)}) was given too. The take-home amount is used.`);
+                }
+            }
+            const freq = replyFrequency(said) || replyFrequency(t);
             if (freq === 'hourly') return { hourly: true };
-            const amount = amounts[0].value;
-            if (freq === 'annual') return { amount: Math.round(amount / 12), freq: 'monthly', note: 'A yearly amount was given (it may be before tax), so it was divided by 12.' };
-            if (!freq) return { amount, freq: defaultFreq || 'monthly', note: defaultFreq ? '' : 'How often wasn’t given, so monthly is assumed.' };
-            return { amount, freq };
+            if (freq === 'annual') { notes.push('A yearly amount was given (it may be before tax), so it was divided by 12.'); return { amount: Math.round(value / 12), freq: 'monthly', note: notes.join(' ') }; }
+            if (!freq) { if (!defaultFreq) notes.push('How often wasn’t given, so monthly is assumed.'); return { amount: value, freq: defaultFreq || 'monthly', note: notes.join(' ') }; }
+            return { amount: value, freq, note: notes.join(' ') };
         }
 
         const REPLY_INCOME_KINDS = [
@@ -13603,10 +13803,16 @@ function parseInternalNotes(text) {
             const out = { housing, value: 0, mortgage: 0, securedDebts: [], owners: null, otherProperty: false, rent: 0 };
             if (housingOnly) return housing ? out : null;
             if (housing === 'Rent') {
-                const r = replyMoney(text, 200).filter(a => a.value <= 10000)[0];
+                // v1_337: "We rent, but I own a condo I rent out": that property
+                const ph = otherPropertyPhrase(text);
+                if (ph) { out.otherProperty = true; out.otherProps = readOtherProperties(ph); out.otherText = text; }
+                const r = replyMoney(ph ? text.slice(0, text.length - ph.length) : text, 200).filter(a => a.value <= 10000)[0];
                 if (r) out.rent = r.value;
                 return out;
             }
+            // v1_337: another property they own is read on its own ("..., and a cottage worth 300k")
+            const om = /\b(?:a |an |our |my )?(?:cottage|cabin|rental (?:property|unit|house|condo)|investment property|another (?:house|property|home|condo|place)|second (?:house|property|home|condo)|other propert(?:y|ies)|time ?share)\b/i.exec(text);
+            if (om) { out.otherProps = readOtherProperties(text.slice(om.index)); out.otherText = text.slice(om.index); text = text.slice(0, om.index); }
             // amounts, one clause at a time: "worth 650k", "owe 400k on the mortgage", "HELOC 50k"
             const clauses = text.split(/[,;\n.](?!\d)|\band\b|\bplus\b|\bwith a\b/i).map(c => c.trim()).filter(Boolean);
             const unassigned = [];
@@ -13639,24 +13845,26 @@ function parseInternalNotes(text) {
             const pieces = years.length > 1 ? years.map((start, i) => text.slice(start, years[i + 1] !== undefined ? years[i + 1] : text.length)) : [text];
             const vehicles = pieces.map(p => {
                 const lp = p.toLowerCase();
-                const ym = p.match(/\b(19[89]\d|20[0-4]\d)\b\s+([A-Za-z][\w-]*(?:\s+(?!owe|owing|with|and|financed|leased|lease|paid|worth|about|around|still|left|loan|i\b|we\b|it\b|is\b|has\b)[A-Za-z0-9][\w-]*){0,3})/);
+                const ym = p.match(/\b(19[89]\d|20[0-4]\d)\b\s+([A-Za-z][\w-]*(?:\s+(?!owe|owing|with|and|financed|leased|lease|paid|worth|about|around|still|left|loan|i\b|we\b|it\b|is\b|has\b|that\b|which\b|was\b|thats\b|from\b|through\b)[A-Za-z0-9][\w-]*){0,3})/);
                 const notes = ym ? (ym[1] + ' ' + ym[2]).trim() : '';
                 const lease = /\blease|leased|leasing\b/.test(lp);
                 const paidOff = /paid (it )?off|own(ed)? (it )?outright|no (loan|payments|financing)|fully paid|free and clear|nothing (left|owing)/.test(lp);
                 let loan = 0, value = 0;
                 const amts = replyAmounts(p).filter(a => !a.year && a.value >= 100);
+                let payment = false;
                 amts.forEach((a, i) => {
+                    if (replyIsPayment(p, a)) { payment = true; return; }    // v1_337: "payments 410 a month" is neither the loan nor the value
                     // "worth" just before it (same clause) or just after it ("14k worth")
                     const before = lp.slice(i > 0 ? amts[i - 1].end : 0, a.index).split(/[,;]/).pop();
                     const after = lp.slice(a.end, i + 1 < amts.length ? amts[i + 1].index : lp.length).split(/[,;.]/)[0];
                     if ((/worth|value|valued|kbb|sell (it )?for/.test(before) || /^\s*(worth|in value)\b/.test(after)) && !value) value = a.value;
                     else if (!loan && !paidOff) loan = a.value;
-                    else if (!value) value = a.value;
+                    else if (!value && a.value >= 1000) value = a.value;
                 });
                 const lm = p.match(/\b(?:through|with|from|at|by)\s+((?:[A-Z][\w&'-]*\s?){1,3})/);
                 const creditor = lm && !/^(I|We|My|The)\b/.test(lm[1]) ? lm[1].trim() : '';
                 if (!notes && !loan && !value && !lease) return null;
-                return { notes: notes || (lease ? 'Leased vehicle' : 'Vehicle'), loan, value, creditor, lease, paidOff };
+                return { notes: notes || (lease ? 'Leased vehicle' : 'Vehicle'), loan, value, creditor, lease, paidOff, paymentOnly: payment && !loan };
             }).filter(Boolean);
             return vehicles.length ? { vehicles } : null;
         }
@@ -13756,7 +13964,9 @@ function parseInternalNotes(text) {
             else if (/\b(no|none|zero)\b[^,;\n\d]*\b(18 or older|over|older|18\s*\+|adults?|grown)\b/.test(t)) over18 = 0;
             if (under18 !== null || over18 !== null) return { under18, over18 };
             // "2 kids (4 and 19)" or "two, ages 4 and 19": go by their ages
-            const agesM = t.match(/\(([^)]*\d[^)]*)\)/) || t.match(/\bages?\s+([\d,\s&and]+)/);
+            const agesM = t.match(/\(([^)]*\d[^)]*)\)/) || t.match(/\bages?\s+([\d,\s&and]+)/)
+                || t.match(/(?:kids?|children|sons?|daughters?|boys?|girls?)\s*[,:-]\s*((?:\d{1,2}\s*(?:,|and|&)\s*)+\d{1,2})\b/)   // v1_337: "2 kids, 7 and 10"
+                || t.match(/\b(?:aged?|who (?:are|is))\s+((?:\d{1,2}\s*(?:,|and|&)\s*)*\d{1,2})\b/);
             const ages = agesM ? (agesM[1].match(/\d+/g) || []).map(Number) : [];
             const count = replyCount(t);
             if (ages.length && (count === null || count === ages.length)) {
@@ -13781,14 +13991,64 @@ function parseInternalNotes(text) {
 
         // The home question's lines: Rent or own, Home value, Mortgage owing, Other loans on the home,
         // Names on the title, Other property you own
+        // v1_337: "Other property you own" -> properties they don't live in ({ name, value, mortgage, securedDebts })
+        //   "A condo in Barrie I rent out, worth about 380k, mortgage 290k", "Cottage in Muskoka worth 300k, owe 120k on it"
+        function readOtherProperties(text) {
+            const out = [];
+            String(text || '').split(/\n|;/).map(x => x.trim()).filter(Boolean).forEach(line => {
+                if (replyIsNone(line) || /^\s*(?:no|none|nope)\b/i.test(line)) return;
+                const p = { name: '', value: 0, mortgage: 0, securedDebts: [] };
+                line.split(/,(?!\d{3}\b)|\band\b|\bplus\b/i).forEach(c => {
+                    const lc = c.toLowerCase();
+                    replyAmounts(c).filter(a => !a.year && a.value >= 1000 && !replyIsPayment(c, a)).forEach(a => {
+                        if (/heloc|home equity|line of credit/.test(lc)) p.securedDebts.push({ name: 'HELOC', amount: a.value });
+                        else if (/property tax/.test(lc)) p.securedDebts.push({ name: 'Property Tax', amount: a.value });
+                        else if (/mortgage|owe|owing|\bleft\b|remaining|balance|still/.test(lc)) { if (!p.mortgage) p.mortgage = a.value; }
+                        else if (!p.value) p.value = a.value;
+                        else if (!p.mortgage) p.mortgage = a.value;
+                    });
+                });
+                const names = line.split(/,(?!\d{3}\b)|\(|\s-\s|:/).map(seg => seg
+                    .replace(/\$?\s*\d[\d,.]*\s*(?:k|m|thousand|million)?\b/gi, ' ')
+                    .replace(/^\s*(?:yes|yeah|yep)\b[\s.:-]*/i, '')
+                    .replace(/^\s*(?:i|we)\s+(?:also\s+)?(?:have|own)\s+/i, '')
+                    .replace(/^\s*(?:also|own|owns)\s+/i, '')
+                    .replace(/^\s*(?:a|an|the|my|our|one)\s+/i, '')
+                    .split(/\s+(?:that|which|i|we|it'?s|its|is|worth|valued|with|where|rented|currently|owe|owing|mortgage)\b/i)[0]
+                    .replace(/\s+/g, ' ').trim()).filter(x => /[a-z]{2,}/i.test(x));
+                let name = names[0] || '';
+                if (name.length > 40) name = name.slice(0, 40).replace(/\s+\S*$/, '');
+                p.name = name ? name.charAt(0).toUpperCase() + name.slice(1) : 'Other Property';
+                out.push(p);
+            });
+            return out;
+        }
+        // "Renting, but I own a condo I rent out": the part about the property they own (else '')
+        function otherPropertyPhrase(text) {
+            const m = /\b(?:own|have|bought|got)\s+((?:a|an|the|another|one|two|some|our|my)?\s*(?:[a-z-]+\s+){0,2}?(?:condo|house|home|cottage|cabin|property|properties|land|lot|townhouse|duplex|triplex|unit|trailer|mobile home|rental)\b.*)$/i.exec(String(text || ''));
+            return m ? m[1] : '';
+        }
         function readHomeFields(L) {
             let h = L.rentOwn ? readHomeAnswer(L.rentOwn, false) : null;
             const out = h || { housing: null, value: 0, mortgage: 0, securedDebts: [], owners: null, otherProperty: false, rent: 0 };
-            const amount = s => { const a = replyMoney(s || '', 1000)[0]; return a ? a.value : 0; };
-            if (!out.housing && (amount(L.homeValue) || amount(L.mortgage))) { out.housing = 'Own'; out.impliedOwn = true; }
+            // v1_337: a range uses the middle ("600-650k"), "550" on its own is $550,000, and a monthly payment isn't the mortgage
+            out.amountNotes = [];
+            const amount = (s, what) => {
+                const all = replyMoney(s || '', 1).filter(a => !replyIsPayment(s, a));
+                if (!all.length) return 0;
+                const r = replyRange(s, all);
+                if (r) { out.amountNotes.push(`${what}: a range was given (${fmtCurr(r.low)} to ${fmtCurr(r.high)}), so the middle is used.`); return Math.round((r.low + r.high) / 2); }
+                const a = all.find(x => x.value >= 1000);
+                if (a) return a.value;
+                const small = all.find(x => !x.unit && x.value >= 50 && x.value < 5000);
+                if (small) { out.amountNotes.push(`${what}: “${small.value}” is read as ${fmtCurr(small.value * 1000)}.`); return small.value * 1000; }
+                return 0;
+            };
+            const homeValue = amount(L.homeValue, 'Home value'), mortgage = amount(L.mortgage, 'Mortgage');
+            if (!out.housing && (homeValue || mortgage)) { out.housing = 'Own'; out.impliedOwn = true; }
             if (out.housing === 'Own') {
-                if (amount(L.homeValue)) out.value = amount(L.homeValue);
-                if (amount(L.mortgage)) out.mortgage = amount(L.mortgage);
+                if (homeValue) out.value = homeValue;
+                if (mortgage) out.mortgage = mortgage;
                 if (L.otherLoans && !replyIsNone(L.otherLoans)) {
                     const loans = [];
                     splitReplyItems(L.otherLoans).forEach(seg => {
@@ -13801,13 +14061,26 @@ function parseInternalNotes(text) {
                     });
                     if (loans.length) out.securedDebts = loans;
                 }
-                if (L.title) { const owners = countTitleNames(L.title); if (owners) out.owners = owners; }
+                if (L.title) {
+                    // v1_337: "My husband's name only": they may not be on the title at all
+                    const someoneElse = /\b(?:husband|wife|spouse|partner|ex|mom|mother|dad|father|parents?|brother|sister|son|daughter)(?:'s)?\s+(?:name\s+)?only\b|\bonly\s+(?:my\s+)?(?:husband|wife|spouse|partner|mom|mother|dad|father|parents?)\b/i.test(L.title)
+                        && !/\b(?:me|myself|my name|i)\b/i.test(L.title.replace(/\bmy\s+(?=husband|wife|spouse|partner|ex|mom|mother|dad|father|parents?|brother|sister|son|daughter)/gi, ''));
+                    if (someoneElse) out.titleNote = 'Someone else may be the only one on the title. Check whether they own any of it.';
+                    else { const owners = countTitleNames(L.title); if (owners) out.owners = owners; }
+                }
             }
             if (L.otherProperty && !replyIsNone(L.otherProperty) && !/^\s*(no|none|nope)\b/i.test(L.otherProperty)) {
                 out.otherProperty = true;
                 out.text = 'Other property they own: ' + L.otherProperty;
+                out.otherProps = readOtherProperties(L.otherProperty);        // v1_337: added as properties they don't live in
+                out.otherText = L.otherProperty;
             } else if (L.otherProperty) out.otherProperty = false;
-            return out.housing ? out : null;
+            // "Renting, but I own a condo I rent out": that property
+            if (!out.otherProps && out.housing !== 'Own' && L.rentOwn) {
+                const ph = otherPropertyPhrase(L.rentOwn);
+                if (ph) { out.otherProperty = true; out.otherProps = readOtherProperties(ph); out.otherText = L.rentOwn; }
+            }
+            return out.housing || (out.otherProps && out.otherProps.length) ? out : null;
         }
 
         // The vehicle question's lines (Year, make and model / Owned, financed or leased / Amount left
@@ -13850,20 +14123,67 @@ function parseInternalNotes(text) {
             const worth = /\b(worth|valued?|kbb|sell (?:it )?for)\b/i.exec(all);
             if (worth) { const a = replyAmounts(all.slice(worth.index)).filter(x => !x.year && x.value >= 100)[0]; if (a && a.index < 30) value = a.value; }
             const owing = loanText.replace(/\b(worth|valued?|kbb|sell (?:it )?for)\b[^,;\n]*/gi, '');
-            const amounts = replyMoney(owing);
-            const paymentOnly = amounts.length > 0 && ['weekly', 'biweekly', 'semimonthly', 'monthly'].includes(replyFrequency(owing));
-            const loan = !paymentOnly && amounts.length ? amounts[0].value : 0;
+            // v1_337: a payment ("$520 bi-weekly") isn't what's left to pay, and a balance next to it still is.
+            // With only a payment and how many are left ("36 payments of $410"), the balance is worked out.
+            const isCount = a => /^\s*(?:more\s+)?(?:payments?|pmts?|months?|mos?|years?|yrs?)\b/i.test(owing.slice(a.end));
+            const amounts = replyMoney(owing).filter(a => !isCount(a));
+            const counts = replyAmounts(owing).filter(a => isCount(a) && a.value > 0 && a.value < 400);
+            const balances = amounts.filter(a => !replyIsPayment(owing, a)), payments = amounts.filter(a => replyIsPayment(owing, a));
+            let loan = balances.length ? balances[0].value : 0, estimate = '';
+            if (!loan && payments.length && counts.length) {
+                const pay = payments[0].value, c = counts[0], unit = owing.slice(c.end).trim().toLowerCase();
+                const per = { weekly: 52 / 12, biweekly: 26 / 12, semimonthly: 2, monthly: 1 }[replyFrequency(owing.slice(payments[0].end, payments[0].end + 25).toLowerCase()) || 'monthly'] || 1;
+                const n = /^(?:more\s+)?(?:payments?|pmts?)/.test(unit) ? c.value : Math.round(c.value * (/^(?:more\s+)?(?:years?|yrs?)/.test(unit) ? 12 : 1) * per);
+                loan = Math.round(pay * n);
+                estimate = `${fmtCurr(loan)} left is worked out from ${n} payments of ${fmtCurr(pay)}. Check the balance.`;
+            }
+            const paymentOnly = !loan && payments.length > 0;
             const paidOff = !loan && !paymentOnly && (/\bown(ed)?\b|paid (it )?off|outright|fully paid|free and clear|no (loan|payments|financing)|nothing/.test(lc) || replyIsNone(loanText));
             const cm = (status + ' ' + loanText).match(/\b(?:through|with|from|at|by)\s+((?:[A-Z][\w&'-]*\s?){1,3})/);
             const creditor = cm && !/^(I|We|My|The|It)\b/.test(cm[1]) ? cm[1].trim() : '';
             const notes = model.replace(/^[\s,;:.\-]+|[\s,;:.\-]+$/g, '').trim();
             if (!notes && !loan && !lease && !paidOff && !value && !paymentOnly) return null;
-            return { notes: notes || (lease ? 'Leased vehicle' : 'Vehicle'), loan, value, creditor, lease, paidOff, paymentOnly };
+            return { notes: notes || (lease ? 'Leased vehicle' : 'Vehicle'), loan, value, creditor, lease, paidOff, paymentOnly, estimate };
         }
 
         // The savings question's lines: RRSP contributions in the last 12 months, TFSA, RESP. Only the
         // first thing on each line is used; anything else they mention is listed in the note.
-        function readSavingsFields(L) {
+        // v1_337: the RRSP line asks what they put in over the last 12 months. A balance ("I have 15k in my RRSP")
+        // isn't that: it goes in the investment notes. "$200 per paycheque" is worked out with how often they're paid.
+        function readRrspLine(t, payFreq) {
+            const r = { contrib: null, balance: 0, note: '', extras: [] };
+            const CONTRIB = /contribut|put(?:ting)? (?:in|away)|\badd(?:ed|ing)?\b|deposit|through (?:work|my work|my employer|payroll)|payroll|from (?:my )?pay|(?:per|each|every) pay|off (?:each|every|my) (?:pay|cheque)|match/i;
+            const BAL = /\bbalance\b|\btotal\b|\bworth\b|\bsitting\b|\bhave\b|\bgot\b|\bsaved\b|\bin (?:my|our|the) rrsps?\b|\bin it\b|\bthere'?s\b|\bvalue\b/i;
+            const PERPAY = /(?:per|each|every) pay(?:cheque|check|day|period)?\b|off (?:each|every|my) (?:pay|cheque)/i;
+            const PER_YEAR = { weekly: 52, biweekly: 26, semimonthly: 24, monthly: 12 };
+            const HOW = { weekly: 'a week', biweekly: 'every two weeks', semimonthly: 'twice a month', monthly: 'a month' };
+            const notes = [];
+            splitReplyItems(t).forEach(it => {
+                const a = replyMoney(it, 0.01)[0];
+                if (!a) {
+                    if (replyIsNone(it) || /^\s*(?:nothing|none|no|zero|nil|haven'?t|didn'?t|not)\b/i.test(it)) { if (r.contrib === null) r.contrib = 0; }
+                    return;
+                }
+                if (BAL.test(it) && !CONTRIB.test(it) && !replyFrequency(it)) {
+                    r.balance += a.value;
+                    notes.push(`${fmtCurr(a.value)} looks like what’s in the RRSP, not what they put in, so it goes in the investment notes.`);
+                    return;
+                }
+                if (r.contrib) { r.extras.push(it); return; }        // only the first amount counts
+                const freq = replyFrequency(it);
+                if (PER_YEAR[freq]) {
+                    r.contrib = (r.contrib || 0) + a.value * PER_YEAR[freq];
+                    notes.push(`Read as ${fmtCurr(a.value)} ${HOW[freq]} for 12 months.`);
+                } else if (PERPAY.test(it)) {
+                    const pf = PER_YEAR[payFreq] ? payFreq : 'biweekly';
+                    r.contrib = (r.contrib || 0) + a.value * PER_YEAR[pf];
+                    notes.push(`Read as ${fmtCurr(a.value)} a paycheque, paid ${HOW[pf]}, for 12 months.`);
+                } else r.contrib = (r.contrib || 0) + a.value;
+            });
+            r.note = notes.join(' ');
+            return r;
+        }
+        function readSavingsFields(L, payFreq) {
             const out = { tfsa: 0, resp: 0, rrspBalance: 0, investments: [], notes: [], rrspContrib: null, contribNote: '', unclear: false };
             const extras = [];
             const read = key => {
@@ -13884,7 +14204,15 @@ function parseInternalNotes(text) {
                 }
                 return a.value;
             };
-            out.rrspContrib = read('rrspContrib');
+            // v1_337: the RRSP line (readRrspLine): a balance isn't what they put in
+            if (L.rrspContrib) {
+                const r = readRrspLine(L.rrspContrib, payFreq);
+                out.rrspContrib = r.contrib;
+                out.rrspBalance += r.balance;
+                if (r.note) out.contribNote = r.note;
+                if (r.contrib === null && !r.balance) out.unclear = true;
+                r.extras.forEach(x => extras.push(x));
+            } else out.rrspContrib = null;
             out.tfsa = read('tfsa') || 0;
             out.resp = read('resp') || 0;
             if (extras.length) out.notes.push(`Also in their answer, not filled in: ${extras.map(x => x.replace(/^(and|plus|also|but)\s+/i, '')).join('; ')}.`);
@@ -13958,6 +14286,108 @@ function parseInternalNotes(text) {
             return ['fill', 'current', 'earlier'].reduce((best, k) => score[k] > score[best] ? k : best, 'fill');
         }
 
+
+        // ---------- v1_337: a reply written as a message ----------
+        // No questions, lines or numbers ("I'm in Ontario, married with 2 kids. I owe about 8k on my Visa...").
+        // Each sentence, and each part of it with an amount, is matched to a question by what it talks about
+        // and read by the same readers. The review shows the words each answer was read from.
+        const PROSE_SPOUSE_RE = /\b(?:husband|wife|spouse|partner|hubby|boyfriend|girlfriend|fianc[eé]e?|common[\s-]?law)\b|^\s*(?:he|she)\b|\b(?:he|she) (?:makes|brings|earns|takes|gets|works|is)\b/i;
+        const PROSE_VEHICLE_RE = /\b(?:car|cars|truck|vehicle|suv|van|minivan|jeep|motorcycle|leased?|leasing|auto loan|car loan)\b|\b(?:19[89]\d|20[0-4]\d)\s+(?:[A-Z][a-z]+|[A-Z]{2,})|\b(?:honda|toyota|ford|chevy|chevrolet|nissan|hyundai|kia|mazda|dodge|ram|gmc|subaru|volkswagen|vw|bmw|mercedes|audi|lexus|acura|tesla|mitsubishi|chrysler|buick|cadillac|lincoln|infiniti|volvo)\b/i;
+        const PROSE_PAY_RE = /take[\s-]?home|\bnet\b|pay ?cheque|paycheck|\bgets? paid\b|\b(?:make|makes|making|earn|earns|earning)\s+(?:about|around|roughly|approx\w*|maybe|like|~)?\s*\$?\d|\bbring(?:s|ing)? (?:in|home)|\bsalary\b|\bwages?\b|after tax|\bper pay\b|\bmy pay\b|\bincome\b/i;
+        const PROSE_SAVINGS_RE = /\brrsps?\b|\btfsas?\b|\bresps?\b|\bfhsa\b|\brrif\b|\blira\b|\bgics?\b|\bsavings\b|\bsaved\b|\binvestments?\b|\bstocks?\b|\bcrypto\b|\bbitcoin\b|in the bank|emergency fund/i;
+        const PROSE_HOME_RE = /\bmortgage\b|\bheloc\b|home equity|\bhouse\b|\bhome\b|\bcondo\b|\btownhouse\b|\brent\b|\brenting\b|\blandlord\b|\bapartment\b|\bbasement\b|\bproperty\b/i;
+        const PROSE_DEBT_RE = /\bowe\b|\bowing\b|\bowed\b|\bdebts?\b|\bvisa\b|master ?card|\bmc\b|\bamex\b|american express|\bcards?\b|line of credit|\bloc\b|\bloans?\b|payday|collections?|\bcra\b|\btax(?:es)?\b|overdraft|capital one|fairstone|easy ?financial|cash money|money mart|\bbills?\b|\bphone\b|\bhydro\b|\brogers\b|\bbell\b|\btelus\b|\bfido\b|\bkoodo\b|\btd\b|\brbc\b|\bbmo\b|\bcibc\b|scotia|desjardins|tangerine|simplii|pc financial|walmart|canadian tire|triangle|affirm|klarna|paypal/i;
+        const PROSE_REASON_RE = /\bbecause\b|\bdue to\b|\bafter (?:i|we|my|our)\b|\blost (?:my|our|his|her) (?:job|work|hours)|\blaid off\b|\bdivorc|\bseparat|\bmedical\b|\bsick\b|\billness\b|\binjur|\bsurgery\b|\baccident\b|\bgarnish|\bcourt\b|\bsued\b|\bsuing\b|\bgambl|\bbusiness (?:failed|closed|went)|\breduced hours\b|\bcut (?:my|our) hours\b|\bpassed away\b|\bcovid\b|\bcost of living\b|\binterest rates?\b|\bcan'?t keep up\b|\bbehind on\b|\bstruggl/i;
+
+        function proseKind(p) {
+            if (REPLY_STUDENT_LOAN_RE.test(p)) return 'student';
+            if (PROSE_VEHICLE_RE.test(p) && !/\bmortgage\b/i.test(p)) return 'vehicle';
+            const income = REPLY_INCOME_KINDS.some(k => k.re.test(p));
+            if (PROSE_PAY_RE.test(p) && !income) return PROSE_SPOUSE_RE.test(p) ? 'spousePay' : 'pay';
+            if (income) return 'otherIncome';
+            if (PROSE_SAVINGS_RE.test(p)) return 'savings';
+            if (PROSE_HOME_RE.test(p)) return 'home';
+            if (PROSE_DEBT_RE.test(p)) return 'debts';
+            return null;
+        }
+
+        // Their own words: no header lines, no greeting or sign-off, and nothing from the quoted email
+        function proseBody(text) {
+            let lines = text.split('\n');
+            let i = 0;
+            while (i < lines.length && (!lines[i].trim() || /^\s*(?:from|sent|to|cc|bcc|subject|date)\s*:/i.test(lines[i]))) i++;
+            lines = lines.slice(i);
+            const end = lines.findIndex(l => REPLY_END_RE.test(l) || /^\s*(?:from|sent|to|subject)\s*:/i.test(l));
+            if (end >= 0) lines = lines.slice(0, end);
+            lines = lines.filter(l => !/^\s*(?:hi|hello|hey|dear|good (?:morning|afternoon|evening))\b[^.!?]{0,40}[,!]?\s*$/i.test(l));
+            const so = lines.findIndex((l, k) => k > 0 && REPLY_SIGNOFF_RE.test(l) && l.trim().split(/\s+/).length <= 6);
+            if (so > 0) lines = lines.slice(0, so);
+            return lines.join('\n').trim().replace(/^(?:hi|hello|hey|dear)\b[^,.!?\n]{0,30}[,!.]\s*/i, '');    // "Hi Nikko, I'm in..."
+        }
+
+        function proseSentences(body) {
+            const out = [];
+            body.split(/\n+/).forEach(line => {
+                line.split(/(?<=[.!?])\s+(?=[A-Z0-9$"(])/).forEach(p => {
+                    const prev = out[out.length - 1];
+                    if (prev && /\b(?:st|approx|mr|mrs|ms|dr|jr|sr|no|vs|etc|apt)\.$/i.test(prev)) out[out.length - 1] = prev + ' ' + p.trim();
+                    else if (p.trim()) out.push(p.trim());
+                });
+            });
+            return out;
+        }
+
+        // -> answers by the fill-in email's question numbers ({ 1: 'I'm in Ontario...', 4: 'I owe 8k on my Visa\n...' })
+        function readProseReply(text) {
+            const answers = {};
+            const add = (n, t) => { t = String(t || '').trim(); if (t) answers[n] = answers[n] ? answers[n] + '\n' + t : t; };
+            const body = proseBody(text);
+            if (!body) return answers;
+            const sentences = proseSentences(body);
+            const KIDS = /\b(?:\d{1,2}|no|a|an|one|two|three|four|five|six)\s+(?:little\s+|young\s+|teenage\s+|grown\s+|adult\s+)?(?:kids?|children|child|sons?|daughters?|boys?|girls?|teenagers?|teens?)\b|\bmy (?:son|daughter)\b/i;
+            const work = [], filing = [], reasons = [], school = [], homeType = [], noCar = [], noSavings = [];
+            let prov = false, kids = false;
+            sentences.forEach(s => {
+                const pv = readProvinceAnswer(s);
+                if (!prov && pv && pv.code) { add(1, s); prov = true; }
+                if (!answers[2] && /\b(?:married|common[\s-]?law|separated|divorced|widow(?:ed|er)?|single)\b/i.test(s)) add(2, s);
+                if (!kids) {
+                    const m = KIDS.exec(s);
+                    if (m) { add(3, s.slice(m.index).replace(/^(?:a|an|my)\s+(?=son|daughter|kid|child|boy|girl)/i, '1 ')); kids = true; }
+                }
+                if (/\b(?:full[\s-]?time|part[\s-]?time|self[\s-]?employed|retired|unemployed|laid off|on ei|employment insurance|disability|odsp|aish|(?:mat(?:ernity)?|parental|paternity) leave|not working|i work|we work|works|working|my job|student)\b/i.test(s)) work.push(s);
+                if (/\b(?:filed|bankrupt\w*|consumer proposal|proposal)\b/i.test(s)) filing.push(s);
+                if (/\b(?:last in school|graduated|finished (?:school|college|university)|left school|in school)\b/i.test(s)) school.push(s);
+                if (/\bno (?:car|vehicle|truck)s?\b|\bdon'?t (?:have|own|drive) (?:a|any) (?:car|vehicle|truck)/i.test(s)) noCar.push(s);
+                if (/\bno (?:savings|investments|rrsps?|tfsas?)\b|\bdon'?t have (?:any )?(?:savings|investments)\b/i.test(s)) noSavings.push(s);
+                if (!/\d/.test(s) && readHomeAnswer(s, true)) homeType.push(s);
+                if (PROSE_REASON_RE.test(s)) reasons.push(s);
+                // the parts with amounts: what each one is about (a part that doesn't say goes with the part before it)
+                let last = null;
+                splitReplyItems(s).forEach(p => {
+                    if (!replyAmounts(p).some(a => !a.year) && !(PROSE_VEHICLE_RE.test(p) && /\b(?:19[89]\d|20[0-4]\d)\b/.test(p))) return;
+                    const k = proseKind(p) || last || proseKind(s);
+                    if (!k) return;
+                    last = k;
+                    add({ debts: 4, student: 5, pay: 7, otherIncome: 8, spousePay: 9, home: 10, vehicle: 11, savings: 12 }[k], p);
+                });
+            });
+            if (!answers[2]) {
+                const s = sentences.find(x => /\b(?:my|our) (?:husband|wife)\b|\b(?:boyfriend|girlfriend|partner)\b/i.test(x.replace(/\bex[\s-]?(?:husband|wife|partner)\b/gi, '')));
+                if (s) add(2, s);
+            }
+            // who's on the home's title ("Both our names are on it")
+            if (answers[10]) sentences.filter(x => /\b(?:title|names? (?:are |is )?on|both (?:of )?our names|joint(?:ly)?|co-?own)\b/i.test(x) && !answers[10].includes(x)).forEach(x => add(10, x));
+            if (work.length) add(6, work.join('\n'));
+            if (!answers[10] && homeType.length) add(10, homeType[0]);
+            if (!answers[11] && noCar.length) add(11, noCar[0]);
+            if (!answers[12] && noSavings.length) add(12, noSavings[0]);
+            if (filing.length) add(13, filing[0]);
+            if (school.length && (answers[5] || (answers[4] && REPLY_STUDENT_LOAN_RE.test(answers[4])))) add(5, school[0]);
+            if (reasons.length) add(14, reasons.join(' '));
+            return answers;
+        }
+
         // Which questionnaire, and every answer it could find (nothing on the page changes)
         function readConsultReplyText(rawText) {
             const text = cleanReplyText(rawText);
@@ -13993,7 +14423,31 @@ function parseInternalNotes(text) {
                     answers[n] = Object.values(values).join('\n');
                 } else if (numbered[n]) answers[n] = numbered[n];
             });
-            return interpretConsultAnswers(template, answers, readReplySender(text), fields);
+            // v1_337: written as a message (no questions, lines or numbers): read sentence by sentence
+            let prose = false;
+            if (Object.keys(answers).length < 3) {
+                const p = readProseReply(text);
+                if (Object.keys(p).length >= 2 && Object.keys(p).length > Object.keys(answers).length) {
+                    const keep = template === 'fill' ? Object.assign({}, answers) : {};
+                    Object.keys(answers).forEach(k => delete answers[k]);
+                    Object.assign(answers, p, keep);
+                    if (template !== 'fill') Object.keys(fields).forEach(k => delete fields[k]);
+                    template = 'fill';
+                    prose = true;
+                }
+            }
+            const found = interpretConsultAnswers(template, answers, readReplySender(text), fields);
+            if (prose) {
+                found.prose = true;
+                // the email asks for pay every two weeks; a message may not say how often
+                found.items.forEach(it => {
+                    if ((it.key === 'pay' || it.key === 'spousePay') && !replyFrequency(String(answers[it.key === 'pay' ? 7 : 9] || '').toLowerCase())) {
+                        it.note = [it.note, 'How often wasn’t said, so every two weeks is assumed.'].filter(Boolean).join(' ');
+                        it.warn = true;
+                    }
+                });
+            }
+            return found;
         }
 
         // Turns the answers into what the form needs, plus the review list.
@@ -14030,7 +14484,11 @@ function parseInternalNotes(text) {
             }
             if (raw('marital')) {
                 const v = readMaritalAnswer(raw('marital'));
-                if (v) { found.fields.marital = v; item('marital', 'Marital status', v, raw('marital')); }
+                if (v) {
+                    found.fields.marital = v;
+                    const guess = v === 'Common Law' && !/common[\s-]?law/i.test(raw('marital'));
+                    item('marital', 'Marital status', v, raw('marital'), guess ? 'Read as common-law, since they live with their partner. Check it’s been 12 months or more.' : '', guess);
+                }
                 else unread('marital', 'Marital status');
             }
             // household. Adults come from marital status: married or common-law is 2 (them and their
@@ -14151,15 +14609,37 @@ function parseInternalNotes(text) {
                 item('studentLoan', 'Student loan', value, [slRaw, !fill && studentLoanAmount ? '(amount from the debts answer)' : ''].filter(Boolean).join(' '), slNotes.join(' '), warn);
             }
             if (raw('work')) {
-                const w = readWorkAnswer(raw('work'));
-                if (w) { found.fields.work = w; item('work', 'Work', w, raw('work')); }
+                // v1_337: their own work, and their partner's when it's in the same answer ("full time, my wife part time")
+                const SPW = /\b(?:husband|wife|spouse|partner|hubby|boyfriend|girlfriend|fianc[eé]e?)\b/i;
+                const clauses = raw('work').split(/[.;,\n]|\s(?:and|but|while|whereas)\s/i).map(x => x.trim()).filter(Boolean);
+                const mine = clauses.filter(c => !SPW.test(c)).join('. '), theirs = clauses.filter(c => SPW.test(c)).join('. ');
+                const w = readWorkAnswer(mine || raw('work'));
+                const leave = /\b(?:mat(?:ernity)?|parental|pat(?:ernity)?)\s+leave\b/i.test(mine || raw('work'));
+                if (w) { found.fields.work = w; item('work', 'Work', replyOptionText('in_employmentStatus', w), raw('work'), leave ? 'On maternity or parental leave, so read as EI.' : ''); }
                 else unread('work', 'Work');
+                const sw = mine && theirs ? readWorkAnswer(theirs) : null;
+                if (sw) {
+                    found.fields.spouseWork = sw;
+                    const married = ['Married', 'Common Law'].includes(found.fields.marital || '');
+                    item('spouseWork', 'Spouse work', replyOptionText('in_spouseEmploymentStatus', sw), theirs, married ? 'Fills in the spouse’s Employment.' : 'Only used when Marital Status is Married or Common Law.', !married && !!found.fields.marital);
+                }
+            }
+            // v1_337: "Me 2,150 and my husband 1,700": the spouse's part is their take-home pay
+            let spouseFromPay = false;
+            const payShown = raw('pay');
+            if (raw('pay')) {
+                const SPP = /\b(?:husband|wife|spouse|partner|hubby|boyfriend|girlfriend|fianc[eé]e?|his|her|he|she)\b/i;
+                const parts = payClauses(raw('pay')).map(c => c.text.trim()).filter(x => replyMoney(x, 50).length);
+                if (parts.length > 1 && parts.some(x => SPP.test(x)) && parts.some(x => !SPP.test(x))) {
+                    byKind.pay = parts.filter(x => !SPP.test(x)).join(', ');
+                    if (!raw('spousePay')) { byKind.spousePay = parts.filter(x => SPP.test(x)).join(', '); spouseFromPay = true; }
+                }
             }
             if (raw('pay')) {
                 const p = readPayAnswer(raw('pay'), fill ? 'biweekly' : '');   // the fill-in email asks for the bi-weekly amount
                 if (p && p.amount) {
                     found.fields.pay = p;
-                    item('pay', 'Take-home pay', `${money(p.amount)} ${freqWords[p.freq]}` + (p.freq !== 'monthly' ? ` (about ${money(Math.ceil(replyMonthly(p.amount, p.freq) / 5) * 5)} a month)` : ''), raw('pay'), p.note, !!p.note);
+                    item('pay', 'Take-home pay', `${money(p.amount)} ${freqWords[p.freq]}` + (p.freq !== 'monthly' ? ` (about ${money(Math.ceil(replyMonthly(p.amount, p.freq) / 5) * 5)} a month)` : ''), payShown, p.note, !!p.note);
                 } else if (!(p && p.none)) unread('pay', p && p.hourly ? 'Take-home pay (an hourly rate — work out the monthly pay by hand)' : 'Take-home pay');
             }
             if (raw('otherIncome')) {
@@ -14181,7 +14661,8 @@ function parseInternalNotes(text) {
                 if (s && s.amount && !noSpouse) {
                     found.fields.spousePay = s;
                     const married = ['Married', 'Common Law'].includes(found.fields.marital || '');
-                    item('spousePay', 'Spouse take-home pay', `${money(s.amount)} ${freqWords[s.freq]}`, raw('spousePay'), married ? '' : 'Only used when Marital Status is Married or Common Law.', !married && !!found.fields.marital);
+                    const spNotes = [married ? '' : 'Only used when Marital Status is Married or Common Law.', s.note || '', spouseFromPay ? 'Taken from the take-home pay line.' : ''].filter(Boolean);
+                    item('spousePay', 'Spouse take-home pay', `${money(s.amount)} ${freqWords[s.freq]}`, raw('spousePay'), spNotes.join(' '), (!married && !!found.fields.marital) || !!s.note);
                 } else if (!(s && s.none) && !noSpouse && !REPLY_NONE_RE.test(raw('spousePay'))) unread('spousePay', 'Spouse take-home pay');
             }
             // home: one question since the 15-question email (with a line each in the fill-in one); the
@@ -14206,9 +14687,19 @@ function parseInternalNotes(text) {
                     const notes = [];
                     if (h.impliedOwn) notes.push('Rent or own wasn’t answered. Taken as owning, since they gave the home’s value or mortgage.');
                     if (h.housing === 'Own' && !h.value) notes.push('The home’s value wasn’t given.');
-                    if (h.otherProperty) notes.push('They mention another property. Add it by hand.');
+                    (h.amountNotes || []).forEach(x => notes.push(x));
+                    if (h.titleNote) notes.push(h.titleNote);
+                    if (h.otherProperty && !(h.otherProps && h.otherProps.length)) notes.push('They mention another property. Add it by hand.');
                     item('home', 'Home', parts.join(' · '), shown('home') || homeText, notes.join(' '), notes.length > 0);
-                } else unread(template === 'earlier' ? 'rentOwn' : 'home', 'Home');
+                } else if (!(h && h.otherProps && h.otherProps.length)) unread(template === 'earlier' ? 'rentOwn' : 'home', 'Home');
+                // v1_337: a property they own but don't live in, on a line of its own
+                if (h && h.otherProps && h.otherProps.length) {
+                    const ps = h.otherProps;
+                    found.fields.otherProperties = ps;
+                    item('otherProperty', ps.length > 1 ? `Other properties (${ps.length})` : 'Other property',
+                        ps.map(p => [p.name, p.value ? `worth ${money(p.value)}` : '', p.mortgage ? `mortgage ${money(p.mortgage)}` : '', ...p.securedDebts.map(d => `${d.name} ${money(d.amount)}`)].filter(Boolean).join(', ')).join(' · '),
+                        h.otherText || '', ['Added as a property they don’t live in. It isn’t exempt, so its mortgage counts toward the Division 1 limit.', ps.some(p => !p.value) ? 'Add what it’s worth.' : ''].filter(Boolean).join(' '), ps.some(p => !p.value));
+                }
             }
             if (raw('vehicle')) {
                 const v = fill && linesOf.vehicle ? readVehicleFields(linesOf.vehicle) : readVehicleAnswer(raw('vehicle'));
@@ -14218,13 +14709,13 @@ function parseInternalNotes(text) {
                     const payment = v.vehicles.some(x => x.paymentOnly);
                     item('vehicles', v.vehicles.length > 1 ? `Vehicles (${v.vehicles.length})` : 'Vehicle',
                         v.vehicles.map(x => [x.notes, x.lease ? 'lease' : '', x.loan ? `${money(x.loan)} owing` : (x.paidOff ? 'paid off' : ''), x.value ? `worth ${money(x.value)}` : '', x.creditor ? `with ${x.creditor}` : ''].filter(Boolean).join(', ')).join(' · '),
-                        shown('vehicle'), ['Replaces the vehicles in the form.', payment ? 'What’s left to pay looks like a monthly payment, so it isn’t filled in. Add the balance.' : '', missingValue ? 'Add what it’s worth.' : ''].filter(Boolean).join(' '), missingValue || payment);
+                        shown('vehicle'), ['Replaces the vehicles in the form.', payment ? 'What’s left to pay looks like a monthly payment, so it isn’t filled in. Add the balance.' : '', missingValue ? 'Add what it’s worth.' : '', ...v.vehicles.map(x => x.estimate || '')].filter(Boolean).join(' '), missingValue || payment || v.vehicles.some(x => x.estimate));
                 } else if (v && v.none) { found.fields.vehicles = []; item('vehicles', 'Vehicle', 'None', shown('vehicle'), 'Clears the vehicles in the form.'); }
                 else unread('vehicle', 'Vehicles');
             }
             let fillContrib = null;
             if (raw('savings')) {
-                const s = fill && lines('savings') ? readSavingsFields(lines('savings')) : readSavingsAnswer(raw('savings'), fill);
+                const s = fill && lines('savings') ? readSavingsFields(lines('savings'), found.fields.pay ? found.fields.pay.freq : '') : readSavingsAnswer(raw('savings'), fill);
                 if (fill) fillContrib = s.rrspContrib;
                 const any = s.tfsa || s.resp || s.rrspBalance || s.investments.length;
                 if (any) {
@@ -14271,6 +14762,8 @@ function parseInternalNotes(text) {
             return found;
         }
 
+        // v1_338: a choice as the form names it ("Employed Full-Time", not "Employed Full-time")
+        function replyOptionText(id, v) { const el = document.getElementById(id); const o = el && [...el.options].find(x => x.value === v); return o ? o.text.trim() : v; }
         function replyMoneyText(v) { return v > 0 ? fmtAmountBox(v) : ''; }
         function setReplyNotes(section, text) {
             const box = document.getElementById(`in_sectionNotes_${section}`);
@@ -14331,6 +14824,7 @@ function parseInternalNotes(text) {
                 n++;
             }
             if (on('work')) { document.getElementById('in_employmentStatus').value = f.work; n++; }
+            if (on('spouseWork')) { const el = document.getElementById('in_spouseEmploymentStatus'); if (el) el.value = f.spouseWork; n++; }
             if (on('pay')) {
                 document.getElementById('in_debtorPayFreq').value = f.pay.freq;
                 document.getElementById('in_debtorPayAmount').value = replyMoneyText(f.pay.amount);
@@ -14364,6 +14858,23 @@ function parseInternalNotes(text) {
                 }
                 if (h.rent) setReplyNotes('housing', `Rent: ${fmtOfferAmount(h.rent)} / mo (from the email)`);
                 if (h.otherProperty) setReplyNotes('housing', 'From the email: ' + h.text.replace(/\s*\n\s*/g, ' '));
+                n++;
+            }
+            if (on('otherProperty')) {
+                // v1_337: added after the home (or with "Also owns real estate they don't live in" ticked), not exempt
+                const props = f.otherProperties.map(p => ({ name: p.name, value: p.value || 0, creditor: '', mortgage: p.mortgage || 0, owners: ownershipModeIsPercent ? 100 : 1, exempt: false,
+                    securedDebts: (p.securedDebts || []).map(d => ({ name: d.name, creditor: '', amount: d.amount })) }));
+                const fresh = props.filter(p => !intakePropertyList.some(q => q.name === p.name && (q.value || 0) === p.value));
+                if (document.getElementById('in_housingType').value === 'Own') {
+                    if (!intakePropertyList.length) intakePropertyList.push({ name: 'Primary Residence', value: 0, creditor: '', mortgage: 0, owners: ownershipModeIsPercent ? 100 : 1, exempt: true, securedDebts: [] });
+                    intakePropertyList = [intakePropertyList[0]].concat(intakePropertyList.slice(1).filter(p => !isBlankProperty(p)), fresh);
+                } else {
+                    const cb = document.getElementById('in_ownsOtherProperty');
+                    if (cb) cb.checked = true;
+                    intakePropertyList = intakePropertyList.filter(p => !isBlankProperty(p)).concat(fresh);
+                    if (!intakePropertyList.length) intakePropertyList = props;
+                }
+                toggleHomePopup();
                 n++;
             }
             if (on('vehicles')) {
@@ -14436,7 +14947,7 @@ function parseInternalNotes(text) {
             try { found = readConsultReplyText(text); }
             catch (err) { msg.textContent = 'Something went wrong reading this: ' + err.message; return; }
             if (!found.items.length && !found.unread.length) {
-                msg.textContent = 'No answers found. The reply needs the questions with answers under them, or answers numbered like “1. Ontario”.';
+                msg.textContent = 'No answers found. Check the reply has their answers in it: on the lines, numbered like “1. Ontario”, or in their own words.';
                 return;
             }
             consultReplyFound = found;
@@ -14447,7 +14958,9 @@ function parseInternalNotes(text) {
         function renderImportReplyReview(found) {
             const specs = REPLY_TEMPLATES[found.template];
             const which = { fill: 'Email Consultation', current: 'Earlier 15-question email', earlier: 'First 14-question email' }[found.template];
-            document.getElementById('importReplySummary').textContent = `${which}: ${Object.keys(found.answers).length} of ${specs.length} questions answered. Untick anything you don’t want filled in.`;
+            document.getElementById('importReplySummary').textContent = found.prose
+                ? `Read from their message (no questions or numbers): ${found.items.length} thing${found.items.length === 1 ? '' : 's'} found. Check each one, and untick anything that’s wrong.`
+                : `${which}: ${Object.keys(found.answers).length} of ${specs.length} questions answered. Untick anything you don’t want filled in.`;
             document.getElementById('importReplyItems').innerHTML = found.items.map(it => `
                 <label class="reply-item">
                     <input type="checkbox" data-reply-key="${it.key}" checked>
@@ -14464,7 +14977,7 @@ function parseInternalNotes(text) {
                     `<div class="reply-unread"><b>${escapeHtml(u.label)}:</b> ${escapeHtml(u.text.replace(/\s*\n\s*/g, ' / ').slice(0, 220))}</div>`).join(''));
             }
             if (found.notAnswered.length) {
-                extra.push(`<div class="reply-unanswered">No answer for question${found.notAnswered.length > 1 ? 's' : ''} ${found.notAnswered.join(', ')}: ${found.notAnswered.map(n => escapeHtml(specs.find(s => s.n === n).q)).join(' · ')}</div>`);
+                extra.push(`<div class="reply-unanswered">${found.prose ? 'Not in their message: ' : `No answer for question${found.notAnswered.length > 1 ? 's' : ''} ${found.notAnswered.join(', ')}: `}${found.notAnswered.map(n => escapeHtml(specs.find(s => s.n === n).q)).join(' · ')}</div>`);
             }
             document.getElementById('importReplyUnread').innerHTML = extra.join('');
         }
@@ -14521,10 +15034,8 @@ function parseInternalNotes(text) {
                 const jointTag = line.match(/\s*[\[(]?\s*\bjoint\s*[\])]?\s*$/i);
                 if (jointTag) { joint = true; line = line.slice(0, jointTag.index).trim(); }
                 line = line.replace(/^(?:[•▪●◦‣*]|-(?=\s))\s*/, '');
-                const pieces = splitReplyItems(line);   // "Visa 5000, MC 3000 and CRA 8000"; "Visa, 4500" stays one
-                const segs = pieces.length > 1 && pieces.every(p => replyAmounts(p).some(a => !a.year)) ? pieces : [line];
-                segs.forEach(seg => {
-                    const r = readDebtSegment(seg);
+                // "Visa 5000, MC 3000 and CRA 8000"; "Visa, 4500" stays one; "Visa 5,000 MC 3,000" is two (v1_337)
+                readDebtLine(line).forEach(({ seg, r }) => {
                     if (r.kind === 'debt') res.debts.push(joint ? { name: r.name, amount: r.amount, joint: true } : { name: r.name, amount: r.amount });
                     else if (r.kind === 'student') res.student.push(r);
                     else if (/[a-z0-9]/i.test(seg)) res.left.push({ text: seg.trim(), why: r.why || 'no amount found' });
@@ -18063,7 +18574,7 @@ function parseInternalNotes(text) {
             heading('CLIENT');
             const debtorName = typed('in_debtorName');
             const qjNames = isQuickJoint() ? [debtorName, quickJointSpouseName()].filter(Boolean).join(' & ') + ' (joint, both in this intake)' : '';
-            lines.push([qjNames || debtorName, data.provName, val('in_priorBK') === '0' ? 'No prior bankruptcy' : 'Prior bankruptcy'].filter(Boolean).join(' · '));
+            lines.push([qjNames || debtorName, typed('in_debtorEmail'), data.provName, val('in_priorBK') === '0' ? 'No prior bankruptcy' : 'Prior bankruptcy'].filter(Boolean).join(' · '));
             const adults = parseInt(val('in_adults')) || 0, kidsU18 = parseInt(val('in_childrenUnder18')) || 0, kidsO18 = parseInt(val('in_childrenOver18')) || 0;
             const members = [count(adults, 'adult', 'adults')];
             if (kidsU18) members.push(count(kidsU18, 'child under 18', 'children under 18'));
@@ -18089,15 +18600,19 @@ function parseInternalNotes(text) {
 
             // ---- income
             heading('INCOME');
-            lines.push(`Debtor Net Income: ${mo(getVal('in_debtorInc'))}`);
+            // v1_338: the pay and how often it's paid come back with Import Notes ("(pay $2,450 bi-weekly)")
+            const FREQ_WORD = { weekly: 'weekly', biweekly: 'bi-weekly', semimonthly: 'semi-monthly', monthly: 'monthly' };
+            const paidAs = (pay, freq) => pay > 0 && freq && freq !== 'monthly' && FREQ_WORD[freq] ? ` (pay $${fmtAmountBox(pay)} ${FREQ_WORD[freq]})` : '';
+            lines.push(`Debtor Net Income: ${mo(getVal('in_debtorInc'))}${paidAs(getVal('in_debtorPayAmount'), val('in_debtorPayFreq'))}`);
             const notedSources = intakeIncomeSourcesList.filter(src => !isSpouseSource(src) && !isUntouchedIncomeSource(src));
-            notedSources.forEach(src => lines.push(`Other Income (${incomeSourceLabel(src)}): ${mo(src.amount || 0)}`));
+            notedSources.forEach(src => lines.push(`Other Income (${incomeSourceLabel(src)}): ${mo(src.amount || 0)}${paidAs(src.pay, src.freq)}`));
             if (notedSources.length) lines.push(`Total Debtor Income: ${mo(data.dInc)}`);
             if (marital === 'Married' || marital === 'Common Law') {
                 const spouseNoted = intakeIncomeSourcesList.filter(src => isSpouseSource(src) && !isUntouchedIncomeSource(src));
-                lines.push(`Spouse Net Income: ${mo(getVal('in_spouseInc'))}`);
+                lines.push(`Spouse Net Income: ${mo(getVal('in_spouseInc'))}${paidAs(getVal('in_spousePayAmount'), val('in_spousePayFreq'))}`);
+                if (document.getElementById('in_spouseNonDisclose').checked && !isQuickJoint()) lines.push('Spouse chooses not to disclose their income');
                 { const se = document.getElementById('in_spouseEmploymentStatus'); if (se && se.selectedIndex >= 0) lines.push(`Spouse Employment: ${se.options[se.selectedIndex].text.trim()}`); }
-                spouseNoted.forEach(src => lines.push(`Spouse Other Income (${incomeSourceLabel(src)}): ${mo(src.amount || 0)}`));
+                spouseNoted.forEach(src => lines.push(`Spouse Other Income (${incomeSourceLabel(src)}): ${mo(src.amount || 0)}${paidAs(src.pay, src.freq)}`));
                 if (spouseNoted.length) lines.push(`Total Spouse Income: ${mo(data.sInc)}`);
             }
             if (data.nonDisc > 0) {
@@ -18121,8 +18636,9 @@ function parseInternalNotes(text) {
                 ? intakePropertyList.filter(p => p.value > 0 || p.mortgage > 0 || (p.securedDebts && p.securedDebts.some(sd => sd.amount > 0)) || (p.name && p.name.trim() !== ''))
                 : [];
             propertiesToShow.forEach((p, i) => {
-                const parts = [`1st Mortgage ${fmtCurr(p.mortgage)}`];
-                (p.securedDebts || []).forEach(sd => { if (sd.name || sd.amount > 0) parts.push(`${sd.name || 'Secured Debt'} ${fmtCurr(sd.amount)}`); });
+                const lender = c => c && String(c).trim() ? ` (${String(c).trim()})` : '';     // v1_338: who it's with
+                const parts = [`1st Mortgage ${fmtCurr(p.mortgage)}${lender(p.creditor)}`];
+                (p.securedDebts || []).forEach(sd => { if (sd.name || sd.amount > 0) parts.push(`${sd.name || 'Secured Debt'} ${fmtCurr(sd.amount)}${lender(sd.creditor)}`); });
                 parts.push(ownershipModeIsPercent ? `${p.owners}% ownership` : `${p.owners} on title`);
                 parts.push(`Exemption ${p.exempt !== false ? 'ON' : 'OFF'}`);
                 lines.push(`• ${p.name ? p.name : `Property #${i + 1}`}: ${fmtCurr(p.value)} · ${parts.join(' · ')}`);
@@ -18134,7 +18650,7 @@ function parseInternalNotes(text) {
             heading(vehiclesToShow.length ? 'VEHICLES' : 'VEHICLES: none');
             vehiclesToShow.forEach((v, i) => {
                 const loan = v.loan > 0 || v.creditor ? `Loan ${fmtCurr(v.loan)}${v.creditor ? ` (${v.creditor})` : ''}` : 'No loan';
-                lines.push(`• ${v.notes ? v.notes : `Vehicle #${i + 1}`}: ${fmtCurr(v.value)} · ${loan} · ${count(v.owners, 'owner', 'owners')}`);
+                lines.push(`• ${v.notes ? v.notes : `Vehicle #${i + 1}`}: ${fmtCurr(v.value)} · ${loan} · ${count(v.owners, 'owner', 'owners')} · Exemption ${v.exempt ? 'ON' : 'OFF'}`);
             });
             note('in_sectionNotes_vehicles', 'Note');
 
@@ -20229,12 +20745,14 @@ This email is confidential and intended solely for the recipient named above. Fi
         // ============================================================
         let clientsSort = null;   // { col, dir }: a column header clicked; null keeps each tab's own order
         const clientsSel = new Set();
+        // v1_338: accents and apostrophe styles don't matter in a search
+        function searchFold(x) { return String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[‘’‛′`´]/g, "'").toLowerCase(); }
         function clientMatches(e, q) {
-            const words = String(q || '').toLowerCase().split(/\s+/).filter(Boolean);
+            const words = searchFold(q).split(/\s+/).filter(Boolean);
             if (!words.length) return true;
             const s = e.snapshot || {}, f = s.fields || {};
             const debts = ((s.lists && s.lists.intakeDebtsList) || []).map(d => d && d.name).filter(Boolean);
-            const hay = [e.name, e.email, f.in_debtorEmail].concat(debts).filter(Boolean).join(' ').toLowerCase();
+            const hay = searchFold([e.name, e.email, f.in_debtorEmail].concat(debts).filter(Boolean).join(' '));
             return words.every(w => hay.includes(w));
         }
         // Documents in, of the documents asked for, kept with each auto-save (older saves: the ticks alone)
@@ -22292,6 +22810,7 @@ function svLoad() {
         migrated: o.migrated || 0,
         groupOrder: o.groupOrder || 0,
         statusesRemoved: Array.isArray(o.statusesRemoved) ? o.statusesRemoved : [],
+        flowNames: o.flowNames && typeof o.flowNames === 'object' ? o.flowNames : {},   // v1_338: built-in statuses renamed in Settings
         savedAt: Number(o.savedAt) || 0
     };
     svEnsureFlowStatuses();
@@ -22319,22 +22838,33 @@ function svUnifyStatuses() {
         const canon = { PENDING: 'pending', READY: 'ready to book', BOOKED: 'booked', DEPOSIT: 'outstanding deposit', FILED: 'filed' };
         Object.keys(canon).forEach(key => { const st = keep[canon[key]]; if (st) SV_S[key] = st.name; });
         for (let i = 0; i < SV_GROUPS.length; i++) { const st = keep[svLc(SV_GROUPS[i])]; if (st) SV_GROUPS[i] = st.name; }
+        // v1_338: a built-in status renamed in Settings: the tool's own moves use the new name
+        const fn = sales.flowNames || {};
+        Object.keys(fn).forEach(key => { const st = keep[svLc(fn[key])]; if (!st || !(key in SV_S)) return; const old = SV_S[key]; SV_S[key] = st.name; const gi = SV_GROUPS.findIndex(x => svLc(x) === svLc(old)); if (gi >= 0) SV_GROUPS[gi] = st.name; });
     } catch (e) { /* the sheet's names aren't set up yet while the page loads */ }
 }
 function svEnsureStatus(name, color, first, note, after) {
     if (sales.statuses.some(s => svLc(s.name) === svLc(name)) || (sales.statusesRemoved || []).some(n => svLc(n) === svLc(name))) return;
-    const st = { name: name, color: color, numbered: name === 'Filed', note: note || '' };
+    const st = { name: name, color: color, numbered: svLc(name) === svLc(svFlowName('FILED', 'Filed')), note: note || '' };
     const at = after ? sales.statuses.findIndex(s => svLc(s.name) === svLc(after)) : -1;
     if (first) sales.statuses.unshift(st); else if (at >= 0) sales.statuses.splice(at + 1, 0, st); else sales.statuses.push(st);
 }
 function svEnsureFlowStatuses() {
     svUnifyStatuses();
-    svEnsureStatus('Pending', 'blue', true);
-    svEnsureStatus('Ready To Book', 'purple', false, '', svStatusLike('Pending'));
-    svEnsureStatus('Booked', 'yellow', false, 'For S/U appointment with trustee', svStatusLike('Ready To Book'));
-    svEnsureStatus('Outstanding Deposit', 'orange', false, 'Signed all documents, waiting for first payment');
-    svEnsureStatus('Filed', 'green');
+    // v1_338: by the names they have now (a status renamed in Settings isn't added again under its old name)
+    const P = svFlowName('PENDING', 'Pending'), R = svFlowName('READY', 'Ready To Book'), B = svFlowName('BOOKED', 'Booked'), D = svFlowName('DEPOSIT', 'Outstanding Deposit'), F = svFlowName('FILED', 'Filed');
+    svEnsureStatus(P, 'blue', true);
+    svEnsureStatus(R, 'purple', false, '', svStatusLike(P));
+    svEnsureStatus(B, 'yellow', false, 'For S/U appointment with trustee', svStatusLike(R));
+    svEnsureStatus(D, 'orange', false, 'Signed all documents, waiting for first payment');
+    svEnsureStatus(F, 'green');
     svUnifyStatuses();
+}
+// v1_338: the name the tool uses for one of its own statuses (the sheet's names are set up after the page loads)
+function svFlowName(key, dflt) {
+    try { if (SV_S[key]) return SV_S[key]; } catch (e) { /* not yet */ }
+    const fn = sales && sales.flowNames && sales.flowNames[key];
+    return fn && sales.statuses.some(x => svLc(x.name) === svLc(fn)) ? fn : dflt;
 }
 function svStatusLike(name) { const st = sales.statuses.find(x => svLc(x.name) === svLc(name)); return st ? st.name : name; }
 function svSave() {
@@ -22395,7 +22925,7 @@ function svCycleLabel(startIso, cut) {
 function svStatus(name) { return sales.statuses.find(s => s.name === name) || sales.statuses.find(s => svLc(s.name) === svLc(name)); }
 function svIsFiled(r) { const s = svStatus(r.status); return !!(s && s.numbered); }
 // The sheet's groups, top to bottom; any other status comes after them, in Sheet Settings' order, and no status last
-const SV_GROUPS = ['Filed', 'Outstanding Deposit', 'Booked', 'Ready to book', 'Pending'];
+const SV_GROUPS = ['Filed', 'Outstanding Deposit', 'Booked', 'Ready To Book', 'Pending'];
 function svGroupRank(st) {
     const i = SV_GROUPS.indexOf(st);
     if (i >= 0) return i;
@@ -23508,6 +24038,15 @@ function svSetStatus(i, f, v) {
         v = String(v).trim();
         if (!v || sales.statuses.some((x, j) => j !== i && x.name.toLowerCase() === v.toLowerCase())) { svRenderSettings(); return; }
         sales.rows.forEach(r => { if (r.status === s.name) r.status = v; });
+        // v1_338: renaming one of the statuses the tool moves files through: it keeps using it, by its new name
+        try {
+            const key = Object.keys(SV_S).find(k => svLc(SV_S[k]) === svLc(s.name));
+            if (key) {
+                sales.flowNames = Object.assign({}, sales.flowNames || {}, { [key]: v });
+                const gi = SV_GROUPS.findIndex(x => svLc(x) === svLc(s.name)); if (gi >= 0) SV_GROUPS[gi] = v;
+                SV_S[key] = v;
+            }
+        } catch (e) { /* kept as a plain rename */ }
         s.name = v;
     } else if (f === 'numbered') s.numbered = !!v;
     else s[f] = v;
@@ -23710,7 +24249,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && svTipPinne
 // ---- The status follows the file on its own:
 //   Pending (documents missing) -> Ready to book (all documents in) -> Outstanding Deposit (on the day of the meeting
 //   with the trustee) -> Filed (Payment in ticked on the tracker). A status picked by hand stops the automation for that row.
-const SV_S = { PENDING: 'Pending', READY: 'Ready to book', BOOKED: 'Booked', DEPOSIT: 'Outstanding Deposit', FILED: 'Filed' };
+const SV_S = { PENDING: 'Pending', READY: 'Ready To Book', BOOKED: 'Booked', DEPOSIT: 'Outstanding Deposit', FILED: 'Filed' };
 // before the meeting with the trustee: Pending, Ready to book, or Booked (the sign-up is logged and the meeting set)
 function svBeforeMeeting(st) { return st === SV_S.PENDING || st === SV_S.READY || st === SV_S.BOOKED; }
 const SV_ISO = /^\d{4}-\d{2}-\d{2}$/;
