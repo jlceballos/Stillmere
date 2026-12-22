@@ -2,7 +2,7 @@
 <html lang="en"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="application-version" content="v1_338">
+    <meta name="application-version" content="v1_343">
     <title>Stillmere</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMTRiOGE2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGY3NjZlIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOSIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0xMCAxNy41YTYgNiAwIDAgMSAxMiAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNy41IDE3LjVoMTciIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMS41IDIyaDkiIHN0cm9rZT0iIzk5ZjZlNCIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==">
     <style id="interFont">
@@ -504,7 +504,7 @@
         .sv-set-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 6px; }
         .sv-lab { display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 600; color: var(--text-dark); }
         .sv-lab input, .sv-set-row input[type="text"], .sv-set-row input:not([type]), .sv-add-line input, .sv-set-row select { padding: 7px 9px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: var(--input-bg); color: var(--text-dark); font: inherit; font-size: 12.5px; min-width: 0; }
-        .sv-set-h { margin: 16px 0 6px; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+        .sv-set-h { margin: 18px 0 8px; font-size: 12.5px; font-weight: 700; color: var(--text-dark); }
         .sv-set-row { display: grid; grid-template-columns: 1.3fr 96px auto 1.5fr 28px; gap: 6px; align-items: center; margin-bottom: 6px; }
         .sv-chk { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; white-space: nowrap; cursor: pointer; }
         .sv-chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -3246,8 +3246,14 @@
         #sm .ti-pill[hidden] { display: none; }
         #sm .ti-sub { display: flex; align-items: center; gap: 10px; margin: 14px 0 8px; padding-top: 12px; border-top: 1px solid var(--border-light); }
         #sm .ti-sub b, #sm .ti-sub-t { font: 700 11.5px var(--font-body) !important; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted) !important; }
-        #sm .ti-net { font: 500 12.5px var(--font-body); color: var(--text-muted); margin-left: 4px; }
-        #sm .ti-net strong { font: 700 14px var(--font-body); color: var(--text-dark); margin-left: 4px; }
+        /* v1_340: Net Income as a tag, like Household of 4 */
+        #sm .ti-net { font: 600 11.5px var(--font-body) !important; color: var(--text-muted); background: var(--surface-sunken, #f2f4f7); border-radius: 6px; padding: 2px 8px; margin-left: 4px; white-space: nowrap; letter-spacing: 0; text-transform: none; }
+        #sm .ti-net strong { font: 700 11.5px var(--font-body) !important; color: var(--text-dark); margin-left: 3px; }
+        #sm .income-src-head .income-src-fixed { flex: 0 1 auto; }
+        #sm .income-src-head .income-src-name { flex: 0 1 260px; }
+        #sm .income-src-head .ti-net { margin-left: 2px; }
+        #sm .income-src-head .btn-icon-danger { margin-left: auto; }
+        #sm .income-src-row .income-src-netbox { display: none !important; }
         #sm .ti-g3 > .form-group { flex: 1 1 0; min-width: 0; }
         #sm .ti-dup { margin-left: auto !important; margin-right: 8px !important; margin-top: 0 !important; }
         #sm .ti-ndx { margin-top: 12px !important; padding-top: 12px; border-top: 1px solid var(--border-light); }
@@ -3295,6 +3301,92 @@
         #sm .ti-ndx > div:first-child { margin-bottom: 0 !important; }
         /* 1 Settings: one heading style */
         #sm .set-card > .set-head2 { margin-bottom: 14px; }
+        /* v1_339: five boxes in the investments row (RRSP Balance added) */
+        #sm .inv-fixed-grid { flex-wrap: nowrap !important; gap: 10px; }
+        #sm .inv-fixed-grid > .form-group { flex: 1 1 0 !important; margin-right: 0 !important; min-width: 0; }
+        #sm .rrsp-bal-hint { margin-top: 6px; }
+        #sm .no-investment .rrsp-bal-hint { display: none; }
+        /* v1_341: the income table: the pay rows and the other income lines share one set of columns */
+        #sm .inc-grid, #sm .inc-row, #sm .inc-head { display: grid !important; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) 84px 24px; column-gap: 10px; }
+        #sm .inc-grid { align-items: end; }
+        #sm .inc-grid > * { margin: 0 !important; min-width: 0 !important; width: auto !important; flex: none !important; }
+        #sm .inc-mo-cell label { display: block; text-align: right; }
+        #sm .inc-mo { display: flex; align-items: center; justify-content: flex-end; height: var(--inc-h, 38px); font: 700 13px var(--font-body); color: var(--text-dark); white-space: nowrap; }
+        #sm .inc-mo small { font: 500 11.5px var(--font-body); color: var(--text-muted); margin-left: 1px; }
+        #sm .income-src-list { gap: 6px !important; margin: 12px 0 10px !important; }
+        #sm .inc-head { font: 500 12px var(--font-body); color: var(--text-muted); margin-bottom: 0; }
+        #sm .inc-head span:nth-child(4) { text-align: right; }
+        #sm .inc-row { align-items: center; border-top: 0 !important; padding-top: 0 !important; }
+        #sm .inc-row > * { min-width: 0; margin: 0 !important; }
+        #sm .inc-row .income-src-fixed { font: 700 13px var(--font-body); color: var(--text-dark); padding-left: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
+        #sm .inc-row .income-src-name { width: 100%; }
+        #sm .inc-row .btn-icon-danger { justify-self: end; }
+        #sm #incomeSourcesTotal, #sm #spouseIncomeSourcesTotal { display: none !important; }
+        /* a narrower intake (laptop screens): the name or Employment on a line of its own, the rest in line below */
+        #sm #section-income { container-type: inline-size; }
+        @container (max-width: 540px) {
+            #sm .inc-grid, #sm .inc-row, #sm .inc-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 76px 22px; row-gap: 6px; }
+            #sm .inc-grid > :first-child, #sm .inc-row > :first-child, #sm .inc-head > :first-child { grid-column: 1 / -1; }
+        }
+        /* v1_342: the Load window's status tags sit after the name, like its older chips did */
+        #savedIntakesList .load-row .st-tag { margin-left: 8px; vertical-align: 1px; }
+        /* the App Filled count on the Load / Clients tabs: purple, like the App Filled tag */
+        #sm .load-tabs b.is-app { background: #f5f3ff !important; color: #6d28d9 !important; }
+        #sm.dark-mode .load-tabs b.is-app { background: rgba(139, 92, 246, .14) !important; color: #c4b5fd !important; }
+        /* Clients: the search, the count and Export on one line (the Load window keeps its full-width search) */
+        .load-search-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+        .load-search-row > input { flex: 1 1 auto; min-width: 0; margin: 0 !important; }
+        #clientsTools:empty { display: none; }
+        #clientsTools { display: flex; align-items: center; gap: 8px; margin-left: auto; flex: 0 0 auto; min-height: 34px; }
+        #clientsTools.is-sel { background: var(--light-teal); border: 1px solid #99f6e4; border-radius: 9px; padding: 3px 4px 3px 10px; color: var(--dark-teal); font-size: 12.5px; }
+        #sm.dark-mode #clientsTools.is-sel { border-color: #115e59; }
+        #sm #clientsView .load-search-row > input { flex: 0 1 340px; }
+        #sm #clientsTools .btn { min-height: 26px !important; height: 26px; padding: 0 10px !important; font-size: 12px !important; line-height: 24px !important; border-radius: 7px !important; }
+        #sm #clientsTools .btn.ct-del { color: var(--alert-red, #b42318) !important; border-color: #fda29b !important; }
+        /* Clear All Clients: a small button, like Export */
+        #sm #clearAllSavedIntakesBtn#clearAllSavedIntakesBtn { min-height: 26px !important; height: 28px; padding: 0 10px !important; font-size: 12px !important; line-height: 26px !important; border-radius: 7px !important; }
+        /* "Try Another Offer": the box's name, in front of it */
+        #sm .try-offer .try-offer-name { font: 600 13px var(--font-body) !important; color: var(--text-dark) !important; white-space: nowrap; margin: 0; }
+        #sm .try-offer-result:empty { display: none; }
+        /* the Sales Sheet's filters (and its side panel's dropdowns): the same arrow as every other dropdown */
+        #sm select.sv-ctl:not([multiple]) { -webkit-appearance: none; appearance: none; padding-right: 34px !important; background-repeat: no-repeat !important; background-position: right 10px center !important; background-size: 16px !important;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23667085' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 7.5l5 5 5-5'/%3E%3C/svg%3E") !important; }
+        /* Settings: the pages that save as you go say so where a Done button was; Save on the right, under a line */
+        .set-saved-note { display: none; }
+        #sm #settingsHost .modal-footer .set-done { display: none !important; }
+        #sm #settingsHost .modal-footer .set-saved-note { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font: 500 12.5px var(--font-body); color: var(--text-muted); white-space: nowrap; }
+        #sm #settingsHost .set-saved-note svg { width: 14px; height: 14px; stroke: var(--teal-text, #0f766e); fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+        #sm #settingsHost .set-actions { display: flex; justify-content: flex-end; gap: 8px; border-top: 1px solid var(--ui-line, var(--border-light)); margin: 20px -22px 0; padding: 16px 22px 0; }
+        #sm #settingsHost .ew-foot { border-top: 1px solid var(--ui-line, var(--border-light)); padding-top: 14px; }
+        #sm #settingsHost .set-card > .ew-foot { margin-left: -22px; margin-right: -22px; padding-left: 22px; padding-right: 22px; }
+        #sm :is(.settings-view, .modal-panel, .sidebar-container, .calc-container) input[type="radio"] { accent-color: var(--ui-primary); }
+        /* the investment labels on a narrow intake: they wrap inside their own column instead of running into the next one */
+        #sm .inv-fixed-grid { align-items: flex-end; }
+        #sm .inv-fixed-grid > .form-group { min-width: 0 !important; }
+        #sm .inv-fixed-grid > .form-group > label { white-space: normal !important; overflow-wrap: anywhere; line-height: 1.3; }
+        /* v1_343: Non-Discretionary Expense rows in the income columns (Type | Type | Average Pay | Monthly | bin) */
+        #sm .nd-row { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) 84px 24px; column-gap: 10px; }
+        #sm .nd-row > select { grid-column: 1 / 3; }
+        #sm .nd-row > .currency-input-wrap { grid-column: 3; }
+        #sm .nd-row > .nd-del { grid-column: 5; justify-self: end; }
+        @container (max-width: 540px) {
+            #sm .nd-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 76px 22px; }
+            #sm .nd-row > select { grid-column: 1; }
+            #sm .nd-row > .currency-input-wrap { grid-column: 2; }
+            #sm .nd-row > .nd-del { grid-column: 4; }
+        }
+        /* the income notes pencils on their own Debtor and Spouse lines */
+        #sm #section-income .ti-sub > .notes-toggle-chip { margin-left: auto; }
+        #sm #quickJointBox > .notes-toggle-chip { flex: 0 0 auto; }
+        #sm .ti-dup:last-child { margin-right: 0 !important; }   /* Duplicate as Spouse: now the last thing on its line */
+        /* the headings inside the results tabs: the small style of the Assets tab's Total Asset Value Summary */
+        #sm .calc-container > .excel-card.tabs-joined:not(.tj-no-head) > .excel-card-header,
+        #sm .calc-container > .excel-card.tabs-joined-2 > .excel-card-header { background: none !important; border-bottom: 0 !important; padding: 16px 18px 0 !important; min-height: 0 !important; }
+        #sm .calc-container > .excel-card:is(.tabs-joined:not(.tj-no-head), .tabs-joined-2) > .excel-card-header > span:first-child { font: 700 11.5px var(--font-body) !important; color: var(--text-dark) !important; letter-spacing: 0 !important; text-transform: none !important; }
+        #sm .calc-container > .excel-card:is(.tabs-joined:not(.tj-no-head), .tabs-joined-2) > .excel-card-body { padding-top: 8px !important; }
+        #sm .calc-container > .excel-card.tabs-joined-2 > .excel-card-header { border-top: 1px solid var(--border-light) !important; margin: 0 18px; padding: 14px 0 0 !important; }
+        /* Income Calc: "Income For" and its small switch */
+        #sm #icForRow .ic-for-label { font: 600 13px var(--font-body); color: var(--text-dark); }
     </style>
 </head>
 <body class="single-filer" id="sm">
@@ -3671,6 +3763,7 @@
                          emails and Copy Notes use it in place of the estimate until the box is emptied. Net of Fees puts
                          in what pays the creditors in full after fees, and keeps it up to date with the debts. -->
                     <div class="try-offer">
+                        <label class="try-offer-name" for="cpTryOffer">Try Another Offer</label>
                         <div class="currency-input-wrap try-offer-input">
                             <span class="currency-prefix">$</span>
                             <input type="text" id="cpTryOffer" inputmode="decimal" autocomplete="off" aria-label="Try another offer: monthly payment over 60 months" oninput="tryOfferTyped(this)">
@@ -3850,10 +3943,9 @@
                         <button type="button" class="intake-tab-btn" id="tabBtn_incomecalc" onclick="switchIntakeTab('incomecalc')">Income Calc</button>
                         <button type="button" class="intake-tab-btn" id="tabBtn_cheatsheet" onclick="switchIntakeTab('cheatsheet')">General Info</button>
                     </div>
-                    <div class="intake-progress" id="intakeProgress"><span id="intakeProgressText"><b>0 of 8</b> sections done</span><div class="intake-progress-track" role="progressbar" aria-label="Intake sections done (Self-Pay not counted)" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><i id="intakeProgressBar"></i></div></div>
+                    <div class="intake-progress" id="intakeProgress"><span id="intakeProgressText"><b>0 of 7</b> sections done</span><div class="intake-progress-track" role="progressbar" aria-label="Intake sections done (Self-Pay not counted)" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><i id="intakeProgressBar"></i></div></div>
                     <div class="quick-nav-row" id="intakeNavRow">
                         <button type="button" class="nav-chip" data-section="section-debtor" onclick="jumpToSection('section-debtor')">Debtor</button>
-                        <button type="button" class="nav-chip" data-section="section-province" onclick="jumpToSection('section-province')">Province</button>
                         <button type="button" class="nav-chip" data-section="section-debts" onclick="jumpToSection('section-debts')">Debts</button>
                         <button type="button" class="nav-chip" data-section="section-income" onclick="jumpToSection('section-income')">Income</button>
                         <button type="button" class="nav-chip" data-section="section-housing" onclick="jumpToSection('section-housing')">Housing</button>
@@ -4379,11 +4471,11 @@ TD Mastercard 1200"></textarea>
                                 <label class="no-asset-toggle" title="Tick when the client has no vehicle">
                                     <input type="checkbox" id="in_noVehicle" onchange="setNoVehicle(this)"> No Vehicle
                                 </label>
+                                <button type="button" class="btn btn-add" id="toggleNegEquityBtn" onclick="toggleNegativeEquityColumn()" title="Show/Hide Negative Equity column" style="font-size: 10.5px; padding: 4px 9px;">Show Negative Equity</button>
                                 <label class="notes-toggle-chip" title="Notes">
                                     <input type="checkbox" id="chkAddNotes_vehicles" onchange="toggleSectionNotesCheckbox('vehicles', this, true)">
                                     Notes
                                 </label>
-                                <button type="button" class="btn btn-add" id="toggleNegEquityBtn" onclick="toggleNegativeEquityColumn()" title="Show/Hide Negative Equity column" style="font-size: 10.5px; padding: 4px 9px;">Show Negative Equity</button>
                             </div>
                         </div>
 
@@ -4410,7 +4502,7 @@ TD Mastercard 1200"></textarea>
                                 <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke-linecap="round" stroke-linejoin="round"></path></svg>
                                 Vehicle
                             </button>
-                            <button class="btn btn-add" id="addNegEquityToDebtBtn" onclick="addNegativeEquityToDebts()" style="display:none; font-size: 10.5px; padding: 4px 9px;" title="Add Negative Equity to Unsecured Debts">+ NE</button>
+                            <button class="btn btn-add" id="addNegEquityToDebtBtn" onclick="addNegativeEquityToDebts()" style="display:none; font-size: 10.5px; padding: 4px 9px;" title="Add Negative Equity to Unsecured Debts"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke-linecap="round" stroke-linejoin="round"></path></svg>Negative Equity to Debts</button>
                         </div>
                         
                         <!-- Lowest portion: Notes checkbox -->
@@ -4444,6 +4536,13 @@ TD Mastercard 1200"></textarea>
                                 </div>
                             </div>
                             <div class="form-group">
+                                <label title="What's in the RRSP now. For the notes only: it isn't counted, since only the last 12 months' contributions are realizable.">RRSP Balance</label>
+                                <div class="currency-input-wrap">
+                                    <span class="currency-prefix">$</span>
+                                    <input type="text" id="in_rrspBalance" value="" placeholder="0" oninput="formatInput(this); syncIntakeToCalc()">
+                                </div>
+                            </div>
+                            <div class="form-group">
                                 <label>TFSA</label>
                                 <div class="currency-input-wrap">
                                     <span class="currency-prefix">$</span>
@@ -4466,6 +4565,7 @@ TD Mastercard 1200"></textarea>
                             </div>
                         </div>
                         
+                        <div class="field-hint rrsp-bal-hint">RRSP Balance is for the notes only. Only the last 12 months&rsquo; contributions count.</div>
                         <!-- Custom Investments Container -->
                         <div id="intakeInvestmentsContainer" class="form-grid-2" style="margin-top: 12px;"></div>
                         <div class="inv-add-row">
@@ -4585,12 +4685,12 @@ TD Mastercard 1200"></textarea>
                          and Filing Type) so a quick lookup mid-call doesn't
                          require scrolling past everything else first. -->
                     <div id="intakeTabPanel_incomecalc" style="display:none;">
-                        <div id="icForRow" style="display:none; align-items:center; gap:10px; margin-bottom:10px;">
-                            <span class="income-rate-label" style="margin:0;">Income for</span>
-                            <div class="income-rate-tabs" role="tablist" aria-label="Whose income" style="margin:0;">
-                                <button type="button" class="income-rate-tab active" id="icForDebtor" role="tab" onclick="setIncomeCalcFor('debtor')">Debtor</button>
-                                <button type="button" class="income-rate-tab" id="icForSpouse" role="tab" onclick="setIncomeCalcFor('spouse')">Spouse</button>
-                            </div>
+                        <div id="icForRow" style="display:none; align-items:center; gap:10px; margin-bottom:12px;">
+                            <span class="ic-for-label">Income For</span>
+                            <span class="seg-switch" role="group" aria-label="Whose income">
+                                <button type="button" class="active" id="icForDebtor" aria-pressed="true" onclick="setIncomeCalcFor('debtor')">Debtor</button>
+                                <button type="button" id="icForSpouse" aria-pressed="false" onclick="setIncomeCalcFor('spouse')">Spouse</button>
+                            </span>
                         </div>
                         <div class="income-rate-tabs income-mode-tabs" role="tablist" aria-label="Type of income">
                             <button type="button" class="income-rate-tab active" id="icModePay" role="tab" onclick="setIncomeCalcMode('pay')">Paycheque</button>
@@ -5129,7 +5229,7 @@ TD Mastercard 1200"></textarea>
             </div>
             <div class="modal-body" id="svSettingsBody"></div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-green" onclick="svCloseSettings()">Done</button>
+                <button type="button" class="btn btn-green set-done" onclick="svCloseSettings()">Done</button><span class="set-saved-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Saved as you go</span>
             </div>
         </div>
     </div>
@@ -5185,7 +5285,7 @@ TD Mastercard 1200"></textarea>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-outline" onclick="resetShortcuts()" style="margin-right: auto;">Reset to Defaults</button>
-                <button type="button" class="btn btn-green" onclick="closeShortcutsModal()">Done</button>
+                <button type="button" class="btn btn-green set-done" onclick="closeShortcutsModal()">Done</button><span class="set-saved-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Saved as you go</span>
             </div>
         </div>
     </div>
@@ -5668,7 +5768,7 @@ TD Mastercard 1200"></textarea>
                 <div class="creditor-manage-list" id="creditorsModalList"></div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-outline" onclick="closeCreditorsModal()">Done</button>
+                <button type="button" class="btn btn-outline set-done" onclick="closeCreditorsModal()">Done</button><span class="set-saved-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Saved as you go</span>
             </div>
         </div>
     </div>
@@ -5739,7 +5839,7 @@ TD Mastercard 1200"></textarea>
                 </div>
                 <div id="savedIntakesPurgeNote" class="field-hint" style="display:none; margin-bottom: 12px; color: var(--text-dark);"></div>
                 <div class="income-rate-tabs load-tabs" role="tablist" aria-label="Which clients"><button type="button" class="income-rate-tab active" role="tab" aria-selected="true" data-tab="all" onclick="setLoadTab('all')">All<b id="loadTabAll"></b></button><button type="button" class="income-rate-tab" role="tab" aria-selected="false" data-tab="follow" onclick="setLoadTab('follow')" title="Quoted (Quote CP, Quote BK or Summary) before today, with no app filled or sign-up yet: the longest waiting first">To Follow Up<b id="loadTabFollow"></b></button><button type="button" class="income-rate-tab" role="tab" aria-selected="false" data-tab="app" onclick="setLoadTab('app')" title="App Filled clicked, and the sign-up not booked yet: the longest waiting first">App Filled<b id="loadTabApp"></b></button><button type="button" class="income-rate-tab" role="tab" aria-selected="false" data-tab="signed" onclick="setLoadTab('signed')">Booked<b id="loadTabSigned"></b></button></div>
-                <input type="text" id="savedIntakesSearchInput" placeholder="Search name, email or creditor" oninput="renderSavedIntakesList(this.value)" style="margin-bottom: 12px;" value="">
+                <div class="load-search-row"><input type="text" id="savedIntakesSearchInput" placeholder="Search name, email or creditor" oninput="renderSavedIntakesList(this.value)" value=""><div id="clientsTools" role="toolbar" aria-label="Clients"></div></div>
                 <div id="savedIntakesList"><div class="field-hint">No saved intakes yet. Intakes are saved automatically once a Debtor's Name and Email are both entered.</div></div>
                 <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:12px; padding-top:12px; border-top:1px solid var(--border-light);">
                     <span id="savedIntakesRetentionNote" style="font-size:11px; line-height:1.45; color:var(--text-muted);"></span>
@@ -8123,7 +8223,7 @@ TD Mastercard 1200"></textarea>
             const fromDay = (() => { const d = new Date(f.salesFrom + 'T12:00:00'); return d.getDate() + ' ' + d.toLocaleDateString('en-CA', { month: 'short' }); })();
             const pipe = f.salesPipe
                 ? ''
-                : `<label class="set-opt"><input type="checkbox" id="stAuto"${f.auto ? ' checked' : ''}> Add sign-ups I log to the pipeline<small>Until ${escapeHtml(fromDay)}. From then on the pipeline comes from the Sales Sheet.</small></label>
+                : `<label class="set-opt"><input type="checkbox" id="stAuto"${f.auto ? ' checked' : ''}> Add Sign-Ups I Log to the Pipeline<small>Until ${escapeHtml(fromDay)}. From then on the pipeline comes from the Sales Sheet.</small></label>
                    <fieldset class="set-field" style="margin-left:24px;"><legend>Add Each One To</legend>${[['su', 'Booked'], ['pay', 'Outstanding Deposit'], ['both', 'Both']].map(([v, l]) => `<label class="set-opt"><input type="radio" name="stAutoTo" value="${v}"${f.autoTo === v ? ' checked' : ''}> ${l}</label>`).join('')}</fieldset>`;
             host.innerHTML = `<div class="set-card"><h3 class="set-h">Tracker</h3>
                 <label class="set-field"><span>Monthly Target for ${escapeHtml(f.period)}</span><input type="number" min="0" step="1" id="stTarget" value="${f.target != null ? f.target : ''}"><small>Sign-ups you need in this period. Later periods keep this number until you change it.</small></label>
@@ -8484,7 +8584,9 @@ TD Mastercard 1200"></textarea>
             const recent = all.slice().sort((a, b) => new Date(b.e.savedAt) - new Date(a.e.savedAt)).slice(0, 6);
             const rows = recent.map(x => {
                 const f = fld(x), mail = x.e.email || f.in_debtorEmail || '';
-                const what = f.in_quotedWhat ? escapeHtml(f.in_quotedWhat) : '<span class="hm-mut">Not quoted yet</span>';
+                // v1_342: the quote as the Clients page reads it (the sign-up, or else the quote), in the same two lines
+                const q = clientQuoteParts(f);
+                const what = q.main ? '<div class="ct-min"><span>' + escapeHtml(q.main) + '</span>' + (q.sub ? '<span class="ct-sub">' + escapeHtml(q.sub) + '</span>' : '') + '</div>' : '<span class="hm-mut">Not quoted yet</span>';
                 return '<tr onclick="openSavedClient(\'' + x.e.id + '\')" title="Open ' + escapeHtml(x.e.name) + '">'
                     + '<td><div class="hm-who"><span class="hm-av">' + escapeHtml(clientInitials(x.e.name) || '?') + '</span><span><b>' + escapeHtml(x.e.name) + '</b>' + (mail ? '<small>' + escapeHtml(mail) + '</small>' : '') + '</span></div></td>'
                     + '<td>' + statusTagHtml(x.st) + '</td><td>' + what + '</td><td class="hm-mut">' + escapeHtml(savedAtText(new Date(x.e.savedAt))) + '</td></tr>';
@@ -8820,7 +8922,8 @@ TD Mastercard 1200"></textarea>
         function renderShortcutRows() {
             const body = document.getElementById('shortcutRows');
             if (!body) return;
-            body.innerHTML = SHORTCUT_ACTIONS.map(a => {
+            const order = a => (a.def && a.def.code) || 'zz';
+            body.innerHTML = SHORTCUT_ACTIONS.slice().sort((x, y) => order(x) < order(y) ? -1 : order(x) > order(y) ? 1 : 0).map(a => {
                 const c = getShortcut(a.id), editing = shortcutEditing === a.id;
                 const keys = editing ? '<span class="sc-listen">Press the new keys…</span>' : (c ? shortcutParts(c).map(k => '<kbd>' + k + '</kbd>').join(' + ') : '<span class="sc-off">Off</span>');
                 const btn = editing
@@ -9095,6 +9198,7 @@ function parseInternalNotes(text) {
             if (m = line.match(/12-Mo Contrib:?\s*\$?([\d,]+(?:\.\d+)?)/)) {
                 result.rrspContrib = parseFloat(m[1].replace(/,/g,'')) || 0;
             }
+            else if (m = line.match(/^[•\-]\s*RRSP Balance\s*:\s*\$?([\d,]+(?:\.\d+)?)/)) result.rrspBalance = parseFloat(m[1].replace(/,/g, '')) || 0;
             else if (m = line.match(/^[•\-]\s*TFSA(?: Value)?\s*:\s*\$?([\d,]+(?:\.\d+)?)/)) result.tfsaVal = parseFloat(m[1].replace(/,/g,'')) || 0;
             else if (m = line.match(/^[•\-]\s*RESP(?: Value)?\s*:\s*\$?([\d,]+(?:\.\d+)?)/)) result.respVal = parseFloat(m[1].replace(/,/g,'')) || 0;
             else if (m = line.match(/^[•\-]\s*Other Assets\s*:\s*\$?([\d,]+(?:\.\d+)?)/)) result.otherVal = parseFloat(m[1].replace(/,/g,'')) || 0;
@@ -9244,6 +9348,7 @@ function parseInternalNotes(text) {
             }
 
             if (parsed.rrspContrib !== null) document.getElementById('in_rrspContrib').value = fmtAmountBox(parsed.rrspContrib);
+            if (parsed.rrspBalance) document.getElementById('in_rrspBalance').value = fmtAmountBox(parsed.rrspBalance);
             if (parsed.tfsaVal !== null) document.getElementById('in_tfsaVal').value = fmtAmountBox(parsed.tfsaVal);
             if (parsed.respVal !== null) document.getElementById('in_respVal').value = fmtAmountBox(parsed.respVal);
             if (parsed.otherVal !== null) document.getElementById('in_otherVal').value = fmtAmountBox(parsed.otherVal);
@@ -9569,6 +9674,7 @@ function parseInternalNotes(text) {
                     sub = `Quoted ${st.f.in_quotedWhat ? escapeHtml(st.f.in_quotedWhat) + ' ' : ''}${daysAgoText(st.on)}${fu && fu >= st.on ? ' &middot; followed up ' + daysAgoText(fu) : ''} &middot; no sign-up yet`;
                     more = `<button type="button" class="btn btn-add load-followup-btn" onclick="followUpEmail('${entry.id}')" title="Copies a short follow-up email and opens a new email addressed to ${escapeHtml(entry.name)} &mdash; just paste">Follow-Up Email</button>`;
                 }
+                chip = statusTagHtml(st);   // v1_342: the same tags as Home, Clients and the top bar
                 return `<div class="load-row" title="Open ${escapeHtml(entry.name)}" onclick="if (!event.target.closest('button')) loadSavedIntake('${entry.id}')" style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 8px; margin:0 -8px; border-bottom:1px solid var(--border-light);">
                     <div style="min-width:0;">
                         <div style="font-weight:700; font-size:12.5px; color:var(--text-dark); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(entry.name)}${chip}</div>
@@ -10143,6 +10249,7 @@ function parseInternalNotes(text) {
             document.getElementById('in_ctbVal').value = '';
 
             document.getElementById('in_rrspContrib').value = '';
+            { const rb = document.getElementById('in_rrspBalance'); if (rb) rb.value = ''; }
             document.getElementById('in_tfsaVal').value = '';
             document.getElementById('in_respVal').value = '';
             document.getElementById('in_otherVal').value = '';
@@ -10307,6 +10414,7 @@ function parseInternalNotes(text) {
             document.getElementById('in_sectionNotes_debts').value = '';
 
             document.getElementById('in_rrspContrib').value = '';
+            { const rb = document.getElementById('in_rrspBalance'); if (rb) rb.value = ''; }
             document.getElementById('in_tfsaVal').value = '';
             document.getElementById('in_respVal').value = '';
             document.getElementById('in_otherVal').value = '';
@@ -10361,7 +10469,7 @@ function parseInternalNotes(text) {
 
         function localDateStr(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
         // Every intake field's value on a fresh start (taken from a blank file), for saving a file with a blank form
-        const INTAKE_FIELD_DEFAULTS = {"in_div1Auto": "", "in_signupTrustee": "", "in_signupLead": "", "in_ownsOtherProperty": false, "chkAddNotes_reasonForInsolvency": false, "in_debtorName": "", "in_debtorEmail": "", "in_provinceSelect": "ON", "in_reasonForInsolvency": "", "chkAddNotes_debts": false, "bulkDebtsInput": "", "in_studentLoanAmount": "", "in_studentLoanLastStudy": "", "in_studentLoanAssumeUnder7": false, "in_sectionNotes_debts": "", "chkAddNotes_debtorIncome": false, "in_adults": "1", "in_childrenUnder18": "0", "in_childrenOver18": "0", "in_employmentStatus": "Employed Full-time", "in_spouseEmploymentStatus": "Employed Full-time", "in_debtorPayFreq": "biweekly", "in_debtorPayAmount": "", "in_debtorInc": "", "in_nonDiscExpType": "", "in_nonDiscExp": "", "in_nonDiscMore": "", "in_sectionNotes_debtorIncome": "", "in_maritalStatus": "Single", "in_spousePayFreq": "biweekly", "in_spousePayAmount": "", "in_spouseInc": "", "in_spouseNonDisclose": false, "chkAddNotes_spouseIncome": false, "in_sectionNotes_spouseIncome": "", "in_ctbVal": "", "chkAddNotes_housing": false, "in_housingType": "Rent", "in_sectionNotes_housing": "", "chkAddNotes_vehicles": false, "in_sectionNotes_vehicles": "", "chkAddNotes_investments": false, "in_rrspContrib": "", "in_tfsaVal": "", "in_respVal": "", "in_otherVal": "", "in_sectionNotes_investments": "", "chkAddNotes_bankruptcy": false, "in_priorBK": "0", "in_filingTypeSelect": "div2", "in_sectionNotes_bankruptcy": "", "in_payoffRate": "", "in_payoffMonthly": "", "ic_ps_method": "stubs", "ic_ps_freq_manual": "", "ic_ps_freq": "biweekly", "ic_ytd_net": "", "ic_ytd_date": "", "ic_ytd_started": false, "ic_ytd_start": "", "ic_se_revenue": "", "ic_se_expenses": "", "ic_se_per": "annual", "ic_gross": "", "ic_per": "annual", "ic_prov": "ON", "ic_se_nocpp": true, "ic_hours": "", "ic_days": "", "hiddenNotesText": "PROPOSAL: $7,500 ($125/mo for 60 months)\nBANKRUPTCY: $2,250 ($250/mo for 9 months)\nRealizable Assets: $0\n⠀\nCLIENT\nOntario · No prior bankruptcy\nSingle · Household of 1 (1 adult) · Employed Full-time\n⠀\nDEBTS: none\n⠀\nINCOME\nDebtor Net Income: $0/mo\n⠀\nHOME: Renting\n⠀\nVEHICLES: none\n⠀\nINVESTMENTS: none", "in_quickJoint": false, "in_quickJointSpouseName": "", "in_noVehicle": false, "in_signupLogged": "", "in_paymentIn": "", "in_signupWhat": "", "in_appLogged": "", "in_signupMeet": "", "in_signupPay": "", "in_signupNext": "", "in_quotedOn": "", "in_quotedWhat": "", "in_followUpOn": "", "in_docsIn": "", "in_noInvestment": false};
+        const INTAKE_FIELD_DEFAULTS = {"in_div1Auto": "", "in_signupTrustee": "", "in_signupLead": "", "in_ownsOtherProperty": false, "chkAddNotes_reasonForInsolvency": false, "in_debtorName": "", "in_debtorEmail": "", "in_provinceSelect": "ON", "in_reasonForInsolvency": "", "chkAddNotes_debts": false, "bulkDebtsInput": "", "in_studentLoanAmount": "", "in_studentLoanLastStudy": "", "in_studentLoanAssumeUnder7": false, "in_sectionNotes_debts": "", "chkAddNotes_debtorIncome": false, "in_adults": "1", "in_childrenUnder18": "0", "in_childrenOver18": "0", "in_employmentStatus": "Employed Full-time", "in_spouseEmploymentStatus": "Employed Full-time", "in_debtorPayFreq": "biweekly", "in_debtorPayAmount": "", "in_debtorInc": "", "in_nonDiscExpType": "", "in_nonDiscExp": "", "in_nonDiscMore": "", "in_sectionNotes_debtorIncome": "", "in_maritalStatus": "Single", "in_spousePayFreq": "biweekly", "in_spousePayAmount": "", "in_spouseInc": "", "in_spouseNonDisclose": false, "chkAddNotes_spouseIncome": false, "in_sectionNotes_spouseIncome": "", "in_ctbVal": "", "chkAddNotes_housing": false, "in_housingType": "Rent", "in_sectionNotes_housing": "", "chkAddNotes_vehicles": false, "in_sectionNotes_vehicles": "", "chkAddNotes_investments": false, "in_rrspContrib": "", "in_rrspBalance": "", "in_tfsaVal": "", "in_respVal": "", "in_otherVal": "", "in_sectionNotes_investments": "", "chkAddNotes_bankruptcy": false, "in_priorBK": "0", "in_filingTypeSelect": "div2", "in_sectionNotes_bankruptcy": "", "in_payoffRate": "", "in_payoffMonthly": "", "ic_ps_method": "stubs", "ic_ps_freq_manual": "", "ic_ps_freq": "biweekly", "ic_ytd_net": "", "ic_ytd_date": "", "ic_ytd_started": false, "ic_ytd_start": "", "ic_se_revenue": "", "ic_se_expenses": "", "ic_se_per": "annual", "ic_gross": "", "ic_per": "annual", "ic_prov": "ON", "ic_se_nocpp": true, "ic_hours": "", "ic_days": "", "hiddenNotesText": "PROPOSAL: $7,500 ($125/mo for 60 months)\nBANKRUPTCY: $2,250 ($250/mo for 9 months)\nRealizable Assets: $0\n⠀\nCLIENT\nOntario · No prior bankruptcy\nSingle · Household of 1 (1 adult) · Employed Full-time\n⠀\nDEBTS: none\n⠀\nINCOME\nDebtor Net Income: $0/mo\n⠀\nHOME: Renting\n⠀\nVEHICLES: none\n⠀\nINVESTMENTS: none", "in_quickJoint": false, "in_quickJointSpouseName": "", "in_noVehicle": false, "in_signupLogged": "", "in_paymentIn": "", "in_signupWhat": "", "in_appLogged": "", "in_signupMeet": "", "in_signupPay": "", "in_signupNext": "", "in_quotedOn": "", "in_quotedWhat": "", "in_followUpOn": "", "in_docsIn": "", "in_noInvestment": false};
         function blankIntakeInHtml(html) {
             const doc = new DOMParser().parseFromString(html, 'text/html');
             Object.keys(INTAKE_FIELD_DEFAULTS).forEach(id => {
@@ -12559,8 +12667,9 @@ function parseInternalNotes(text) {
             if (!row) return;
             row.style.display = isMarriedForJoint() ? 'flex' : 'none';
             const who = incomeCalcWho();
-            document.getElementById('icForDebtor').classList.toggle('active', who === 'debtor');
-            document.getElementById('icForSpouse').classList.toggle('active', who === 'spouse');
+            const dB = document.getElementById('icForDebtor'), sB = document.getElementById('icForSpouse');
+            dB.classList.toggle('active', who === 'debtor'); dB.setAttribute('aria-pressed', String(who === 'debtor'));
+            sB.classList.toggle('active', who === 'spouse'); sB.setAttribute('aria-pressed', String(who === 'spouse'));
         }
 
         // Where the Self-employed tab sends its figure: Debtor Net Income when the
@@ -14166,7 +14275,7 @@ function parseInternalNotes(text) {
                 }
                 if (BAL.test(it) && !CONTRIB.test(it) && !replyFrequency(it)) {
                     r.balance += a.value;
-                    notes.push(`${fmtCurr(a.value)} looks like what’s in the RRSP, not what they put in, so it goes in the investment notes.`);
+                    notes.push(`${fmtCurr(a.value)} looks like what’s in the RRSP, not what they put in, so it goes in RRSP Balance.`);
                     return;
                 }
                 if (r.contrib) { r.extras.push(it); return; }        // only the first amount counts
@@ -14724,7 +14833,7 @@ function parseInternalNotes(text) {
                     if (s.tfsa) parts.push(`TFSA ${money(s.tfsa)}`);
                     if (s.resp) parts.push(`RESP ${money(s.resp)}`);
                     s.investments.forEach(i => parts.push(`${i.name} ${money(i.value)}${i.includeInCalc ? '' : ' (not counted)'}`));
-                    if (s.rrspBalance) parts.push(`RRSP balance ${money(s.rrspBalance)} (put in the investment notes; only the last 12 months’ contributions count)`);
+                    if (s.rrspBalance) parts.push(`RRSP balance ${money(s.rrspBalance)} (goes in RRSP Balance, not counted)`);
                     item('savings', 'Savings & investments', parts.join(' · '), shown('savings'), s.notes.join(' '));
                 } else if (fill ? (fillContrib === null && s.unclear) : (!REPLY_NONE_RE.test(raw('savings')) && !/^\s*(no|none|nope|n\/?a|nothing)\b/i.test(raw('savings')))) unread('savings', 'Savings & investments');
                 if (fillContrib !== null) {
@@ -14888,7 +14997,7 @@ function parseInternalNotes(text) {
                 if (s.tfsa) document.getElementById('in_tfsaVal').value = replyMoneyText(s.tfsa);
                 if (s.resp) document.getElementById('in_respVal').value = replyMoneyText(s.resp);
                 if (s.investments.length) intakeInvestmentsList = s.investments.map(i => ({ name: i.name, value: i.value, includeInCalc: i.includeInCalc }));
-                if (s.rrspBalance) setReplyNotes('investments', `RRSP balance about ${fmtCurr(s.rrspBalance)} (from the email).`);
+                if (s.rrspBalance) document.getElementById('in_rrspBalance').value = replyMoneyText(s.rrspBalance);
                 n++;
             }
             if (on('rrspContrib')) { document.getElementById('in_rrspContrib').value = replyMoneyText(f.rrspContrib); n++; }
@@ -15126,7 +15235,7 @@ function parseInternalNotes(text) {
         function isNoVehicle() { const c = document.getElementById('in_noVehicle'); return !!(c && c.checked); }
         // "No Vehicle" ticked: the vehicle (and + Vehicle) go away. Vehicles entered are removed, after asking.
         // "No Investment" ticked: the investment boxes go away (Investments counts as done). Amounts entered are removed, after asking.
-        const INVESTMENT_BOX_IDS = ['in_rrspContrib', 'in_tfsaVal', 'in_respVal', 'in_otherVal'];
+        const INVESTMENT_BOX_IDS = ['in_rrspContrib', 'in_rrspBalance', 'in_tfsaVal', 'in_respVal', 'in_otherVal'];
         function isNoInvestment() { const c = document.getElementById('in_noInvestment'); return !!(c && c.checked); }
         function syncNoInvestment() {
             const sec = document.getElementById('section-investments');
@@ -15770,7 +15879,7 @@ function parseInternalNotes(text) {
                 const level = !p.trim && v.trimTier >= 0 && VEH_TIER_NAMES[v.trimTier] ? `, ${VEH_TIER_NAMES[v.trimTier].toLowerCase()} trim` : '';
                 text = `<b>About ${fmtCurr(est.value)}</b> for a ${E(vehicleValueLabel(p))}${level}${km} in ${E(est.provName)} <span class="veh-range">(usually ${fmtCurr(est.low)} to ${fmtCurr(est.high)})</span>`
                     + (est.rough ? '. The model isn’t in the guide, so this is a rough figure for the make.' : '.');
-                if (Math.abs((v.value || 0) - est.value) >= 100) use = `<button type="button" class="btn btn-add veh-use" onclick="useVehicleEstimate(${i})">Use ${fmtCurr(est.value)}</button>`;
+                if (Math.abs((v.value || 0) - est.value) >= 100) use = `<button type="button" class="veh-mkt veh-use" onclick="useVehicleEstimate(${i})">Use ${fmtCurr(est.value)}</button>`;
             } else if (est && est.needYear) text = 'Add the year (e.g. 2019 Honda Civic) for an estimate.';
             else text = 'Not in the tool’s guide. Market value looks it up on Clutch.';
             box.innerHTML = `<div class="veh-line">${vehTrimSelectHtml(i, est && est.p, v)}<span class="veh-text">${text}</span><span class="veh-acts">${use}${mkt}</span></div>`
@@ -15852,7 +15961,7 @@ function parseInternalNotes(text) {
                         <input type="text" data-enter-field value="${fOwn}" aria-label="Owners" oninput="updateIntakeVehicle(${i}, 'owners', this)" onkeydown="advanceOnEnter(event, this)">
                     </div>
                 </div>
-                <div class="asset-ne" id="negEqCell_${i}" style="display:${showNegativeEquityCol ? 'block' : 'none'};">Negative equity: ${fNegEquity}</div>
+                <div class="asset-ne" id="negEqCell_${i}" style="display:${showNegativeEquityCol && negEquityVal > 0 ? 'block' : 'none'};">Negative Equity: ${fNegEquity}</div>
                 <div class="veh-value" data-veh-value="${i}" aria-live="polite" hidden></div>
             `;
             return div;
@@ -15906,7 +16015,7 @@ function parseInternalNotes(text) {
             if (showNegativeEquityCol) {
                 const negEqVal = Math.max(0, (intakeVehiclesList[i].loan || 0) - (intakeVehiclesList[i].value || 0));
                 const cell = document.getElementById(`negEqCell_${i}`);
-                if (cell) cell.innerText = 'Negative equity: ' + fmtCurr(negEqVal);
+                if (cell) { cell.innerText = 'Negative Equity: ' + fmtCurr(negEqVal); cell.style.display = negEqVal > 0 ? 'block' : 'none'; }   // v1_343: only when there is some
             }
             syncIntakeToCalc();
         }
@@ -16137,44 +16246,33 @@ function parseInternalNotes(text) {
             return v > 0 ? v.toLocaleString('en-CA', { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 }) : '';
         }
 
+        // v1_340: an income's tag figure, as the Debtor's and Spouse's: "$850/mo"
+        function incomeSourceTagText(v) { return '$' + Math.round(Number(v) || 0).toLocaleString('en-CA') + '/mo'; }
+        // v1_341: an income's Monthly figure: "$850/mo"
+        function incomeSourceMoHtml(v) { return '$' + Math.round(Number(v) || 0).toLocaleString('en-CA') + '<small>/mo</small>'; }
+        // One line per other income, in the same columns as the pay row above: name, Pay Frequency, Average Pay, Monthly, delete
         function buildIncomeSourceRowElement(i) {
             const src = intakeIncomeSourcesList[i];
             const label = incomeSourceLabel(src);
             const freq = src.freq || 'monthly';
             const div = document.createElement('div');
-            div.className = 'income-src-row';
+            div.className = 'income-src-row inc-row';
             div.setAttribute('data-enter-row', '');
             const name = src.type === 'other'
                 ? `<input type="text" class="income-src-name" data-enter-field value="${escapeHtml(src.label || '')}" placeholder="Other income (describe)" title="Name this income" aria-label="Name of this income" oninput="updateIncomeSource(${i}, 'label', this)" onfocus="if (this.value === 'Other') this.select()" onkeydown="advanceOnEnter(event, this)">`
                 : `<span class="income-src-fixed" title="${escapeHtml(label)}">${escapeHtml(label)}</span>`;
             const options = INCOME_PAY_FREQS.map(([v, t]) => `<option value="${v}"${v === freq ? ' selected' : ''}>${t}</option>`).join('');
             div.innerHTML = `
-                <div class="income-src-head">
-                    ${name}
-                    <button type="button" class="btn-icon-danger" onclick="deleteIncomeSource(${i})" title="Remove this income" aria-label="Remove ${escapeHtml(label)}" style="flex-shrink:0;">
-                        <svg viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    </button>
+                <div class="inc-name">${name}</div>
+                <select class="income-src-freq" aria-label="${escapeHtml(label)} pay frequency" onchange="updateIncomeSource(${i}, 'freq', this)">${options}</select>
+                <div class="currency-input-wrap">
+                    <span class="currency-prefix">$</span>
+                    <input type="text" class="income-src-pay" data-enter-field value="${incomeFieldText(src.pay)}" placeholder="0" aria-label="${escapeHtml(label)} average pay" oninput="updateIncomeSource(${i}, 'pay', this)" onkeydown="advanceOnEnter(event, this)">
                 </div>
-                <div class="form-grid-3">
-                    <div class="form-group">
-                        <label>Pay Frequency</label>
-                        <select class="income-src-freq" aria-label="${escapeHtml(label)} pay frequency" onchange="updateIncomeSource(${i}, 'freq', this)">${options}</select>
-                    </div>
-                    <div class="form-group">
-                        <label>Average Pay</label>
-                        <div class="currency-input-wrap">
-                            <span class="currency-prefix">$</span>
-                            <input type="text" class="income-src-pay" data-enter-field value="${incomeFieldText(src.pay)}" placeholder="0" aria-label="${escapeHtml(label)} average pay" oninput="updateIncomeSource(${i}, 'pay', this)" onkeydown="advanceOnEnter(event, this)">
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label title="Monthly">Net Income</label>
-                        <div class="currency-input-wrap">
-                            <span class="currency-prefix">$</span>
-                            <input type="text" class="income-src-net calc-figure" value="${incomeFieldText(src.amount)}" placeholder="0" aria-label="${escapeHtml(label)} net income per month" readonly tabindex="-1" title="Worked out from Average Pay and Pay Frequency">
-                        </div>
-                    </div>
-                </div>`;
+                <div class="inc-mo income-src-mo" title="A month, worked out from Average Pay and Pay Frequency">${incomeSourceMoHtml(src.amount)}</div>
+                <button type="button" class="btn-icon-danger" onclick="deleteIncomeSource(${i})" title="Remove this income" aria-label="Remove ${escapeHtml(label)}">
+                    <svg viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>`;
             return div;
         }
 
@@ -16187,6 +16285,11 @@ function parseInternalNotes(text) {
                 intakeIncomeSourcesList.forEach((src, i) => {
                     if (isSpouseSource(src) === forSpouse) { container.appendChild(buildIncomeSourceRowElement(i)); n++; }
                 });
+                if (n) {     // v1_341: the column names once, above the lines
+                    const h = document.createElement('div'); h.className = 'inc-head';
+                    h.innerHTML = '<span>Other Income</span><span>Pay Frequency</span><span>Average Pay</span><span>Monthly</span><span></span>';
+                    container.prepend(h);
+                }
                 container.style.display = n ? '' : 'none';
             });
             updateIncomeSourcesTotal();
@@ -16270,6 +16373,8 @@ function parseInternalNotes(text) {
                     src.amount = 0;
                     if (net) net.value = '';
                 }
+                const mo = el.closest('.income-src-row').querySelector('.income-src-mo');     // v1_341
+                if (mo) mo.innerHTML = incomeSourceMoHtml(src.amount);
             }
             syncIntakeToCalc();
         }
@@ -16549,7 +16654,7 @@ function parseInternalNotes(text) {
                 'section-income': income,
                 'section-housing': started && (!ownsRealEstate() || intakePropertyList.some(x => x.value > 0)),
                 'section-vehicles': intakeVehiclesList.some(x => x.value > 0) || isNoVehicle(),
-                'section-investments': ['in_rrspContrib', 'in_tfsaVal', 'in_respVal', 'in_otherVal'].some(id => getVal(id) > 0) || intakeInvestmentsList.some(x => x.value > 0) || isNoInvestment(),
+                'section-investments': ['in_rrspContrib', 'in_rrspBalance', 'in_tfsaVal', 'in_respVal', 'in_otherVal'].some(id => getVal(id) > 0) || intakeInvestmentsList.some(x => x.value > 0) || isNoInvestment(),
                 'section-priorbk': started,
                 'section-selfpay': effectivePayoffRate() > 0 && getVal('in_payoffMonthly') > 0,
                 'section-documents': docsAllIn()   // every document in (not counted in the progress line)
@@ -16558,6 +16663,9 @@ function parseInternalNotes(text) {
         const NAV_TICK_SVG = '<svg class="nav-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
         function renderSectionProgress() {
             const done = sectionProgress();
+            // v1_342: the Debtor chip and the Debtor Information box cover the province too (no Province chip)
+            done['section-debtor'] = !!(done['section-debtor'] && done['section-province']);
+            delete done['section-province'];
             document.querySelectorAll('#intakeNavRow .nav-chip[data-section]').forEach(chip => {
                 const on = !!done[chip.dataset.section];
                 chip.classList.toggle('is-done', on);
@@ -16570,7 +16678,7 @@ function parseInternalNotes(text) {
             ['section-debtor', 'section-debts', 'section-income', 'section-housing', 'section-vehicles', 'section-investments', 'section-priorbk', 'section-selfpay', 'section-documents'].forEach(id => {
                 const sec = document.getElementById(id);
                 const head = sec && sec.querySelector(':scope > .section-head-row > .display-font, :scope > .display-font');
-                if (head) head.classList.toggle('sec-done', id === 'section-debtor' ? !!(done['section-debtor'] && done['section-province']) : !!done[id]);
+                if (head) head.classList.toggle('sec-done', !!done[id]);
             });
             // the progress line: the sections filled in, Self-Pay (optional) not counted
             const keys = Object.keys(done).filter(k => k !== 'section-selfpay' && k !== 'section-documents');
@@ -17141,7 +17249,7 @@ function parseInternalNotes(text) {
                 if (noteText) noteText.textContent = `${netOfFeesOn ? 'Net of Fees follows the debts. ' : ''}Used in the Options Summary, ${isDivision1Quote() ? 'Quote Div 1' : 'Quote CP'}, Summary and Copy Notes.`;
             }
             if (monthly <= 0) {
-                out.innerHTML = '<span>Try Another Offer</span>';
+                out.innerHTML = '';
                 return;
             }
             const total = monthly * 60;
@@ -18658,6 +18766,7 @@ function parseInternalNotes(text) {
             const assets = [];
             const rrspContrib = getVal('in_rrspContrib'), tfsaVal = getVal('in_tfsaVal'), respVal = getVal('in_respVal'), otherVal = getVal('in_otherVal');
             if (rrspContrib > 0) assets.push(`• RRSP 12-Mo Contrib: ${fmtCurr(rrspContrib)} (realizable)`);
+            if (getVal('in_rrspBalance') > 0) assets.push(`• RRSP Balance: ${fmtCurr(getVal('in_rrspBalance'))} (not counted)`);
             if (tfsaVal > 0) assets.push(`• TFSA: ${fmtCurr(tfsaVal)}`);
             if (respVal > 0) assets.push(`• RESP: ${fmtCurr(respVal)}`);
             if (otherVal > 0) assets.push(`• Other Assets: ${fmtCurr(otherVal)}`);
@@ -20474,21 +20583,29 @@ This email is confidential and intended solely for the recipient named above. Fi
                     const pill = document.createElement('span'); pill.className = 'ti-pill'; pill.id = 'tiHhPill'; head.appendChild(pill);
                     const g2 = q('in_employmentStatus').closest('.form-grid-2'), g3 = q('in_debtorPayFreq').closest('.form-grid-3');
                     const dh = document.createElement('div'); dh.className = 'ti-sub';
-                    dh.innerHTML = '<b>Debtor</b><span class="ti-net">Net Income<strong id="tiDebtorNet"></strong> /mo</span>';
+                    dh.innerHTML = '<b>Debtor</b><span class="ti-net">Net Income<strong id="tiDebtorNet"></strong></span>';
                     g3.before(dh);
+                    // v1_343: the Debtor's income notes pencil on the Debtor line (it was at the top of the card)
+                    const dNote = q('chkAddNotes_debtorIncome'); if (dNote && dNote.closest('label')) dh.appendChild(dNote.closest('label'));
                     g3.prepend(q('in_employmentStatus').closest('.form-group'));
                     g3.classList.add('ti-g3');
+                    // v1_341: a Monthly column, in line with the other income below
+                    const addMoCell = (grid, id) => { if (!grid || q(id)) return; const c = document.createElement('div'); c.className = 'form-group inc-mo-cell'; c.innerHTML = '<label>Monthly</label><div class="inc-mo" id="' + id + '"></div>'; grid.appendChild(c); grid.classList.add('inc-grid'); };
+                    addMoCell(g3, 'tiDebtorMo');
                     if (g2 && !g2.querySelector('select, input')) g2.classList.add('ti-hide');
                     const dInc = q('in_debtorInc'); if (dInc) dInc.closest('.form-group').classList.add('ti-hide');
                     const sw = q('spouseIncWrapper'), qj = q('quickJointBox');
                     if (qj) {
                         const t = qj.querySelector('.qj-title'); if (t) t.classList.add('ti-sub-t');
-                        const n = document.createElement('span'); n.className = 'ti-net'; n.innerHTML = 'Net Income<strong id="tiSpouseNet"></strong> /mo';
+                        const n = document.createElement('span'); n.className = 'ti-net'; n.innerHTML = 'Net Income<strong id="tiSpouseNet"></strong>';
                         if (t) t.after(n);
                     }
                     const sInc = q('in_spouseInc'); if (sInc) sInc.closest('.form-group').classList.add('ti-hide');
+                    if (sInc) addMoCell(sInc.closest('.form-grid-3'), 'tiSpouseMo');
                     const nd = q('in_spouseNonDisclose'), dup = sec.querySelector('.dup-spouse-btn');
                     if (nd && dup) { const row = nd.closest('.section-head-row'); if (row) { row.insertBefore(dup, row.lastElementChild); dup.classList.add('ti-dup'); } }
+                    // v1_343: the Spouse's income notes pencil on the Spouse line, after Quick Joint (it was next to Duplicate as Spouse)
+                    const sNote = q('chkAddNotes_spouseIncome'); if (sNote && sNote.closest('label') && qj) qj.appendChild(sNote.closest('label'));
                     const ndx = [...sec.querySelectorAll(':scope > .form-group')].find(x => /Non-Discretionary/.test(x.textContent));
                     if (ndx && sw) { sw.after(ndx); ndx.classList.add('ti-ndx'); }
                 }
@@ -20509,8 +20626,12 @@ This email is confidential and intended solely for the recipient named above. Fi
             // the worked-out figures shown as text follow their (hidden) boxes
             function sync() {
                 const a = q('tiDebtorNet'), b = q('tiSpouseNet'), p = q('tiHhPill');
-                if (a) { const v = fmt(q('in_debtorInc') && q('in_debtorInc').value); if (a.textContent !== v) a.textContent = v; }
-                if (b) { const v = fmt(q('in_spouseInc') && q('in_spouseInc').value); if (b.textContent !== v) b.textContent = v; }
+                // v1_341: the tag is the total (pay + other income); the Monthly column is the pay's own figure
+                const tip = (pay, other) => other > 0 ? 'Pay ' + fmt(pay) + '/mo + other income ' + fmt(other) + '/mo' : '';
+                if (a) { const v = fmt(getDebtorTotalIncome()) + '/mo'; if (a.textContent !== v) a.textContent = v; const t = tip(getVal('in_debtorInc'), getIncomeSourcesTotal()); if (a.parentElement.title !== t) a.parentElement.title = t; }
+                if (b) { const v = fmt(getSpouseTotalIncome()) + '/mo'; if (b.textContent !== v) b.textContent = v; const t = tip(getVal('in_spouseInc'), getSpouseIncomeSourcesTotal()); if (b.parentElement.title !== t) b.parentElement.title = t; }
+                [['tiDebtorMo', 'in_debtorInc'], ['tiSpouseMo', 'in_spouseInc']].forEach(([id, box]) => { const el = q(id); if (!el) return; const v = fmt(q(box) && q(box).value) + '<small>/mo</small>'; if (el.innerHTML !== v) el.innerHTML = v; });
+                { const pi = q('in_debtorPayAmount'); if (pi && pi.offsetHeight) { const h = pi.offsetHeight + 'px'; if (document.documentElement.style.getPropertyValue('--inc-h') !== h) document.documentElement.style.setProperty('--inc-h', h); } }
                 if (p) { const n = (q('in_hhSize') && q('in_hhSize').value) || ''; const v = n ? 'Household of ' + n : ''; if (p.textContent !== v) { p.textContent = v; p.hidden = !v; } }
             }
             if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup); else setup();
@@ -20806,6 +20927,9 @@ This email is confidential and intended solely for the recipient named above. Fi
         }
         function clientsTableRender(query) {
             const box = document.getElementById('savedIntakesList');
+            // v1_342: the count, Export and the selection's buttons sit on the search's line (the Clients page only)
+            const tools = document.getElementById('clientsTools');
+            if (tools) { tools.innerHTML = ''; tools.classList.remove('is-sel'); }
             if (!box || !clientsHosted) return;
             const search = document.getElementById('savedIntakesSearchInput');
             if (search) search.placeholder = 'Search name, email or creditor';
@@ -20840,10 +20964,11 @@ This email is confidential and intended solely for the recipient named above. Fi
                 </tr>`;
             }).join('');
             const n = clientsSel.size;
-            box.innerHTML = `<div class="ct-top${n ? ' is-sel' : ''}">${n
+            if (tools) tools.classList.toggle('is-sel', !!n);
+            (tools || {}).innerHTML = `${n
                 ? `<b>${n} selected</b><span class="ct-sp"></span><button type="button" class="btn btn-add" onclick="clientsExport(Array.from(clientsSel))">Export</button><button type="button" class="btn btn-add ct-del" onclick="clientsDeleteSel()">Delete</button><button type="button" class="ct-link" onclick="clientsSel.clear(); renderSavedIntakesList(document.getElementById('savedIntakesSearchInput').value)">Clear</button>`
-                : `<span class="ct-sub">${rows.length} client${rows.length === 1 ? '' : 's'}${query && query.trim() ? ' found' : ''}</span><span class="ct-sp"></span><button type="button" class="btn btn-add" onclick="clientsExport(null)" title="Downloads every saved client as a spreadsheet (.csv) that opens in Excel">Export</button>`}</div>
-                <div class="ct-wrap"><table class="ct"><thead><tr><th class="ct-ck"><input type="checkbox" aria-label="Select all"${allOn ? ' checked' : ''} onclick="clientsPickAll(this.checked)"></th>${th('name', 'Client')}${th('status', 'Status')}${th('quote', 'Quote')}${th('quoted', 'Quoted')}${th('docs', 'Documents')}${th('updated', 'Updated')}<th></th></tr></thead><tbody>${body}</tbody></table></div>`;
+                : `<span class="ct-sub">${rows.length} client${rows.length === 1 ? '' : 's'}${query && query.trim() ? ' found' : ''}</span><span class="ct-sp"></span><button type="button" class="btn btn-add" onclick="clientsExport(null)" title="Downloads every saved client as a spreadsheet (.csv) that opens in Excel">Export</button>`}`;
+            box.innerHTML = `<div class="ct-wrap"><table class="ct"><thead><tr><th class="ct-ck"><input type="checkbox" aria-label="Select all"${allOn ? ' checked' : ''} onclick="clientsPickAll(this.checked)"></th>${th('name', 'Client')}${th('status', 'Status')}${th('quote', 'Quote')}${th('quoted', 'Quoted')}${th('docs', 'Documents')}${th('updated', 'Updated')}<th></th></tr></thead><tbody>${body}</tbody></table></div>`;
         }
         (function () {
             const orig = renderSavedIntakesList;
