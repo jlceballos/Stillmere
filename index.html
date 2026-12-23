@@ -2,7 +2,7 @@
 <html lang="en"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="application-version" content="v1_343">
+    <meta name="application-version" content="v1_346">
     <title>Stillmere</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMTRiOGE2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGY3NjZlIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOSIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0xMCAxNy41YTYgNiAwIDAgMSAxMiAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNy41IDE3LjVoMTciIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMS41IDIyaDkiIHN0cm9rZT0iIzk5ZjZlNCIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==">
     <style id="interFont">
@@ -3387,6 +3387,46 @@
         #sm .calc-container > .excel-card.tabs-joined-2 > .excel-card-header { border-top: 1px solid var(--border-light) !important; margin: 0 18px; padding: 14px 0 0 !important; }
         /* Income Calc: "Income For" and its small switch */
         #sm #icForRow .ic-for-label { font: 600 13px var(--font-body); color: var(--text-dark); }
+        /* v1_344: a more compact intake: 32px boxes, a little less padding inside, the same font */
+        #sm .sidebar-container :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]), select):not(table *):not(.sv-table *) {
+            min-height: 32px !important; height: 32px; padding-top: 4px !important; padding-bottom: 4px !important; }
+        #sm .sidebar-container .currency-input-wrap, #sm .sidebar-container .suffix-input-wrap { min-height: 32px; }
+        #sm .sidebar-container .currency-input-wrap .currency-prefix, #sm .sidebar-container .suffix-input-wrap .input-suffix { height: 32px !important; line-height: 32px !important; top: 0 !important; }
+        /* room between the boxes and "Add Income Source" (and Quick Add), so its buttons don't touch the boxes above */
+        #sm .sidebar-container .income-src-add, #sm .sidebar-container .inv-add-row { margin-top: 8px !important; }
+        /* v1_345: added investments like RRSP / TFSA / RESP, five across */
+        #sm #intakeInvestmentsContainer.inv-added-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px 10px; margin-top: 12px; align-items: start; }
+        #sm #intakeInvestmentsContainer.inv-added-grid:empty { display: none; }
+        #sm #intakeInvestmentsContainer .inv-added { margin: 0 !important; min-width: 0; }
+        #sm #section-investments #intakeInvestmentsContainer input.inv-added-name.inv-added-name { display: block; width: 100%; border: 0 !important; box-shadow: none !important; background: transparent !important; border-radius: 0 !important;
+            padding: 0 !important; min-height: 0 !important; height: 18px !important; margin: 0 0 6px; font: 500 12.5px var(--font-body) !important; color: var(--text-dark) !important; text-overflow: ellipsis; }
+        #sm #section-investments #intakeInvestmentsContainer input.inv-added-name.inv-added-name:focus { box-shadow: 0 1px 0 var(--primary-teal) !important; }
+        #sm #section-investments #intakeInvestmentsContainer input.inv-added-name::placeholder { color: var(--text-muted) !important; }
+        #sm #intakeInvestmentsContainer .inv-added-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; }
+        #sm #intakeInvestmentsContainer .inv-added-foot label { display: flex; align-items: center; gap: 4px; margin: 0; font: 500 11px var(--font-body); color: var(--text-muted); cursor: pointer; white-space: nowrap; }
+        #sm #intakeInvestmentsContainer .inv-added-foot input { margin: 0; }
+        @container (max-width: 540px) { #sm #intakeInvestmentsContainer.inv-added-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        /* v1_346 (1): a note on hover: the name it explains gets a faint dotted underline */
+        #sm .has-tip { text-decoration: underline dotted; text-decoration-color: var(--text-muted); text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: help; }
+        #sm input.has-tip { cursor: text; }
+        #sm .rrsp-bal-hint, #sm .selfpay-hint, #sm .docs-hint { display: none !important; }
+        .ui-tip { white-space: pre-line; }
+        /* (2) empty money boxes stay empty: no grey 0 */
+        #sm .sidebar-container input[placeholder="0"]::placeholder { color: transparent !important; }
+        /* (3) each section's notes pencil shows when the mouse is over that section, and stays while its notes are open */
+        @media (hover: hover) {
+            #sm #intakeTabPanel_intake .notes-toggle-chip:not(.checked) { opacity: 0; transition: opacity .12s ease; }
+            #sm #intakeTabPanel_intake > [id^="section-"]:hover .notes-toggle-chip,
+            #sm #intakeTabPanel_intake .notes-toggle-chip:focus-within { opacity: 1; }
+        }
+        /* (5) the tab bar's side note: only what's different from the usual client */
+        #sm .calc-facts[hidden] { display: none !important; }
+        #sm .calc-facts:not(.cf-filing) #filingTypeFact, #sm .calc-facts:not(.cf-filing.cf-bk) #filingTypeFact + .calc-fact-sep, #sm .calc-facts:not(.cf-bk) .cf-bk-part { display: none !important; }
+        #sm .calc-facts .cf-bk-part, #sm .calc-facts .cf-bk-part .calc-fact { color: #b45309 !important; font-weight: 600 !important; }
+        #sm.dark-mode .calc-facts .cf-bk-part, #sm.dark-mode .calc-facts .cf-bk-part .calc-fact { color: #fbbf24 !important; }
+        /* (6) the results tables: plain rows, a thin line between them (a row's own line, like a total's, still wins) */
+        #sm table.excel-table tbody tr.zebra:not(:hover) { background-color: transparent; }
+        :where(#sm table.excel-table tbody tr + tr) > td { border-top: 1px solid var(--border-light); }
     </style>
 </head>
 <body class="single-filer" id="sm">
@@ -3607,7 +3647,7 @@
                 <span class="calc-fact-sep" aria-hidden="true">·</span>
                 <span class="calc-fact" id="filingTypeFact" title="Set in the intake">Consumer Proposal</span>
                 <span class="calc-fact-sep" aria-hidden="true">·</span>
-                <span>Prior Bankruptcies: <span class="calc-fact" id="priorBKFact" title="Set in the intake">No</span></span>
+                <span class="cf-bk-part">Prior Bankruptcy: <span class="calc-fact" id="priorBKFact" title="Set in the intake">No</span></span>
             </div>
         </div>
         <div id="div1Banner" class="alert-banner" style="margin: 0; display: none;">
@@ -4372,7 +4412,7 @@ TD Mastercard 1200"></textarea>
                                 <div class="section-head-row" style="margin-bottom: 0; flex-wrap: wrap;">
                                     <label class="nondisclose-toggle" style="display:flex; align-items:center; gap:6px; font-size:10.5px; font-weight:500; color:var(--text-muted); cursor:pointer; margin:0;">
                                         <input type="checkbox" id="in_spouseNonDisclose" onchange="syncIntakeToCalc()" style="margin:0; width:13px; height:13px;">
-                                        Spouse chooses not to disclose their income
+                                        Spouse Not Disclosing Income
                                     </label>
                                     <label class="notes-toggle-chip" title="Notes about the spouse's income">
                                         <input type="checkbox" id="chkAddNotes_spouseIncome" onchange="toggleSectionNotesCheckbox('spouseIncome', this, true)">
@@ -4412,7 +4452,7 @@ TD Mastercard 1200"></textarea>
                             </select>
                             <label id="ownsOtherPropWrap" class="field-hint" style="display:flex; align-items:center; gap:6px; margin-top:6px; cursor:pointer;" title="They live somewhere else (renting, with family...) but own a property: add it under Real Estate Properties">
                                 <input type="checkbox" id="in_ownsOtherProperty" onchange="ownsOtherPropertyChanged(this)" style="margin:0; width:13px; height:13px;">
-                                Also owns real estate they don&rsquo;t live in
+                                Also Owns Other Real Estate
                             </label>
                         </div>
 
@@ -4536,7 +4576,7 @@ TD Mastercard 1200"></textarea>
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label title="What's in the RRSP now. For the notes only: it isn't counted, since only the last 12 months' contributions are realizable.">RRSP Balance</label>
+                                <label class="has-tip" title="What's in the RRSP now. For the notes only: it isn't counted, since only the last 12 months' contributions are realizable.">RRSP Balance</label>
                                 <div class="currency-input-wrap">
                                     <span class="currency-prefix">$</span>
                                     <input type="text" id="in_rrspBalance" value="" placeholder="0" oninput="formatInput(this); syncIntakeToCalc()">
@@ -4567,7 +4607,7 @@ TD Mastercard 1200"></textarea>
                         
                         <div class="field-hint rrsp-bal-hint">RRSP Balance is for the notes only. Only the last 12 months&rsquo; contributions count.</div>
                         <!-- Custom Investments Container -->
-                        <div id="intakeInvestmentsContainer" class="form-grid-2" style="margin-top: 12px;"></div>
+                        <div id="intakeInvestmentsContainer" class="inv-added-grid"></div>
                         <div class="inv-add-row">
                             <button class="btn btn-add" onclick="addIntakeInvestmentRow()" style="font-size: 10.5px; padding: 4px 9px;">
                                 <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke-linecap="round" stroke-linejoin="round"></path></svg>
@@ -4643,11 +4683,11 @@ TD Mastercard 1200"></textarea>
 
                     <!-- 8. Self-Pay Assumptions (feeds the "Pay It Off Yourself" option) -->
                     <div style="margin-bottom: 20px;" id="section-selfpay">
-                        <span class="display-font" style="font-weight: 700; color: var(--dark-teal); display:block; margin-bottom: 8px; font-size: 11.5px;"><svg class="hd-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>Self-Pay Assumptions</span>
-                        <div class="field-hint" style="margin-bottom: 10px;">Used only for the "Pay It Off Yourself" comparison.</div>
+                        <span class="display-font" style="font-weight: 700; color: var(--dark-teal); display:block; margin-bottom: 8px; font-size: 11.5px;"><svg class="hd-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg><span class="has-tip" title="Used only for the “Pay It Off Yourself” comparison.">Self-Pay Assumptions</span></span>
+                        <div class="field-hint selfpay-hint" style="margin-bottom: 10px;">Used only for the "Pay It Off Yourself" comparison.</div>
                         <div class="form-grid-2">
                             <div class="form-group">
-                                <label>Average Interest Rate</label>
+                                <label id="payoffRateLabel">Average Interest Rate</label>
                                 <div class="suffix-input-wrap">
                                     <input type="text" id="in_payoffRate" value="" placeholder="e.g. 19.99" oninput="formatInput(this); syncIntakeToCalc()">
                                     <span class="input-suffix">%</span>
@@ -4667,10 +4707,10 @@ TD Mastercard 1200"></textarea>
                     <!-- Documents: the client's documents (as listed in the quote emails), ticked as they come in (see DOCUMENTS) -->
                     <div style="margin-bottom: 20px;" id="section-documents">
                         <div class="section-head-row">
-                            <span class="display-font" style="font-weight: 700; color: var(--dark-teal); font-size: 11.5px;"><svg class="hd-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12h6M9 16h6M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"></path><path d="M14 3v5h5"></path></svg>Documents</span>
+                            <span class="display-font" style="font-weight: 700; color: var(--dark-teal); font-size: 11.5px;"><svg class="hd-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12h6M9 16h6M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"></path><path d="M14 3v5h5"></path></svg><span class="has-tip" title="The documents from the quote emails. Tick each one as it comes in; the ticks are saved with the client.">Documents</span></span>
                             <span class="docs-count" id="docsCount"></span>
                         </div>
-                        <div class="field-hint" style="margin-bottom: 6px;">The documents from the quote emails. Tick each one as it comes in; the ticks are saved with the client.</div>
+                        <div class="field-hint docs-hint" style="margin-bottom: 6px;">The documents from the quote emails. Tick each one as it comes in; the ticks are saved with the client.</div>
                         <div class="docs-list" id="docsList"></div>
                         <div class="docs-foot"><button type="button" class="btn btn-add" id="docsEmailBtn" onclick="prepareMissingDocsEmail()" title="Copies a short email listing only the documents still needed, and opens a new email addressed to the client &mdash; just paste">Email What&rsquo;s Missing</button></div>
                         <input type="hidden" id="in_docsIn" value="">
@@ -7960,7 +8000,7 @@ TD Mastercard 1200"></textarea>
         // up (so the browser's own doesn't show as well) and put back after; screen readers get it as a description.
         // ============================================================
         (function () {
-            const SEL = 'button, [role="button"], [role="menuitem"], label.notes-toggle-chip, [title]:not(input):not(select):not(textarea):not(option):not(iframe):not(svg):not(html):not(body)';
+            const SEL = 'button, [role="button"], [role="menuitem"], label.notes-toggle-chip, input.inv-added-name[title], [title]:not(input):not(select):not(textarea):not(option):not(iframe):not(svg):not(html):not(body)';
             const canHover = !window.matchMedia || window.matchMedia('(hover: hover)').matches;
             let tip = null, held = null, timer = null;
             const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -15877,13 +15917,13 @@ function parseInternalNotes(text) {
             if (est && est.value) {
                 const p = est.p, km = p.km ? ` with ${Math.round(p.km).toLocaleString('en-CA')} km` : '';
                 const level = !p.trim && v.trimTier >= 0 && VEH_TIER_NAMES[v.trimTier] ? `, ${VEH_TIER_NAMES[v.trimTier].toLowerCase()} trim` : '';
-                text = `<b>About ${fmtCurr(est.value)}</b> for a ${E(vehicleValueLabel(p))}${level}${km} in ${E(est.provName)} <span class="veh-range">(usually ${fmtCurr(est.low)} to ${fmtCurr(est.high)})</span>`
+                const vNote = `From the tool’s guide to Canadian used values (what a dealer would pay, ${VEH_GUIDE_AS_OF}), for the province in the intake${v.valueFromEst && v.value === v.valueFromEst ? '. Value follows it until you type your own' : ''}. ${est.trimGiven ? 'Kilometres and condition move it.' : 'Pick the trim for a closer figure; kilometres and condition move it too.'}`;
+                text = `<b class="has-tip" title="${E(vNote)}">About ${fmtCurr(est.value)}</b> for a ${E(vehicleValueLabel(p))}${level}${km} in ${E(est.provName)} <span class="veh-range">(usually ${fmtCurr(est.low)} to ${fmtCurr(est.high)})</span>`
                     + (est.rough ? '. The model isn’t in the guide, so this is a rough figure for the make.' : '.');
                 if (Math.abs((v.value || 0) - est.value) >= 100) use = `<button type="button" class="veh-mkt veh-use" onclick="useVehicleEstimate(${i})">Use ${fmtCurr(est.value)}</button>`;
             } else if (est && est.needYear) text = 'Add the year (e.g. 2019 Honda Civic) for an estimate.';
             else text = 'Not in the tool’s guide. Market value looks it up on Clutch.';
-            box.innerHTML = `<div class="veh-line">${vehTrimSelectHtml(i, est && est.p, v)}<span class="veh-text">${text}</span><span class="veh-acts">${use}${mkt}</span></div>`
-                + (est && est.value ? `<div class="veh-note">From the tool’s guide to Canadian used values (what a dealer would pay, ${VEH_GUIDE_AS_OF}), for the province in the intake${v.valueFromEst && v.value === v.valueFromEst ? '. Value follows it until you type your own' : ''}. ${est.trimGiven ? 'Kilometres and condition move it.' : 'Pick the trim for a closer figure; kilometres and condition move it too.'}</div>` : '');
+            box.innerHTML = `<div class="veh-line">${vehTrimSelectHtml(i, est && est.p, v)}<span class="veh-text">${text}</span><span class="veh-acts">${use}${mkt}</span></div>`;   // v1_346: the small print is on the tip
             box.hidden = false;
             return moved;
         }
@@ -16021,26 +16061,25 @@ function parseInternalNotes(text) {
         }
         
         function buildInvestmentRowElement(i) {
+            // v1_345: the same look as RRSP / TFSA / RESP: the name where the label is, the $ box under it,
+            // Realizable and the bin small under the box; the account's note shows on hover over the name
             const inv = intakeInvestmentsList[i];
             const div = document.createElement('div');
-            div.className = 'form-group';
+            div.className = 'form-group inv-added';
             div.setAttribute('data-enter-row', '');
             const fVal = fmtAmountBox(inv.value);
             const isChecked = inv.includeInCalc !== false ? 'checked' : '';
             div.innerHTML = `
-                <div style="display:flex; align-items:center; gap:6px; min-width:0;">
-                    <input type="text" data-enter-field value="${inv.name}" placeholder="Investment Name / Type" oninput="updateIntakeInvestment(${i}, 'name', this)" onkeydown="advanceOnEnter(event, this)" style="border:none; padding:0 0 0 3px; margin-left:-3px; background:transparent; font-weight:600; font-size:11.5px; color:var(--text-muted); flex:1; outline:none; min-width:0;">
-                    <label style="display:flex; align-items:center; gap:4px; font-size:10px; font-weight:500; color:var(--text-muted); cursor:pointer; white-space:nowrap; flex-shrink:0;" title="Realizable — include in calculation">
-                        <input type="checkbox" ${isChecked} onchange="updateIntakeInvestment(${i}, 'includeInCalc', this)" style="margin:0;">
-                        Realizable?
-                    </label>
-                    <button class="btn-icon-danger" onclick="deleteIntakeInvestment(${i})" title="Delete Investment" aria-label="Delete investment" style="flex-shrink:0;">
-                        <svg viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    </button>
-                </div>
+                <input type="text" class="inv-added-name" data-enter-field value="${escapeHtml(inv.name || '')}" placeholder="Name / Type" aria-label="Investment name or type" oninput="updateIntakeInvestment(${i}, 'name', this)" onkeydown="advanceOnEnter(event, this)">
                 <div class="currency-input-wrap">
                     <span class="currency-prefix">$</span>
-                    <input type="text" data-enter-field value="${fVal}" placeholder="0" oninput="updateIntakeInvestment(${i}, 'value', this)" onkeydown="advanceOnEnter(event, this)">
+                    <input type="text" data-enter-field value="${fVal}" placeholder="0" aria-label="Investment amount" oninput="updateIntakeInvestment(${i}, 'value', this)" onkeydown="advanceOnEnter(event, this)">
+                </div>
+                <div class="inv-added-foot">
+                    <label title="Realizable — include in calculation"><input type="checkbox" ${isChecked} onchange="updateIntakeInvestment(${i}, 'includeInCalc', this)">Realizable</label>
+                    <button class="btn-icon-danger" onclick="deleteIntakeInvestment(${i})" title="Delete Investment" aria-label="Delete investment">
+                        <svg viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    </button>
                 </div>
                 <div class="field-hint inv-hint" data-inv-hint style="display:none;"></div>
             `;
@@ -16123,10 +16162,9 @@ function parseInternalNotes(text) {
             if (!row) return;
             const t = getInvestmentType(name);
             const hintEl = row.querySelector('[data-inv-hint]');
-            if (hintEl) {
-                hintEl.textContent = t ? t.hint : '';
-                hintEl.style.display = t ? '' : 'none';
-            }
+            if (hintEl) { hintEl.textContent = t ? t.hint : ''; hintEl.style.display = 'none'; }   // v1_345: on hover only (General Info has it too)
+            const nameEl = row.querySelector('.inv-added-name');
+            if (nameEl) { nameEl.title = t ? (t.label + ': ' + t.hint) : ''; nameEl.classList.toggle('has-tip', !!t); }
             const amount = row.querySelector('.currency-input-wrap input');
             if (amount) amount.placeholder = (t && t.placeholder) ? t.placeholder : '0';
         }
@@ -16419,6 +16457,14 @@ function parseInternalNotes(text) {
             document.getElementById('provinceFact').textContent = provOpt ? (provOpt.dataset.full || provOpt.text) : prov;
             document.getElementById('filingTypeFact').textContent = FILING_TYPE_NAMES[filing] || filing;
             document.getElementById('priorBKFact').textContent = (!priorBK || priorBK === '0') ? 'No' : 'Yes';
+            // v1_346: the note shows only what's different from the usual client: a prior bankruptcy, or a filing that
+            // isn't a proposal (a Division 1 proposal has its own warning bar under the tabs)
+            const facts = document.querySelector('.calc-facts');
+            if (facts) {
+                const odd = !!filing && filing !== 'div2' && filing !== 'div1', bk = !!priorBK && priorBK !== '0';
+                facts.classList.toggle('cf-filing', odd); facts.classList.toggle('cf-bk', bk);
+                facts.hidden = !(odd || bk);
+            }
         }
 
         let salesSyncTimer = null;
@@ -16794,12 +16840,16 @@ function parseInternalNotes(text) {
             if (!box || !hint) return;
             const auto = selfPayRateFromDebts();
             box.placeholder = auto ? fmtRate(auto.rate) : 'e.g. 19.99';
-            if (!auto) { hint.textContent = ''; hint.title = ''; return; }
-            hint.title = auto.parts.map(p => `${p.label} ${fmtRate(p.rate)}%: ${fmtCurr(p.amount)}`).join('\n');
+            // v1_346: the explanation (and how the debts make up the rate) is on the label's tip, not a line under the box
+            const lab = document.getElementById('payoffRateLabel');
+            if (!auto) { hint.textContent = ''; hint.title = ''; if (lab) { lab.removeAttribute('title'); lab.classList.remove('has-tip'); } return; }
+            const parts = auto.parts.map(p => `${p.label} ${fmtRate(p.rate)}%: ${fmtCurr(p.amount)}`).join('\n');
+            hint.title = parts;
+            if (lab) { lab.title = 'Worked out from the debts, unless you type your own.\n' + parts; lab.classList.add('has-tip'); }
             if (box.value.trim() !== '') {
                 hint.innerHTML = `From the debts: ${fmtRate(auto.rate)}% <button type="button" class="link-btn" onclick="usePayoffRateFromDebts()">Use It</button>`;
             } else {
-                hint.textContent = 'Worked out from the debts. Type to change it.';
+                hint.textContent = '';
             }
         }
         function usePayoffRateFromDebts() {
