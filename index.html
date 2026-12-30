@@ -2,7 +2,7 @@
 <html lang="en"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="application-version" content="v1_350">
+    <meta name="application-version" content="v1_351">
     <title>Stillmere</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMTRiOGE2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGY3NjZlIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOSIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0xMCAxNy41YTYgNiAwIDAgMSAxMiAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNy41IDE3LjVoMTciIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMS41IDIyaDkiIHN0cm9rZT0iIzk5ZjZlNCIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==">
     <style id="interFont">
@@ -3427,6 +3427,23 @@
         /* (6) the results tables: plain rows, a thin line between them (a row's own line, like a total's, still wins) */
         #sm table.excel-table tbody tr.zebra:not(:hover) { background-color: transparent; }
         :where(#sm table.excel-table tbody tr + tr) > td { border-top: 1px solid var(--border-light); }
+        /* v1_351: Text Consult */
+        #sm .tc-panel { max-width: 600px; }
+        #sm .tc-panel .modal-body { padding: 14px 20px 6px; }
+        #sm .tc-lead { font-size: 12.5px; color: var(--text-secondary); margin: 0 0 12px; line-height: 1.5; }
+        #sm .tc-part { border: 1px solid var(--border-light); border-radius: 10px; padding: 9px 10px 10px; margin: 0 0 10px; }
+        #sm .tc-head { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; }
+        #sm .tc-head b { font-size: 12.5px; color: var(--text-primary); }
+        #sm .tc-count { margin-left: auto; font-size: 11.5px; font-weight: 600; color: #067647; background: #ecfdf3; border-radius: 999px; padding: 2px 8px; }
+        #sm .tc-count.over { color: #b42318; background: #fef3f2; }
+        #sm .tc-count.warn { color: #b54708; background: #fffaeb; }
+        #sm.dark-mode .tc-count { background: rgba(6,118,71,.18); color: #75e0a7; }
+        #sm.dark-mode .tc-count.over { background: rgba(180,35,24,.2); color: #fda29b; }
+        #sm.dark-mode .tc-count.warn { background: rgba(181,71,8,.2); color: #fec84b; }
+        #sm .tc-copy { height: 28px; min-height: 28px; padding: 0 11px; font-size: 12px; }
+        #sm .tc-copy.done { background: #0f766e; border-color: #0f766e; color: #fff; }
+        #sm #textConsultBox { width: 100%; box-sizing: border-box; font: 13px/1.5 var(--font-body); border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; resize: vertical; color: var(--text-primary); background: var(--surface); min-height: 300px; }
+        #sm .tc-foot-note { font-size: 11.5px; color: var(--text-muted); margin-right: auto; line-height: 1.4; max-width: 300px; }
     </style>
 </head>
 <body class="single-filer" id="sm">
@@ -3972,7 +3989,7 @@
                                 <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2.2" fill="none"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12" stroke-linecap="round" stroke-linejoin="round"></path></svg>
                                 Import Notes
                             </button>
-                            <button type="button" onclick="openImportReplyModal()" title="Paste a client's reply to the Email Consultation to fill in this form. You see what it found before anything is filled in." style="background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.3); color:white; font-size:10.5px; font-weight:700; padding:5px 11px; border-radius:999px; cursor:pointer; display:inline-flex; align-items:center; gap:5px; transition:all 0.15s ease;">
+                            <button type="button" onclick="openImportReplyModal()" title="Paste a client's reply to the Email Consult or Text Consult to fill in this form. You see what it found before anything is filled in." style="background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.3); color:white; font-size:10.5px; font-weight:700; padding:5px 11px; border-radius:999px; cursor:pointer; display:inline-flex; align-items:center; gap:5px; transition:all 0.15s ease;">
                                 <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2.2" fill="none"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
                                 Import Reply
                             </button>
@@ -5213,6 +5230,7 @@ TD Mastercard 1200"></textarea>
                     <ul>
                         <li><b>Backups</b>: everything is kept in this browser as you go. Settings → General → Backups keeps a copy outside it (automatically into a folder, or Download Backup) and brings one back (Restore).</li>
                         <li><b>Email Consult</b> (Alt+5) copies the questionnaire and then clears the intake for the next client.</li>
+                        <li><b>Text Consult</b> (Alt+8) opens the same questions as one short text message to copy into your texting app.</li>
                         <li><b>Copy Notes</b> (Alt+6) copies the internal case notes for your file.</li>
                         <li>On the Sales Sheet: Enter and the arrow keys move between cells like Excel, ticked rows can be changed together, and <b>Export → Copy for Sheets</b> copies the rows to paste into your Google Sheet (Export also has the Cycle Report and Excel).</li>
                         <li>Every shortcut can be changed in Settings → Keyboard Shortcuts.</li>
@@ -5299,6 +5317,7 @@ TD Mastercard 1200"></textarea>
                 <button type="button" role="menuitem" onclick="runEmailMenu('summary')" title="Copies a formatted Options Summary (Consumer Proposal, Bankruptcy, and Pay It Off Yourself) and opens a new email addressed to the client — just paste (Alt+3)" data-tip="Copies a formatted Options Summary (Consumer Proposal, Bankruptcy, and Pay It Off Yourself) and opens a new email addressed to the client — just paste" data-sc-tip="summary"><span>Summary</span><span class="menu-kbd" data-sc="summary">Alt+3</span></button>
                 <button type="button" role="menuitem" id="emailMenuDmp" onclick="runEmailMenu('dmp')" title="Copies a Debt Management Plan email (usually the one to send when the debts are under $10,000, or the equity in their assets is more than the debts) and opens a new email addressed to the client — just paste (Alt+4)" data-tip="Copies a Debt Management Plan email (usually the one to send when the debts are under $10,000, or the equity in their assets is more than the debts) and opens a new email addressed to the client — just paste (Alt+4)"><span>Debt Management Plan</span><span class="menu-pill" id="dmpSuggested" hidden>Suggested</span><span class="menu-kbd" data-sc="dmp">Alt+4</span></button>
                 <button type="button" role="menuitem" onclick="runEmailMenu('consult')" title="Copies the Email Consultation questionnaire, with the client's first name, and opens a new email addressed to the client — just paste (Alt+5). Then the intake is cleared for the next client. If only a name and email are filled in, the client isn't kept in Load." data-tip="Copies the Email Consultation questionnaire, with the client's first name, and opens a new email addressed to the client — just paste{sc}. Then the intake is cleared for the next client. If only a name and email are filled in, the client isn't kept in Load." data-sc-tip="consult"><span>Email Consult</span><span class="menu-kbd" data-sc="consult">Alt+5</span></button>
+                <button type="button" role="menuitem" onclick="runEmailMenu('textconsult')" title="The consultation questions as one short text message, with the client's first name, to copy into your texting app (Alt+8)" data-tip="The consultation questions as one short text message, with the client's first name, to copy into your texting app" data-sc-tip="textconsult"><span>Text Consult</span><span class="menu-kbd" data-sc="textconsult">Alt+8</span></button>
                 <button type="button" role="menuitem" id="emailMenuConfirm" style="display:none" onclick="runEmailMenu('confirm')" title="Copies a Sign-up Confirmation (the meeting with the trustee and the first payment) and opens a new email addressed to the client &mdash; just paste (Alt+7). Once the sign-up is logged with Booked." data-tip="Copies a Sign-up Confirmation (the meeting with the trustee and the first payment) and opens a new email addressed to the client &mdash; just paste{sc}. Once the sign-up is logged with Booked." data-sc-tip="confirm"><span>Sign-Up Confirmation</span><span class="menu-kbd" data-sc="confirm">Alt+7</span></button>
             </div>
         </div>
@@ -5836,17 +5855,39 @@ TD Mastercard 1200"></textarea>
         </div>
     </div>
 
+    <!-- Text Consult Modal (v1_351): the consultation as one short text message (see TEXT CONSULT in the script) -->
+    <div class="modal-overlay no-print" id="textConsultModalOverlay" style="display: none;">
+        <div class="modal-panel tc-panel">
+            <div class="modal-header">
+                <h3 class="mh"><span class="mh-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3h8a2 2 0 012 2v14a2 2 0 01-2 2H8a2 2 0 01-2-2V5a2 2 0 012-2zM11 18h2"/></svg></span><span class="mh-text"><span class="mh-title">Text Consult</span><span class="mh-sub" id="textConsultSub">One text, ready to send</span></span></h3>
+                <button type="button" class="modal-close-btn" onclick="closeTextConsult()" aria-label="Close">×</button>
+            </div>
+            <div class="modal-body">
+                <p class="tc-lead">Short questions with plain characters only (no curly quotes or emoji), so it sends as one normal text. You can edit it here first. When they reply, paste the reply into Import Reply.</p>
+                <div class="tc-part">
+                    <div class="tc-head"><b>One Text</b><span class="tc-count" id="textConsultCount"></span><button type="button" class="btn btn-outline tc-copy" id="textConsultCopyBtn" onclick="copyTextConsult()">Copy Text</button></div>
+                    <textarea id="textConsultBox" rows="15" spellcheck="true" oninput="textConsultEdited()"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <span class="tc-foot-note">Same numbers as Email Consult, so Import Reply reads their answers.</span>
+                <button type="button" class="btn btn-outline" onclick="closeTextConsult()">Close</button>
+                <button type="button" class="btn btn-green" id="textConsultDoneBtn" onclick="textConsultDone()" title="Clears the intake for the next client, like Email Consult does">Done &middot; Next Client</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Import Reply Modal — paste a client's reply to the Email Consultation, review what was
          found, then fill in the form (see IMPORT REPLY in the script). -->
     <div class="modal-overlay no-print" id="importReplyModalOverlay" style="display: none;">
         <div class="modal-panel">
             <div class="modal-header">
-                <h3 class="mh"><span class="mh-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></span><span class="mh-text"><span class="mh-title">Import Email Consult Reply</span><span class="mh-sub">Fill in the intake from the client&rsquo;s answers</span></span></h3>
+                <h3 class="mh"><span class="mh-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></span><span class="mh-text"><span class="mh-title">Import Consult Reply</span><span class="mh-sub">Fill in the intake from the client&rsquo;s answers</span></span></h3>
                 <button type="button" class="modal-close-btn" onclick="closeImportReplyModal()" aria-label="Close">×</button>
             </div>
             <div class="modal-body">
                 <div id="importReplyPasteStep">
-                    <div class="field-hint" style="margin-bottom: 12px;">Paste the client's reply to the Email Consultation. The whole email is fine, questions and all. Answers typed on each line (&ldquo;Province: Ontario&rdquo;), numbered answers (&ldquo;1. Ontario&rdquo;) and a message in their own words all work, from this email or the earlier ones. You'll see what it found before anything is filled in.</div>
+                    <div class="field-hint" style="margin-bottom: 12px;">Paste the client's reply to the Email Consult or Text Consult. The whole email or text is fine, questions and all. Answers typed on each line (&ldquo;Province: Ontario&rdquo;), numbered answers (&ldquo;1. Ontario&rdquo;) and a message in their own words all work, from this email or the earlier ones. You'll see what it found before anything is filled in.</div>
                     <textarea id="importReplyTextarea" rows="14" placeholder="Paste the client's reply here"></textarea>
                     <div id="importReplyPasteMsg" class="field-hint reply-paste-msg" style="margin-top: 8px;"></div>
                 </div>
@@ -6282,6 +6323,7 @@ TD Mastercard 1200"></textarea>
             ['linksModalOverlay', () => closeLinksModal()],
             ['creditorsModalOverlay', () => closeCreditorsModal()],
             ['importNotesModalOverlay', () => closeImportNotesModal()],
+            ['textConsultModalOverlay', () => closeTextConsult()],
             ['importReplyModalOverlay', () => closeImportReplyModal()],
             ['savedIntakesModalOverlay', () => closeSavedIntakesModal()],
             ['alertModalOverlay', () => closeAlertModal()],
@@ -8343,6 +8385,7 @@ TD Mastercard 1200"></textarea>
             else if (which === 'summary') prepareOptionsSummaryEmail();
             else if (which === 'dmp') prepareDmpEmail();
             else if (which === 'consult') prepareConsultEmail();
+            else if (which === 'textconsult') openTextConsult();
             else if (which === 'confirm') prepareSignupConfirmEmail();
         }
         function initEmailMenu() {
@@ -8787,6 +8830,7 @@ TD Mastercard 1200"></textarea>
             { id: 'bk', label: 'Quote BK', def: altNumber(2), run: () => prepareBkEmail() },
             { id: 'summary', label: 'Summary', def: altNumber(3), run: () => prepareOptionsSummaryEmail() },
             { id: 'consult', label: 'Email Consult', def: altNumber(5), run: () => prepareConsultEmail() },
+            { id: 'textconsult', label: 'Text Consult', def: altNumber(8), run: () => openTextConsult() },
             { id: 'confirm', label: 'Sign-Up Confirmation', sub: 'Once a sign-up is logged', def: altNumber(7), run: () => prepareSignupConfirmEmail() },
             { id: 'dmp', label: 'Debt Management Plan', def: altNumber(4), run: () => prepareDmpEmail() },
             { id: 'notes', label: 'Copy Notes', def: altNumber(6), run: () => copyNotesToClipboard() }
@@ -14540,8 +14584,20 @@ function parseInternalNotes(text) {
         }
 
         // Which questionnaire, and every answer it could find (nothing on the page changes)
+        // v1_351: the Text Consult's own lines (pasted with the reply) are taken out first, so they aren't read as answers
+        function stripTextConsultLines(text) {
+            const qs = (typeof TEXT_CONSULT_QUESTIONS !== 'undefined' ? TEXT_CONSULT_QUESTIONS : []).map((q, i) => ((i + 1) + '. ' + q).toLowerCase());
+            let found = false;
+            const out = String(text).split('\n').filter(line => {
+                const t = line.trim().replace(/^>+\s*/, '').replace(/\u2019/g, "'").toLowerCase();
+                if (qs.includes(t) || /reply by number \(rough is fine\) and i'll send your options/.test(t)) { found = true; return false; }
+                return true;
+            });
+            return { text: found ? out.join('\n') : text, found: found };
+        }
         function readConsultReplyText(rawText) {
-            const text = cleanReplyText(rawText);
+            const tcStrip = stripTextConsultLines(cleanReplyText(rawText));
+            const text = tcStrip.text;
             const names = ['fill', 'current', 'earlier'];
             const all = [].concat(...names.map(k => REPLY_TEMPLATES[k]));
             const located = {};
@@ -14588,6 +14644,11 @@ function parseInternalNotes(text) {
                 }
             }
             const found = interpretConsultAnswers(template, answers, readReplySender(text), fields);
+            // v1_351: a reply to the Text Consult (its 13 questions): no question 14 to miss
+            if (!prose && template === 'fill' && (tcStrip.found || (!answers[14] && !scanned.seen.size && located.fill.length < 3))) {
+                found.textConsult = true;
+                if (Array.isArray(found.notAnswered)) found.notAnswered = found.notAnswered.filter(n => n !== 14);
+            }
             if (prose) {
                 found.prose = true;
                 // the email asks for pay every two weeks; a message may not say how often
@@ -15108,10 +15169,12 @@ function parseInternalNotes(text) {
 
         function renderImportReplyReview(found) {
             const specs = REPLY_TEMPLATES[found.template];
-            const which = { fill: 'Email Consultation', current: 'Earlier 15-question email', earlier: 'First 14-question email' }[found.template];
+            const which = found.textConsult ? 'Text Consult' : { fill: 'Email Consultation', current: 'Earlier 15-question email', earlier: 'First 14-question email' }[found.template];
+            const asked = found.textConsult ? specs.filter(sp => sp.n !== 14).length : specs.length;
+            const answered = Object.keys(found.answers).filter(n => !found.textConsult || Number(n) !== 14).length;
             document.getElementById('importReplySummary').textContent = found.prose
                 ? `Read from their message (no questions or numbers): ${found.items.length} thing${found.items.length === 1 ? '' : 's'} found. Check each one, and untick anything that’s wrong.`
-                : `${which}: ${Object.keys(found.answers).length} of ${specs.length} questions answered. Untick anything you don’t want filled in.`;
+                : `${which}: ${answered} of ${asked} questions answered. Untick anything you don’t want filled in.`;
             document.getElementById('importReplyItems').innerHTML = found.items.map(it => `
                 <label class="reply-item">
                     <input type="checkbox" data-reply-key="${it.key}" checked>
@@ -22332,6 +22395,78 @@ This email is confidential and intended solely for the recipient named above.`;
             } catch (err) {
                 showAlertModal('Something went wrong building the email: ' + err.message);
             }
+        }
+
+        // ---- TEXT CONSULT (v1_351) ----------------------------------------------------------------
+        // The Email Consultation's questions as one short text message: 13 questions with the email's numbers, so
+        // Import Reply reads a numbered reply the same way. Plain characters only: one curly quote or emoji makes
+        // a phone fit 70 characters per text part instead of 160, and long texts then often don't send.
+        const TEXT_CONSULT_LIMIT = 459;   // 3 text parts: phones show it as one message
+        const TEXT_CONSULT_QUESTIONS = ['Province', 'Marital status', 'Kids under 18 / 18+', 'Debts + amounts (no mortgage/car)',
+            'Student loans, last in school', 'Work status', 'Your take-home every 2 wks', 'Other income/month',
+            "Partner's take-home every 2 wks", 'Rent/own? Value, mortgage', 'Vehicle year/model + owing',
+            'RRSP last 12 mo, TFSA, RESP', 'Past bankruptcy/proposal?'];
+        function textConsultPlain(t) {
+            return String(t || '').replace(/[\u2018\u2019\u201A\u2032\u00B4`]/g, "'").replace(/[\u201C\u201D\u201E\u2033]/g, '"')
+                .replace(/[\u2013\u2014\u2212]/g, '-').replace(/\u2026/g, '...').replace(/[\u2022\u00B7]/g, '-')
+                .replace(/[\u00A0\u2009\u202F]/g, ' ').replace(/\r\n?/g, '\n');
+        }
+        function buildTextConsult() {
+            const me = (getYourName() || '').split(/\s+/)[0];
+            const hi = 'Hi ' + getGreetingName() + ', ' + (me ? "it's " + me + ' at Harris & Partners' : 'this is Harris & Partners') + ". Reply by number (rough is fine) and I'll send your options:";
+            return textConsultPlain([hi].concat(TEXT_CONSULT_QUESTIONS.map((q, i) => (i + 1) + '. ' + q)).join('\n'));
+        }
+        // GSM 7-bit: what a text holds 160 of per part (the second set counts twice)
+        const TC_GSM = '@\u00A3$\u00A5\u00E8\u00E9\u00F9\u00EC\u00F2\u00C7\n\u00D8\u00F8\r\u00C5\u00E5\u0394_\u03A6\u0393\u039B\u03A9\u03A0\u03A8\u03A3\u0398\u039E\u00C6\u00E6\u00DF\u00C9 !"#\u00A4%&\'()*+,-./0123456789:;<=>?\u00A1ABCDEFGHIJKLMNOPQRSTUVWXYZ\u00C4\u00D6\u00D1\u00DC\u00A7\u00BFabcdefghijklmnopqrstuvwxyz\u00E4\u00F6\u00F1\u00FC\u00E0';
+        const TC_GSM_EXT = '^{}\\[~]|\u20AC';
+        function textConsultCount(t) {
+            let n = 0, plain = true;
+            for (const ch of t) {
+                if (TC_GSM.includes(ch)) n += 1;
+                else if (TC_GSM_EXT.includes(ch)) n += 2;
+                else { plain = false; n += ch.length; }
+            }
+            return { n: plain ? n : t.length, plain: plain };
+        }
+        function textConsultShowCount() {
+            const box = document.getElementById('textConsultBox'), el = document.getElementById('textConsultCount');
+            const c = textConsultCount(box.value);
+            el.classList.toggle('over', c.n > TEXT_CONSULT_LIMIT);
+            el.classList.toggle('warn', c.n <= TEXT_CONSULT_LIMIT && !c.plain);
+            el.textContent = c.n.toLocaleString('en-CA') + ' of ' + TEXT_CONSULT_LIMIT + ' characters' + (c.n > TEXT_CONSULT_LIMIT ? ' \u00b7 too long, may not send' : !c.plain ? ' \u00b7 has an emoji or special character' : '');
+            el.title = c.n > TEXT_CONSULT_LIMIT ? 'Long texts often don\u2019t send. Shorten it to ' + TEXT_CONSULT_LIMIT + ' characters or less.'
+                : !c.plain ? 'An emoji or special character makes the phone fit 70 characters per text part instead of 160. Take it out if the text doesn\u2019t send.' : 'Short enough to send as one text.';
+        }
+        function textConsultEdited() {
+            const box = document.getElementById('textConsultBox'), v = box.value, p = textConsultPlain(v);
+            if (p !== v) { const at = box.selectionStart, before = textConsultPlain(v.slice(0, at)).length; box.value = p; try { box.setSelectionRange(before, before); } catch (e) { /* caret stays at the end */ } }
+            const b = document.getElementById('textConsultCopyBtn'); b.classList.remove('done'); b.textContent = 'Copy Text';
+            textConsultShowCount();
+        }
+        function openTextConsult() {
+            try { closeEmailMenu(); } catch (e) { /* not open */ }
+            const box = document.getElementById('textConsultBox');
+            box.value = buildTextConsult();
+            const name = document.getElementById('in_debtorName').value.trim();
+            document.getElementById('textConsultSub').textContent = name ? 'For ' + name + ' \u00b7 one text, ready to send' : 'One text, ready to send';
+            const b = document.getElementById('textConsultCopyBtn'); b.classList.remove('done'); b.textContent = 'Copy Text';
+            textConsultShowCount();
+            document.getElementById('textConsultModalOverlay').style.display = 'flex';
+            b.focus();
+        }
+        function closeTextConsult() { document.getElementById('textConsultModalOverlay').style.display = 'none'; }
+        function copyTextConsult() {
+            const box = document.getElementById('textConsultBox'), b = document.getElementById('textConsultCopyBtn');
+            copyToClipboardRobust(null, box.value, 'Text Consult').then(result => {
+                if (result === 'clipboard') { b.classList.add('done'); b.textContent = '\u2713 Copied'; showCopiedToast('Text Consult copied. Paste it into your texting app.', 3500); }
+            }).catch(err => showAlertModal('Something went wrong copying this: ' + err.message));
+        }
+        // Done: the intake is cleared for the next client, the way Email Consult clears it (only when nothing would be lost)
+        function textConsultDone() {
+            closeTextConsult();
+            let cleared = false;
+            try { cleared = clearIntakeAfterConsult(); } catch (e) { /* stays as it is */ }
+            showCopiedToast(cleared ? 'The intake is cleared for the next client.' : 'The intake wasn\u2019t cleared: it has details that aren\u2019t saved in Load yet.', cleared ? 3500 : 6000);
         }
 
     </script>
